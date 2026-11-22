@@ -1139,6 +1139,41 @@
           answer: "a", why: "Does your brother…? 短答用 Yes, he does.／No, he doesn't.；接著自己說一句時動詞加 s：He clears the table.（問句和否定句裡 does／doesn't 後面用原形 clear）。Yes, I do. 是回答 Do you…?；No, he isn't. 是回答 Is he…?。" },
       ],
     },
+    "2026-11-22": {
+      theme: "科技與3C",
+      items: [
+        { id: "c1122-rosa", speaker: "Rosa", en: "Don't sit too close to the screen. It's bad for your eyes.", zh: "不要坐得離螢幕太近，對眼睛不好。",
+          choices: [
+            { id: "a", en: "OK. I'll move back a little.", zh: "好，我往後坐一點。" },
+            { id: "b", en: "Yes, it does.", zh: "是的，它會。" },
+            { id: "c", en: "I'd like some cake.", zh: "我想要一些蛋糕。" } ],
+          answer: "a", why: "Rosa 在提醒你，回答「好，我會照做」就對了：OK. I'll move back a little.。Yes, it does. 是回答 Does it…? 的問句；I'd like some cake. 跟螢幕沒有關係。" },
+        { id: "c1122-sam", speaker: "Sam", en: "Which would you like, a puzzle or a robot toy?", zh: "你想要拼圖還是機器人玩具？",
+          choices: [
+            { id: "a", en: "Yes, please.", zh: "好，麻煩你。" },
+            { id: "b", en: "I'd like the puzzle, please.", zh: "我想要拼圖，謝謝。" },
+            { id: "c", en: "It's on the screen.", zh: "它在螢幕上。" } ],
+          answer: "b", why: "Which…, A or B? 是要你二選一，要說出選哪一個：I'd like the puzzle, please.。Yes, please. 沒有說你選哪一個。" },
+        { id: "c1122-jack", speaker: "Jack", en: "My old radio doesn't work. What should I check first?", zh: "我的舊收音機不會響了，我應該先檢查什麼？",
+          choices: [
+            { id: "a", en: "Check the power cable. Is it plugged in?", zh: "檢查電源線，有插好嗎？" },
+            { id: "b", en: "I listen to the radio after dinner.", zh: "我晚餐後聽收音機。" },
+            { id: "c", en: "The radio is on the table.", zh: "收音機在桌上。" } ],
+          answer: "a", why: "東西不會動，先看電源線（cable）有沒有插好，沒有電（electricity）就不會動。另外兩個只是在說收音機，沒有回答「先檢查什麼」。" },
+        { id: "c1122-lily", speaker: "Lily", en: "I can't find the cartoon on TV. What channel is it on?", zh: "我在電視上找不到那個卡通，它在哪一台？",
+          choices: [
+            { id: "a", en: "It's on Channel 5.", zh: "在第 5 台。" },
+            { id: "b", en: "Yes, it is.", zh: "是的，它是。" },
+            { id: "c", en: "I watch it on Sundays.", zh: "我星期天看。" } ],
+          answer: "a", why: "What channel 問「哪一台（頻道）」，要回答頻道號碼或名稱：It's on Channel 5.。I watch it on Sundays. 回答的是「什麼時候看」；Yes, it is. 是回答 Is it…?。" },
+        { id: "c1122-max", speaker: "Max", en: "We played computer games for two hours. My eyes are tired.", zh: "我們玩電腦遊戲玩了兩個小時，我的眼睛好累。",
+          choices: [
+            { id: "a", en: "Let's play two more hours!", zh: "我們再玩兩個小時吧！" },
+            { id: "b", en: "Let's take a break and go swimming.", zh: "我們休息一下，去游泳吧。" },
+            { id: "c", en: "No, he doesn't.", zh: "不，他不會。" } ],
+          answer: "b", why: "Max 說眼睛累了，回答要接住這件事：先休息（take a break），去動一動。再玩兩個小時，眼睛會更累。No, he doesn't. 是回答 Does he…? 的問句，跟 Max 說的話接不上。" },
+      ],
+    },
   };
   Object.keys(CHATS).forEach(function (wk) { CHATS[wk].items.forEach(function (q, i) { q.week = wk; q.idx = i; }); });
 

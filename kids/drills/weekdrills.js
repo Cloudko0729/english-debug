@@ -2014,6 +2014,109 @@ const WEEK_DRILLS = {
       },
     ]
   },
+  "2026-11-4": {            // 11 月第4週 科技與3C · 學校還在 Unit 3：What would you like to…? / I'd like… / First, Next, Then, Lastly
+    listenBlank: [
+      { full: "The teacher writes the answers on the board.", display: "The teacher writes the answers on the ___.", answer: "board", exclude: ["screen"] },
+      { full: "My little brother watches a cartoon every Saturday morning.", display: "My little brother watches a ___ every Saturday morning.", answer: "cartoon", exclude: ["film","channel","computer game","puzzle","photograph","screen"] },
+      { full: "I can play a computer game after I finish my homework.", display: "I can play a ___ after I finish my homework.", answer: "computer game", exclude: ["puzzle","cassette","recorder","film","cartoon","record","broadcast"] },
+      { full: "Please cut the paper into two pieces.", display: "Please ___ the paper into two pieces.", answer: "cut", exclude: ["paste","pull","push","record"] },
+      { full: "There is a red dot on the map. We are here.", display: "There is a red ___ on the map. We are here.", answer: "dot", exclude: ["pin"] },
+      { full: "My dad drives an electric car.", display: "My dad drives an ___ car.", answer: "electric" },
+      { full: "Computers and TVs need electricity to work.", display: "Computers and TVs need ___ to work.", answer: "electricity", exclude: ["data","cable","mail"] },
+      { full: "A car has an engine. It makes the car move.", display: "A car has an ___. It makes the car move.", answer: "engine", exclude: ["machine"] },
+      { full: "We watch a film at the movie theater.", display: "We watch a ___ at the movie theater.", answer: "film", exclude: ["cartoon"] },
+      { full: "Cut out the picture and paste it in your notebook.", display: "Cut out the picture and ___ it in your notebook.", answer: "paste", exclude: ["pin","push","record","pull"] },
+      { full: "This is an old photograph of my grandparents.", display: "This is an old ___ of my grandparents.", answer: "photograph", exclude: ["film","cartoon","cassette","airmail","engine"] },
+      { full: "Use a pin to put the paper on the board.", display: "Use a ___ to put the paper on the board.", answer: "pin" },
+      { full: "Don't push the door. You have to pull it.", display: "Don't push the door. You have to ___ it.", answer: "pull", exclude: ["push","cut","paste","record","broadcast"] },
+      { full: "You can push the button to start the machine.", display: "You can ___ the button to start the machine.", answer: "push", exclude: ["pull"] },
+      { full: "I finished a big puzzle with my sister.", display: "I finished a big ___ with my sister.", answer: "puzzle", exclude: ["computer game","cartoon","film","photograph","board","robot","machine"] },
+      { full: "The robot can clean the floor by itself.", display: "The ___ can clean the floor by itself.", answer: "robot", exclude: ["machine"] },
+      { full: "Grandma lives in Canada, so I send her letters by airmail.", display: "Grandma lives in Canada, so I send her letters by ___.", answer: "airmail", exclude: ["mail"] },
+      { full: "Connect the TV and the computer with a cable.", display: "Connect the TV and the computer with a ___.", answer: "cable", exclude: ["pin","board"] },
+      { full: "My dad still has some old music on a cassette.", display: "My dad still has some old music on a ___.", answer: "cassette", exclude: ["recorder","film","computer game","screen","record"] },
+      { full: "What channel is the cartoon on?", display: "What ___ is the cartoon on?", answer: "channel", exclude: ["screen"] },
+      { full: "Where is my pencil? Things always disappear from my desk!", display: "Where is my pencil? Things always ___ from my desk!", answer: "disappear" },
+      { full: "This machine makes ice cream.", display: "This ___ makes ice cream.", answer: "machine", exclude: ["robot"] },
+      { full: "Is there any mail for me today?", display: "Is there any ___ for me today?", answer: "mail", exclude: ["airmail","data"] },
+      { full: "Click the left button on the mouse.", display: "Click the left button on the ___.", answer: "mouse", exclude: ["screen","machine","robot","recorder","board"] },
+      { full: "The photographer takes our class photo every year.", display: "The ___ takes our class photo every year.", answer: "photographer", exclude: ["robot","machine"] },
+      { full: "Let's record our song and listen to it later.", display: "Let's ___ our song and listen to it later.", answer: "record", exclude: ["broadcast","film"] },
+      { full: "We play the recorder in music class.", display: "We play the ___ in music class.", answer: "recorder", exclude: ["computer game","puzzle","cassette","film","cartoon","record","broadcast"] },
+      { full: "Don't sit too close to the TV screen.", display: "Don't sit too close to the TV ___.", answer: "screen" },
+      { full: "The radio station will broadcast the game tonight.", display: "The radio station will ___ the game tonight.", answer: "broadcast", exclude: ["record"] },
+      { full: "The computer saves all the data from our science class.", display: "The computer saves all the ___ from our science class.", answer: "data", exclude: ["mail","film"] },
+    ],
+    reorder: [
+      { sentence: "What would you like to watch?", chunks: ["What would","you like","to watch?"] },
+      { sentence: "I'd like to watch a cartoon.", chunks: ["I'd like","to watch","a cartoon."] },
+      { sentence: "Would you like to play a computer game?", chunks: ["Would you like","to play","a computer game?"] },
+      { sentence: "No, thank you. I'd like to do a puzzle.", chunks: ["No, thank you. I'd","like to do","a puzzle."] },
+      { sentence: "Push the button to turn on the machine.", chunks: ["Push the button","to turn on","the machine."] },
+      { sentence: "The robot can clean the whole house.", chunks: ["The robot","can clean","the whole house."] },
+      { sentence: "Cut the photo and paste it on the board.", chunks: ["Cut the photo","and paste it","on the board."] },
+      { sentence: "My brother would like a new mouse.", chunks: ["My brother","would like","a new mouse."] },
+      { sentence: "They'd like to watch the film together.", chunks: ["They'd like","to watch the film","together."] },
+      { sentence: "What channel is the cartoon on?", chunks: ["What channel","is the cartoon","on?"] },
+      { sentence: "The photographer takes photos of animals.", chunks: ["The photographer","takes photos","of animals."] },
+      { sentence: "Don't sit too close to the screen.", chunks: ["Don't sit","too close","to the screen."] },
+      { sentence: "My cat always disappears behind the couch.", chunks: ["My cat always","disappears","behind the couch."] },
+      { sentence: "We record our English song in class.", chunks: ["We record","our English song","in class."] },
+      { sentence: "The radio station broadcasts the news every morning.", chunks: ["The radio station","broadcasts the news","every morning."] },
+      { sentence: "This electric car is very quiet.", chunks: ["This electric car","is","very quiet."] },
+      { sentence: "I'd like to send this letter by airmail.", chunks: ["I'd like to","send this letter","by airmail."] },
+      { sentence: "Would you like some help with your puzzle?", chunks: ["Would you like","some help","with your puzzle?"] },
+      { sentence: "Computers need electricity to work.", chunks: ["Computers need","electricity","to work."] },
+      { sentence: "Pull the cable out slowly.", chunks: ["Pull","the cable","out slowly."] },
+    ],
+    reading: [
+      {
+        passage: "In Stardew Valley, there is a TV in my farmhouse. Every morning, I push a button to change the channel. On one channel, a woman tells me tomorrow's weather. If she says it will rain tomorrow, I know I won't have to water my crops the next day. On Sundays, the Queen of Sauce is on another channel. She teaches me how to cook a new dish. I always watch TV before I go out to work.",
+        questions: [
+          { q: "What does the farmer push to change the channel?", choices: ["A button","The mouse","The door","A cable"], answer: "A button" },
+          { q: "Who tells the farmer tomorrow's weather?", choices: ["A woman on one channel","The Queen of Sauce","Robin","The farmer's cat"], answer: "A woman on one channel" },
+          { q: "When is the Queen of Sauce on TV?", choices: ["On Sundays","Every night","On Saturdays","Every morning"], answer: "On Sundays" },
+          { q: "On a rainy day, what won't the farmer have to do?", choices: ["Water the crops","Watch TV","Cook a new dish","Go to bed"], answer: "Water the crops" },
+        ]
+      },
+      {
+        passage: "Last Saturday, my family went to a new restaurant. A robot was our waiter! We pushed the buttons on a screen at our table. Dad said, \"I'd like some steak.\" Mom said, \"I'd like some noodles.\" I wanted a pizza. A few minutes later, the robot came with our food. It said, \"Here you are. Enjoy your meal!\" The food was good, and the robot was cute.",
+        questions: [
+          { q: "Who brought the food to the table?", choices: ["A robot","Dad","The cook","Mom"], answer: "A robot" },
+          { q: "How did the family order the food?", choices: ["They pushed buttons on a screen","They called the restaurant","They wrote on a piece of paper","They talked to the cook"], answer: "They pushed buttons on a screen" },
+          { q: "What would Mom like to eat?", choices: ["Some noodles","Some steak","A pizza","Some soup"], answer: "Some noodles" },
+          { q: "What did the robot say?", choices: ["Here you are.","Push the button.","I'm hungry.","I could eat a horse."], answer: "Here you are." },
+        ]
+      },
+      {
+        passage: "My grandpa has a box of old things. In the box, there are some cassettes and an old recorder. When Grandpa was young, he used the recorder to record songs from the radio. There are also some old photographs. Grandpa says, \"In my time, we used film in our cameras. We waited a week for the photographs.\" Now I take photos with my phone, and I can see them right away.",
+        questions: [
+          { q: "What did Grandpa record with the recorder?", choices: ["Songs from the radio","Cartoons on TV","His homework","Computer games"], answer: "Songs from the radio" },
+          { q: "What did people use in their cameras in Grandpa's time?", choices: ["Film","Cassettes","Cables","Phones"], answer: "Film" },
+          { q: "How long did they wait for the photographs?", choices: ["A week","A day","An hour","A year"], answer: "A week" },
+          { q: "How does the writer take photos now?", choices: ["With a phone","With film","With a recorder","With a cassette"], answer: "With a phone" },
+        ]
+      },
+      {
+        passage: "Our class is making a weather chart. Every day, we look at the sky and record the weather. First, our teacher puts the data on the computer. Next, we cut out pictures of the sun, clouds, and rain. Then, we paste the pictures on a big piece of paper. Red dots are for sunny days, and blue dots are for rainy days. Lastly, we put the chart on the board with pins.",
+        questions: [
+          { q: "What does the class record every day?", choices: ["The weather","Their names","Their songs","The time"], answer: "The weather" },
+          { q: "What do they paste on the paper?", choices: ["Pictures of the sun, clouds, and rain","Photos of the class","Red pins","A computer"], answer: "Pictures of the sun, clouds, and rain" },
+          { q: "What are the blue dots for?", choices: ["Rainy days","Sunny days","Windy days","Hot days"], answer: "Rainy days" },
+          { q: "How do they put the chart on the board?", choices: ["With pins","With a cable","With a mouse","With a robot"], answer: "With pins" },
+        ]
+      },
+      {
+        passage: "Tom is the town's mail carrier. This morning, he had some airmail for Mia. It was a letter from her friend in Canada. Mia was very happy. In the letter, there was a photograph of her friend's new robot. The robot can dance and sing! Mia wanted to show it to everyone, so she put the photo on the board in the library with a pin. Now many kids come to the library to see it.",
+        questions: [
+          { q: "Who brought the airmail?", choices: ["Tom","Leo","Ben","Lily"], answer: "Tom" },
+          { q: "Where does Mia's friend live?", choices: ["In Canada","In the library","In Taiwan","In our town"], answer: "In Canada" },
+          { q: "What was in the letter?", choices: ["A photograph of a robot","A cassette","A puzzle","A cable"], answer: "A photograph of a robot" },
+          { q: "Where did Mia put the photo?", choices: ["On the board in the library","On her door","On the TV screen","In the letter"], answer: "On the board in the library" },
+        ]
+      },
+    ]
+  },
 };
 // 每篇短文的「沒教過的生字」中文解釋（index 對應該週 reading[]）
 const PASSAGE_GLOSSARY = {
@@ -2164,6 +2267,13 @@ const PASSAGE_GLOSSARY = {
     [{"en":"cleaning duty","zh":"打掃工作（掃區）"},{"en":"second floor","zh":"二樓"},{"en":"buckets","zh":"水桶（複數）"},{"en":"toilets","zh":"馬桶（複數）"},{"en":"forget","zh":"忘記"},{"en":"finish","zh":"完成、做完"},{"en":"everyone","zh":"每個人"},{"en":"have to","zh":"必須"},{"en":"playground","zh":"操場"},{"en":"library","zh":"圖書館"},{"en":"angry","zh":"生氣的"},{"en":"prize","zh":"獎品"},{"en":"garbage bags","zh":"垃圾袋"}],
     [{"en":"eighty","zh":"八十"},{"en":"back","zh":"背、腰背"},{"en":"hurts","zh":"痛"},{"en":"heavy","zh":"重的"},{"en":"visit","zh":"拜訪、去看"},{"en":"shopping bags","zh":"購物袋"},{"en":"climb on","zh":"爬上"},{"en":"high","zh":"高的"},{"en":"helper","zh":"小幫手"},{"en":"hug","zh":"擁抱"},{"en":"shelves","zh":"架子（shelf 的複數）"},{"en":"busy","zh":"忙碌的"},{"en":"early bird","zh":"早起的人"}],
     [{"en":"flower shop","zh":"花店"},{"en":"mess","zh":"一團亂"},{"en":"market day","zh":"市集日"},{"en":"there was","zh":"有（there is 的過去式）"},{"en":"there were","zh":"有（there are 的過去式）"},{"en":"empty","zh":"空的"},{"en":"boxes","zh":"箱子（複數）"},{"en":"collected","zh":"收集了（collect 的過去式）"},{"en":"carried","zh":"搬了（carry 的過去式）"},{"en":"outside","zh":"外面"},{"en":"built","zh":"做了、蓋了（build 的過去式）"},{"en":"flower pots","zh":"花盆"},{"en":"In one hour","zh":"花了一個小時"},{"en":"gave","zh":"給了（give 的過去式）"}],
+  ],
+  "2026-11-4": [
+    [{"en":"Stardew Valley","zh":"《星露谷物語》（遊戲名稱）"},{"en":"farmhouse","zh":"農舍"},{"en":"button","zh":"按鈕"},{"en":"change","zh":"換、改變"},{"en":"tomorrow's weather","zh":"明天的天氣"},{"en":"another channel","zh":"另一個頻道"},{"en":"says it will rain tomorrow","zh":"說明天會下雨"},{"en":"won't have to","zh":"將不用、不必"},{"en":"the next day","zh":"隔天"},{"en":"rainy day","zh":"下雨天"},{"en":"water my crops","zh":"幫我的農作物澆水"},{"en":"Queen of Sauce","zh":"《醬汁女王》（遊戲裡的烹飪節目）"},{"en":"teaches me how to cook","zh":"教我怎麼煮"},{"en":"dish","zh":"一道菜"},{"en":"go out to work","zh":"出門工作"},{"en":"Robin","zh":"Robin（遊戲裡的木匠）"}],
+    [{"en":"Last Saturday","zh":"上個星期六"},{"en":"went","zh":"去了（go 的過去式）"},{"en":"restaurant","zh":"餐廳"},{"en":"was","zh":"是（is 的過去式）"},{"en":"waiter","zh":"服務生"},{"en":"pushed","zh":"按了（push 的過去式）"},{"en":"buttons","zh":"按鈕（複數）"},{"en":"said","zh":"說（say 的過去式）"},{"en":"wanted","zh":"想要（want 的過去式）"},{"en":"A few minutes later","zh":"過了幾分鐘"},{"en":"came with","zh":"帶著……過來（came 是 come 的過去式）"},{"en":"Enjoy your meal!","zh":"請慢用！"},{"en":"cute","zh":"可愛的"},{"en":"brought","zh":"帶來（bring 的過去式）"},{"en":"order","zh":"點餐"},{"en":"cook","zh":"廚師"}],
+    [{"en":"box","zh":"盒子、箱子"},{"en":"old things","zh":"舊東西"},{"en":"was young","zh":"年輕的時候（was 是 is 的過去式）"},{"en":"used","zh":"用了（use 的過去式）"},{"en":"songs","zh":"歌曲"},{"en":"radio","zh":"收音機"},{"en":"In my time","zh":"在我那個年代"},{"en":"cameras","zh":"相機（複數）"},{"en":"waited","zh":"等了（wait 的過去式）"},{"en":"wait for","zh":"等待"},{"en":"How long","zh":"多久"},{"en":"a week","zh":"一個星期"},{"en":"take photos","zh":"拍照"},{"en":"right away","zh":"馬上"},{"en":"writer","zh":"作者（寫這段文章的人）"}],
+    [{"en":"weather chart","zh":"天氣表"},{"en":"look at the sky","zh":"看天空"},{"en":"First","zh":"首先"},{"en":"Next","zh":"接著"},{"en":"cut out","zh":"剪下來"},{"en":"clouds","zh":"雲（複數）"},{"en":"rain","zh":"雨"},{"en":"Then","zh":"然後"},{"en":"a big piece of paper","zh":"一大張紙"},{"en":"sunny days","zh":"晴天"},{"en":"rainy days","zh":"雨天"},{"en":"Lastly","zh":"最後"},{"en":"chart","zh":"圖表"},{"en":"windy","zh":"風大的"},{"en":"names","zh":"名字"}],
+    [{"en":"mail carrier","zh":"郵差"},{"en":"This morning","zh":"今天早上"},{"en":"had","zh":"有（have 的過去式）"},{"en":"letter","zh":"信"},{"en":"friend","zh":"朋友"},{"en":"Canada","zh":"加拿大"},{"en":"was","zh":"是（is 的過去式）"},{"en":"there was","zh":"有（there is 的過去式）"},{"en":"dance","zh":"跳舞"},{"en":"wanted","zh":"想要（want 的過去式）"},{"en":"show it to everyone","zh":"給大家看"},{"en":"put","zh":"放了（put 的過去式也是 put）"},{"en":"library","zh":"圖書館"},{"en":"brought","zh":"帶來（bring 的過去式）"},{"en":"live","zh":"住"}],
   ],
 };
 function weekDrillFor(monthStr, weekN) { return WEEK_DRILLS[monthStr + "-" + weekN] || null; }

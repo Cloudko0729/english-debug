@@ -1318,6 +1318,7 @@
   "o": "o",
   "oc": "oc",
   "auxv": "aux.v",
-  "num": "num"
+  "num": "num",
+  "recorder": "recorder"
  }
 }
