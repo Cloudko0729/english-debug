@@ -1,0 +1,205 @@
+{
+ "week": "2026-11-28",
+ "file": "jonathan-2026-11-28_期末考練習_第3週_週末複習",
+ "title": "期末考・第 3 週週末複習",
+ "focus": "披薩步驟連接詞、寫問句、a / some、完整句",
+ "days": [
+  {
+   "date": "2026-11-28",
+   "label": "星期六",
+   "tag": "複習 1",
+   "sections": [
+    {
+     "type": "spell",
+     "title": "披薩步驟的四個開頭字",
+     "note": "這三週每次都卡在這裡。看一次、蓋起來、寫兩次。後面都要加逗號。",
+     "items": [
+      {
+       "em": "1️⃣",
+       "zh": "首先",
+       "en": "First,",
+       "tip": "F 大寫"
+      },
+      {
+       "em": "2️⃣",
+       "zh": "接著",
+       "en": "Next,",
+       "tip": "N 大寫"
+      },
+      {
+       "em": "3️⃣",
+       "zh": "然後",
+       "en": "Then,",
+       "tip": "Th + en"
+      },
+      {
+       "em": "4️⃣",
+       "zh": "最後",
+       "en": "Lastly,",
+       "tip": "last + ly"
+      }
+     ]
+    },
+    {
+     "type": "lines",
+     "title": "做披薩的步驟（只看中文填）",
+     "note": "照課本四個步驟，每句開頭寫連接詞，逗號後面馬上接動詞。",
+     "items": [
+      {
+       "em": "首先・切片",
+       "text": "{{First}}, {{slice}} the tomatoes."
+      },
+      {
+       "em": "接著・抹",
+       "text": "{{Next}}, {{spread}} some tomato sauce on the dough."
+      },
+      {
+       "em": "然後・加上",
+       "text": "{{Then}}, {{add}} cheese, tomato slices, and basil on top."
+      },
+      {
+       "em": "最後・烤",
+       "text": "{{Lastly}}, {{bake}} the pizza in the oven."
+      }
+     ]
+    },
+    {
+     "type": "lines",
+     "title": "這句是什麼意思？（考試有英翻中）",
+     "note": "寫這句真正的意思，不要一個字一個字翻。",
+     "items": [
+      {
+       "text": "I could eat a horse. → {{我好餓。（我餓到可以吃下一匹馬）}}"
+      },
+      {
+       "text": "I'm done.（做好菜時說）→ {{我做好了。}}"
+      }
+     ]
+    },
+    {
+     "type": "spell",
+     "title": "錯字複習：字母寫清楚",
+     "review": true,
+     "note": "拼法都對，但字母要寫清楚：k 不要像 R，oo 不要像 ee。看一次、蓋起來、寫兩次。",
+     "items": [
+      {
+       "em": "🥩",
+       "zh": "牛排",
+       "en": "steak",
+       "tip": "最後是 k"
+      },
+      {
+       "em": "🍜",
+       "zh": "麵（複數）",
+       "en": "noodles",
+       "tip": "兩個圓圓的 o"
+      },
+      {
+       "em": "🥟",
+       "zh": "水餃（複數）",
+       "en": "dumplings",
+       "tip": "很多個要加 s"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-11-29",
+   "label": "星期日",
+   "tag": "複習 2",
+   "test": true,
+   "sections": [
+    {
+     "type": "circle",
+     "title": "圈出正確的",
+     "note": "一整個、一個用 a；一兩片、不可數用 some。",
+     "cols": 1,
+     "items": [
+      {
+       "text": "一整個：I'd like ( a / some ) pizza.",
+       "ans": "a"
+      },
+      {
+       "text": "一個：Would you like ( a / some ) sandwich?",
+       "ans": "a"
+      },
+      {
+       "text": "I'd like some ( milk / milks ).",
+       "ans": "milk"
+      }
+     ]
+    },
+    {
+     "type": "lines",
+     "title": "看回答，寫問句",
+     "note": "第 1 題用 What would 開頭，問對方想吃什麼；第 2 題用 Would you like some 開頭。問句句尾要有問號。",
+     "items": [
+      {
+       "text": "A: {{What would you like to eat?}}"
+      },
+      {
+       "text": "B: I'd like some rice, please."
+      },
+      {
+       "em": "🍟 問要不要薯條",
+       "text": "A: {{Would you like some French fries?}}"
+      },
+      {
+       "text": "B: Yes, please."
+      }
+     ]
+    },
+    {
+     "type": "lines",
+     "title": "寫完整的回答",
+     "note": "照題目回答，句尾加句點，不用自己加 please。",
+     "items": [
+      {
+       "em": "🥛 不要",
+       "text": "A: Would you like some milk?　B: {{No, thank you.}}"
+      },
+      {
+       "em": "🍜",
+       "text": "A: What would Amy like to eat?　B: {{She'd like some noodles.}}"
+      }
+     ]
+    },
+    {
+     "type": "recall",
+     "title": "錯字複習（看中文和第一個字母）",
+     "items": [
+      {
+       "zh": "我做好了。I'm ___.",
+       "en": "done",
+       "first": true
+      },
+      {
+       "zh": "水餃（複數）",
+       "en": "dumplings",
+       "first": true
+      },
+      {
+       "zh": "牛排",
+       "en": "steak",
+       "first": true
+      },
+      {
+       "zh": "麵（複數）",
+       "en": "noodles",
+       "first": true
+      }
+     ],
+     "cols": 2,
+     "review": true
+    },
+    {
+     "type": "retry",
+     "title": "對完答案：最多挑 3 個錯字，各蓋住重寫一次",
+     "note": "先照解答一個字母一個字母對好，再寫。",
+     "rows": 3
+    }
+   ]
+  }
+ ]
+}
