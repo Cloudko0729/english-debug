@@ -1174,6 +1174,41 @@
           answer: "b", why: "Max 說眼睛累了，回答要接住這件事：先休息（take a break），去動一動。再玩兩個小時，眼睛會更累。No, he doesn't. 是回答 Does he…? 的問句，跟 Max 說的話接不上。" },
       ],
     },
+    "2026-11-29": {
+      theme: "職業與夢想",
+      items: [
+        { id: "c1129-rosa", speaker: "Rosa", en: "What would you like to be when you grow up?", zh: "你長大以後想做什麼？",
+          choices: [
+            { id: "a", en: "I'm twelve years old.", zh: "我十二歲。" },
+            { id: "b", en: "I'd like to be a hairdresser.", zh: "我想當美髮師。" },
+            { id: "c", en: "Yes, I would.", zh: "是的，我會。" } ],
+          answer: "b", why: "What would you like to be? 問「想當什麼」，要說出一種工作：I'd like to be a hairdresser.。I'm twelve years old. 回答的是年紀；Yes, I would. 是回答 Would you…? 的問句。" },
+        { id: "c1129-tom", speaker: "Tom", en: "I'm the mailman. I get up at five every day. What time do you get up?", zh: "我是郵差，我每天五點起床。你幾點起床？",
+          choices: [
+            { id: "a", en: "Yes, I do.", zh: "是的，我會。" },
+            { id: "b", en: "I'd like to be a mailman.", zh: "我想當郵差。" },
+            { id: "c", en: "I get up at six thirty.", zh: "我六點半起床。" } ],
+          answer: "c", why: "What time do you get up? 問「你幾點起床」，照課本回答 I get up at + 時間：I get up at six thirty.。Yes, I do. 是回答 Do you…? 的問句；I'd like to be a mailman. 沒有說時間。" },
+        { id: "c1129-nora", speaker: "Nora", en: "I'm a baker. I get up at four thirty every day.", zh: "我是麵包師傅，我每天四點半起床。",
+          choices: [
+            { id: "a", en: "Wow! You're an early bird.", zh: "哇！你真是早起的人。" },
+            { id: "b", en: "You go to bed at four thirty.", zh: "你四點半上床睡覺。" },
+            { id: "c", en: "You get up at four thirty in the afternoon.", zh: "你下午四點半起床。" } ],
+          answer: "a", why: "四點半起床很早，課本 Unit 4 會說 You're an early bird.（你真早起）。Nora 說的是 get up（起床），不是 go to bed（上床睡覺）；麵包師傅也不是下午才起床。" },
+        { id: "c1129-lily", speaker: "Lily", en: "My uncle is a famous actor. Would you like to meet him?", zh: "我叔叔是有名的演員，你想見他嗎？",
+          choices: [
+            { id: "a", en: "No, he isn't.", zh: "不，他不是。" },
+            { id: "b", en: "At six thirty.", zh: "六點半。" },
+            { id: "c", en: "Yes, I'd love to!", zh: "好啊，我很想！" } ],
+          answer: "c", why: "Would you like to…? 問「你想不想」，回答想或不想：Yes, I'd love to!。No, he isn't. 是回答 Is he…?；At six thirty. 是回答 What time…?。" },
+        { id: "c1129-max", speaker: "Max", en: "Do you have breakfast at seven?", zh: "你七點吃早餐嗎？",
+          choices: [
+            { id: "a", en: "No, I don't. I have breakfast at seven.", zh: "不，我七點吃早餐。" },
+            { id: "b", en: "No, I don't. I have breakfast at six forty-five.", zh: "不，我六點四十五分吃早餐。" },
+            { id: "c", en: "Yes, I am.", zh: "是的，我是。" } ],
+          answer: "b", why: "課本 Unit 4 的回答：No, I don't. 後面再說真正的時間。a 說「不是七點」又說「七點吃」，前後矛盾。Do you…? 肯定用 Yes, I do.，否定用 No, I don't.，不能用 Yes, I am.。" },
+      ],
+    },
   };
   Object.keys(CHATS).forEach(function (wk) { CHATS[wk].items.forEach(function (q, i) { q.week = wk; q.idx = i; }); });
 
@@ -1186,6 +1221,7 @@
       { id: "final-w2", on: "2026-11-21", ap: 30, note: "期末考練習第 2 週：五天寫完，也訂正了" },
       { id: "final-w2-weekend", on: "2026-11-21", ap: 20, note: "第 2 週週末複習寫完了" },
       { id: "final-w3", on: "2026-11-27", ap: 30, note: "期末考練習第 3 週：五天寫完了" },
+      { id: "final-w3-weekend", on: "2026-11-28", ap: 20, note: "第 3 週週末複習寫完了" },
     ],
     jonathan: [
       { id: "final-w1", on: "2026-11-09", ap: 30, note: "期末考練習第 1 週：五天提早寫完，也訂正了" },
@@ -1193,6 +1229,7 @@
       { id: "final-w2", on: "2026-11-21", ap: 30, note: "期末考練習第 2 週：五天寫完，也訂正了" },
       { id: "final-w2-weekend", on: "2026-11-21", ap: 20, note: "第 2 週週末複習寫完了" },
       { id: "final-w3", on: "2026-11-27", ap: 30, note: "期末考練習第 3 週：五天寫完了" },
+      { id: "final-w3-weekend", on: "2026-11-28", ap: 20, note: "第 3 週週末複習寫完了" },
     ],
   };
 

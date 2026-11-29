@@ -2117,6 +2117,109 @@ const WEEK_DRILLS = {
       },
     ]
   },
+  "2026-11-5": {            // 11 月第5週 職業與夢想 · 學校這週開始 Unit 4：What time do you get up? / He gets up at… / 時間用英文字
+    listenBlank: [
+      { full: "When my parents go out at night, a baby sitter takes care of my little sister.", display: "When my parents go out at night, a ___ takes care of my little sister.", answer: "baby sitter", exclude: ["assistant","guide","secretary","hairdresser","barber","farmer","manager"] },
+      { full: "The barber cuts my grandpa's hair every month.", display: "The ___ cuts my grandpa's hair every month.", answer: "barber", exclude: ["hairdresser","assistant","baby sitter"] },
+      { full: "My mom's boss is very kind. He lets her go home early on Fridays.", display: "My mom's ___ is very kind. He lets her go home early on Fridays.", answer: "boss", exclude: ["manager","director","captain"] },
+      { full: "This factory makes toys and robots.", display: "This ___ makes toys and robots.", answer: "factory", exclude: ["company","business","engineer"] },
+      { full: "The farmer gets up at five o'clock to water the crops.", display: "The ___ gets up at five o'clock to water the crops.", answer: "farmer", exclude: ["assistant","guide","manager","boss"] },
+      { full: "The fisherman goes out on his boat early in the morning.", display: "The ___ goes out on his boat early in the morning.", answer: "fisherman", exclude: ["captain","baby sitter","barber","boss","farmer","hairdresser","mailman","waiter","movie star","actor","assistant","cheerleader","engineer","guide","manager","reporter","secretary","director"] },
+      { full: "My aunt is a hairdresser. She can cut and color hair.", display: "My aunt is a ___. She can cut and color hair.", answer: "hairdresser", exclude: ["barber","baby sitter","secretary","manager","movie star"] },
+      { full: "The mailman brings letters to our house every day.", display: "The ___ brings letters to our house every day.", answer: "mailman", exclude: ["secretary","assistant","guide","manager","boss"] },
+      { full: "The waiter gives us the menu and asks, \"What would you like to eat?\"", display: "The ___ gives us the menu and asks, \"What would you like to eat?\"", answer: "waiter", exclude: ["manager","boss","assistant","secretary","guide"] },
+      { full: "I want to become a doctor in the future.", display: "I want to ___ a doctor in the future.", answer: "become" },
+      { full: "Ben is very clever. He can finish the puzzle in two minutes.", display: "Ben is very ___. He can finish the puzzle in two minutes.", answer: "clever", exclude: ["famous"] },
+      { full: "Everyone knows this singer. She is very famous.", display: "Everyone knows this singer. She is very ___.", answer: "famous", exclude: ["clever"] },
+      { full: "What do you want to be when you grow up?", display: "What do you want to be when you ___?", answer: "grow up", exclude: ["become"] },
+      { full: "The movie star has many fans, and everyone wants a photo with her.", display: "The ___ has many fans, and everyone wants a photo with her.", answer: "movie star", exclude: ["actress","actor","queen","cheerleader","reporter","director","hairdresser","guide","captain","manager","engineer"] },
+      { full: "Thank you for giving me a chance to play in the game.", display: "Thank you for giving me a ___ to play in the game.", answer: "chance" },
+      { full: "The queen lives in a big castle with the king.", display: "The ___ lives in a big castle with the king.", answer: "queen", exclude: ["secretary","assistant","captain","waiter","baby sitter","guide","manager"] },
+      { full: "My uncle is an actor. He plays a police officer in a new movie.", display: "My uncle is an ___. He plays a police officer in a new movie.", answer: "actor", exclude: ["movie star","assistant","engineer"] },
+      { full: "My sister wants to be an actress and play a princess on stage.", display: "My sister wants to be an ___ and play a princess on stage.", answer: "actress", exclude: ["actor","movie star","cheerleader","assistant","engineer"] },
+      { full: "The teacher's assistant helps her check our homework.", display: "The teacher's ___ helps her check our homework.", answer: "assistant", exclude: ["secretary","boss","director","manager","baby sitter"] },
+      { full: "My dad has a small business. He sells bread and cakes.", display: "My dad has a small ___. He sells bread and cakes.", answer: "business", exclude: ["company","factory"] },
+      { full: "The captain of the ship tells everyone what to do.", display: "The ___ of the ship tells everyone what to do.", answer: "captain", exclude: ["boss","director","manager"] },
+      { full: "The cheerleader shouts, \"Go, team, go!\"", display: "The ___ shouts, \"Go, team, go!\"", answer: "cheerleader", exclude: ["baby sitter","barber","boss","farmer","fisherman","hairdresser","mailman","waiter","movie star","queen","actor","actress","assistant","captain","engineer","guide","manager","reporter","secretary","director"] },
+      { full: "My mom works for a big company in Taipei.", display: "My mom works for a big ___ in Taipei.", answer: "company", exclude: ["business","factory","boss","farmer","director","movie star","manager"] },
+      { full: "The engineer builds bridges and roads.", display: "The ___ builds bridges and roads.", answer: "engineer", exclude: ["company","business"] },
+      { full: "Our guide shows us around the old town.", display: "Our ___ shows us around the old town.", answer: "guide", exclude: ["assistant","manager","baby sitter","barber","boss","farmer","fisherman","hairdresser","mailman","waiter","movie star","queen","actor","actress","captain","cheerleader","engineer","reporter","secretary","director"] },
+      { full: "In Stardew Valley, Morris is the manager of JojaMart.", display: "In Stardew Valley, Morris is the ___ of JojaMart.", answer: "manager", exclude: ["boss","director","captain"] },
+      { full: "The reporter asks the players many questions after the game.", display: "The ___ asks the players many questions after the game.", answer: "reporter", exclude: ["baby sitter","barber","boss","farmer","fisherman","hairdresser","mailman","waiter","movie star","queen","actor","actress","assistant","captain","cheerleader","engineer","guide","manager","secretary","director"] },
+      { full: "The secretary answers the phone and writes down messages.", display: "The ___ answers the phone and writes down messages.", answer: "secretary", exclude: ["assistant","baby sitter","barber","boss","farmer","fisherman","hairdresser","mailman","waiter","movie star","queen","actor","actress","captain","cheerleader","engineer","guide","manager","reporter","director"] },
+      { full: "Teaching is a good career for people who love kids.", display: "Teaching is a good ___ for people who love kids.", answer: "career", exclude: ["chance","business"] },
+      { full: "The director tells the actors where to stand.", display: "The ___ tells the actors where to stand.", answer: "director", exclude: ["captain","boss","manager","assistant","actor","actress","movie star","guide"] },
+    ],
+    reorder: [
+      { sentence: "What would you like to be when you grow up?", chunks: ["What would you like","to be","when you grow up?"] },
+      { sentence: "I'd like to be an engineer.", chunks: ["I'd like","to be","an engineer."] },
+      { sentence: "What time do you get up?", chunks: ["What time","do you","get up?"] },
+      { sentence: "I get up at six thirty.", chunks: ["I get up","at","six thirty."] },
+      { sentence: "The farmer gets up at five thirty.", chunks: ["The farmer","gets up","at five thirty."] },
+      { sentence: "Do you have breakfast at seven?", chunks: ["Do you","have breakfast","at seven?"] },
+      { sentence: "No, I don't. I have breakfast at six forty-five.", chunks: ["No, I don't. I","have breakfast","at six forty-five."] },
+      { sentence: "The fisherman goes home at four.", chunks: ["The fisherman","goes home","at four."] },
+      { sentence: "The mailman has lunch at twelve.", chunks: ["The mailman","has lunch","at twelve."] },
+      { sentence: "The waiter brings us some soup.", chunks: ["The waiter","brings us","some soup."] },
+      { sentence: "Would you like to meet a famous actor?", chunks: ["Would you like","to meet","a famous actor?"] },
+      { sentence: "My aunt is a hairdresser in Taipei.", chunks: ["My aunt","is a hairdresser","in Taipei."] },
+      { sentence: "She wants to become a reporter.", chunks: ["She wants","to become","a reporter."] },
+      { sentence: "This factory makes toy cars.", chunks: ["This factory","makes","toy cars."] },
+      { sentence: "He works for a big company.", chunks: ["He works","for","a big company."] },
+      { sentence: "Our guide shows us the old castle.", chunks: ["Our guide","shows us","the old castle."] },
+      { sentence: "The movie star is very famous.", chunks: ["The movie star","is very","famous."] },
+      { sentence: "Everyone needs a chance to try.", chunks: ["Everyone needs","a chance","to try."] },
+      { sentence: "The baby sitter reads a story before bed.", chunks: ["The baby sitter","reads a story","before bed."] },
+      { sentence: "The captain of our team is very clever.", chunks: ["The captain","of our team","is very clever."] },
+    ],
+    reading: [
+      {
+        passage: "In Stardew Valley, the people in Pelican Town have different jobs. Willy is a fisherman. He has a fish shop on the beach. Robin builds houses, and Clint makes your tools better. Pierre is the boss of the general store. He sells seeds to farmers. Harvey is the town doctor. And you? You are the new farmer! You grow crops and take care of animals.",
+        questions: [
+          { q: "Who is the fisherman?", choices: ["Willy","Robin","Pierre","Harvey"], answer: "Willy" },
+          { q: "What does Pierre sell to farmers?", choices: ["Seeds","Fish","Houses","Tools"], answer: "Seeds" },
+          { q: "Who builds houses?", choices: ["Robin","Clint","Willy","Harvey"], answer: "Robin" },
+          { q: "What is your job in the game?", choices: ["A farmer","A doctor","A fisherman","A boss"], answer: "A farmer" },
+        ]
+      },
+      {
+        passage: "Every evening, many people in Pelican Town go to the Stardrop Saloon. Gus is the boss there. He cooks the food. Emily works at the saloon, too. She takes the food and drinks to the tables. Gus asks, \"What would you like to eat?\" Shane says, \"I'd like some pizza, please.\" Leah would like a salad. Everyone talks and laughs. Gus is happy because his saloon is full of friends.",
+        questions: [
+          { q: "Who is the boss of the Stardrop Saloon?", choices: ["Gus","Emily","Shane","Leah"], answer: "Gus" },
+          { q: "What does Emily do at the saloon?", choices: ["She takes food and drinks to the tables","She cooks the food","She sells seeds","She cuts hair"], answer: "She takes food and drinks to the tables" },
+          { q: "What would Shane like to eat?", choices: ["Some pizza","A salad","Some noodles","Some fish"], answer: "Some pizza" },
+          { q: "When do many people go to the saloon?", choices: ["Every evening","Every morning","At noon on Sundays","Before breakfast"], answer: "Every evening" },
+        ]
+      },
+      {
+        passage: "Mr. Lin is a fisherman. He gets up at four thirty every day. He has breakfast at four forty-five. At five o'clock, he goes out to sea on his boat. He catches fish all morning. He goes home at one thirty and takes a nap. He has dinner at six and goes to bed at eight thirty. \"It's a hard job, but I love the sea,\" he says.",
+        questions: [
+          { q: "What time does Mr. Lin get up?", choices: ["At four thirty","At four forty-five","At five o'clock","At six thirty"], answer: "At four thirty" },
+          { q: "What does he do after he goes home?", choices: ["He takes a nap","He catches fish","He has breakfast","He goes to school"], answer: "He takes a nap" },
+          { q: "What time does he go to bed?", choices: ["At eight thirty","At six o'clock","At one thirty","At nine thirty"], answer: "At eight thirty" },
+          { q: "Does Mr. Lin like his job?", choices: ["Yes, he loves the sea","No, it is too hard","No, he doesn't like fish","Yes, because he can sleep late"], answer: "Yes, he loves the sea" },
+        ]
+      },
+      {
+        passage: "Amy is in the sixth grade. When she grows up, she would like to become a reporter. She likes to ask questions and write stories. Every week, she writes a short news story for the school newspaper. Her brother Ken is very clever. He loves robots and machines, so he wants to be an engineer. He'd like to work for a big company. Their mom says, \"Work hard, and you will get your chance.\"",
+        questions: [
+          { q: "What would Amy like to become?", choices: ["A reporter","An engineer","A teacher","A movie star"], answer: "A reporter" },
+          { q: "What does Amy write every week?", choices: ["A news story for the school newspaper","A letter to her mom","A story about robots","Her homework"], answer: "A news story for the school newspaper" },
+          { q: "Why does Ken want to be an engineer?", choices: ["He loves robots and machines","He likes to ask questions","His mom is an engineer","He wants to be famous"], answer: "He loves robots and machines" },
+          { q: "What does their mom say?", choices: ["Work hard, and you will get your chance.","Go to bed early.","Don't play computer games.","Be a good reporter."], answer: "Work hard, and you will get your chance." },
+        ]
+      },
+      {
+        passage: "Our class is putting on a play. Mr. Wang is the director. He tells us where to stand and what to say. Mia is the queen, and Leo is the ship's captain. I'm not an actor. I'm the director's assistant. I help him with the lights and the music. On the day of the show, some cheerleaders from the fifth grade dance before our play. Many parents come to watch.",
+        questions: [
+          { q: "Who is the director?", choices: ["Mr. Wang","Mia","Leo","The writer"], answer: "Mr. Wang" },
+          { q: "Who plays the queen?", choices: ["Mia","Leo","Mr. Wang","A cheerleader"], answer: "Mia" },
+          { q: "What does the writer do?", choices: ["Helps the director with the lights and the music","Plays the queen","Plays the captain","Dances before the play"], answer: "Helps the director with the lights and the music" },
+          { q: "Who dances before the play?", choices: ["Some cheerleaders from the fifth grade","The parents","Mr. Wang","The queen and the captain"], answer: "Some cheerleaders from the fifth grade" },
+        ]
+      },
+    ]
+  },
 };
 // 每篇短文的「沒教過的生字」中文解釋（index 對應該週 reading[]）
 const PASSAGE_GLOSSARY = {
@@ -2274,6 +2377,13 @@ const PASSAGE_GLOSSARY = {
     [{"en":"box","zh":"盒子、箱子"},{"en":"old things","zh":"舊東西"},{"en":"was young","zh":"年輕的時候（was 是 is 的過去式）"},{"en":"used","zh":"用了（use 的過去式）"},{"en":"songs","zh":"歌曲"},{"en":"radio","zh":"收音機"},{"en":"In my time","zh":"在我那個年代"},{"en":"cameras","zh":"相機（複數）"},{"en":"waited","zh":"等了（wait 的過去式）"},{"en":"wait for","zh":"等待"},{"en":"How long","zh":"多久"},{"en":"a week","zh":"一個星期"},{"en":"take photos","zh":"拍照"},{"en":"right away","zh":"馬上"},{"en":"writer","zh":"作者（寫這段文章的人）"}],
     [{"en":"weather chart","zh":"天氣表"},{"en":"look at the sky","zh":"看天空"},{"en":"First","zh":"首先"},{"en":"Next","zh":"接著"},{"en":"cut out","zh":"剪下來"},{"en":"clouds","zh":"雲（複數）"},{"en":"rain","zh":"雨"},{"en":"Then","zh":"然後"},{"en":"a big piece of paper","zh":"一大張紙"},{"en":"sunny days","zh":"晴天"},{"en":"rainy days","zh":"雨天"},{"en":"Lastly","zh":"最後"},{"en":"chart","zh":"圖表"},{"en":"windy","zh":"風大的"},{"en":"names","zh":"名字"}],
     [{"en":"mail carrier","zh":"郵差"},{"en":"This morning","zh":"今天早上"},{"en":"had","zh":"有（have 的過去式）"},{"en":"letter","zh":"信"},{"en":"friend","zh":"朋友"},{"en":"Canada","zh":"加拿大"},{"en":"was","zh":"是（is 的過去式）"},{"en":"there was","zh":"有（there is 的過去式）"},{"en":"dance","zh":"跳舞"},{"en":"wanted","zh":"想要（want 的過去式）"},{"en":"show it to everyone","zh":"給大家看"},{"en":"put","zh":"放了（put 的過去式也是 put）"},{"en":"library","zh":"圖書館"},{"en":"brought","zh":"帶來（bring 的過去式）"},{"en":"live","zh":"住"}],
+  ],
+  "2026-11-5": [
+    [{"en":"Stardew Valley","zh":"《星露谷物語》（遊戲名稱）"},{"en":"Pelican Town","zh":"鵜鶘鎮（遊戲裡的小鎮）"},{"en":"different","zh":"不同的"},{"en":"jobs","zh":"工作（複數）"},{"en":"fish shop","zh":"魚店"},{"en":"beach","zh":"海灘"},{"en":"builds","zh":"蓋、建造"},{"en":"tools","zh":"工具（複數）"},{"en":"better","zh":"更好"},{"en":"general store","zh":"雜貨店"},{"en":"seeds","zh":"種子（複數）"},{"en":"town doctor","zh":"鎮上的醫生"},{"en":"new","zh":"新來的"},{"en":"grow crops","zh":"種農作物"},{"en":"take care of","zh":"照顧"}],
+    [{"en":"evening","zh":"傍晚、晚上"},{"en":"Stardrop Saloon","zh":"星之果實酒吧（遊戲裡的餐廳酒吧）"},{"en":"saloon","zh":"酒吧、餐館"},{"en":"cooks","zh":"煮"},{"en":"works","zh":"工作"},{"en":"drinks","zh":"飲料（複數）"},{"en":"tables","zh":"桌子（複數）"},{"en":"salad","zh":"沙拉"},{"en":"talks and laughs","zh":"聊天、大笑"},{"en":"because","zh":"因為"},{"en":"is full of","zh":"充滿了"},{"en":"noon","zh":"中午"}],
+    [{"en":"gets up","zh":"起床"},{"en":"has breakfast","zh":"吃早餐"},{"en":"goes out to sea","zh":"出海"},{"en":"boat","zh":"船"},{"en":"catches","zh":"抓、捕"},{"en":"all morning","zh":"一整個早上"},{"en":"goes home","zh":"回家"},{"en":"takes a nap","zh":"睡午覺"},{"en":"has dinner","zh":"吃晚餐"},{"en":"goes to bed","zh":"上床睡覺"},{"en":"hard","zh":"辛苦的"},{"en":"sea","zh":"海"},{"en":"sleep late","zh":"睡到很晚"}],
+    [{"en":"sixth grade","zh":"六年級"},{"en":"grows up","zh":"長大"},{"en":"would like to","zh":"想要"},{"en":"ask questions","zh":"問問題"},{"en":"write stories","zh":"寫故事"},{"en":"short","zh":"短的"},{"en":"news story","zh":"新聞報導"},{"en":"school newspaper","zh":"校刊、學校的報紙"},{"en":"so","zh":"所以"},{"en":"He'd like to","zh":"他想要……（He'd 是 He would 的縮寫）"},{"en":"work hard","zh":"努力"},{"en":"will get","zh":"會得到"}],
+    [{"en":"is putting on a play","zh":"正在準備演一齣戲"},{"en":"play","zh":"戲劇、話劇"},{"en":"where to stand","zh":"站在哪裡"},{"en":"what to say","zh":"說什麼"},{"en":"ship's captain","zh":"船長"},{"en":"lights","zh":"燈光"},{"en":"music","zh":"音樂"},{"en":"help him with","zh":"幫他做……"},{"en":"On the day of the show","zh":"演出當天"},{"en":"fifth grade","zh":"五年級"},{"en":"dance","zh":"跳舞"},{"en":"parents","zh":"家長（複數）"},{"en":"watch","zh":"觀看"},{"en":"writer","zh":"作者（寫這段文章的人）"},{"en":"plays","zh":"扮演"}],
   ],
 };
 function weekDrillFor(monthStr, weekN) { return WEEK_DRILLS[monthStr + "-" + weekN] || null; }

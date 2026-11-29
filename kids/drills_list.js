@@ -139,4 +139,9 @@ const DRILLS = [
   { day: 134, date: "2026-11-25", theme: "vocab", kind: "vocab", eng: "每日測驗", zh: "第4週 科技與3C＋文法根基", icon: "💻" },
   { day: 135, date: "2026-11-26", theme: "vocab", kind: "vocab", eng: "每日測驗", zh: "第4週 科技與3C＋文法根基", icon: "💻" },
   { day: 136, date: "2026-11-27", theme: "vocab", kind: "vocab", eng: "每日測驗", zh: "第4週 科技與3C＋文法根基", icon: "💻" },
+  { day: 137, date: "2026-11-30", theme: "vocab", kind: "vocab", eng: "每日測驗", zh: "第5週 職業與夢想＋文法根基", icon: "👩‍🚀" },
+  { day: 138, date: "2026-12-01", theme: "vocab", kind: "vocab", eng: "每日測驗", zh: "第5週 職業與夢想＋文法根基", icon: "👩‍🚀" },
+  { day: 139, date: "2026-12-02", theme: "vocab", kind: "vocab", eng: "每日測驗", zh: "第5週 職業與夢想＋文法根基", icon: "👩‍🚀" },
+  { day: 140, date: "2026-12-03", theme: "vocab", kind: "vocab", eng: "每日測驗", zh: "第5週 職業與夢想＋文法根基", icon: "👩‍🚀" },
+  { day: 141, date: "2026-12-04", theme: "vocab", kind: "vocab", eng: "每日測驗", zh: "第5週 職業與夢想＋文法根基", icon: "👩‍🚀" },
 ];
