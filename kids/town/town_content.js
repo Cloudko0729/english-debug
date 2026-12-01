@@ -440,9 +440,58 @@
       zh: "游完泳，泡個溫水澡好舒服。我們幫你家做一個浴缸吧！請帶六顆石頭來。",
       say: "I'm taking a bath. It feels great!", sayZh: "我正在泡澡，好舒服！" },
   ];
+  // ── 加工機與料理 ──
+  // 加工機擺在農莊（佔 1 格，不算裝飾、不加繁榮度），商店買，每種最多 MACHINE_MAX 台。
+  // 放材料扣 COST.cook 體力，隔天（台北日期過了午夜）才能收；晚幾天收也不會壞，一台一次做一份。
+  // 經濟中性：料理售價＝材料賣價合計＋2（魚用最便宜的算），多花 1 體力，所以每體力收益不會超過原本的上限（測試會逐道檢查）。
+  // 料理的用處在送禮（村民的最愛料理 ❤️+2）和之後的任務。how＝食譜卡上的做法（語音 cook_<id>），名字的單字音檔在 audio/words/。
+  var MACHINES = {
+    pot:      { en: "soup pot", zh: "湯鍋",   emoji: "🍲", img: "img/machine/pot.png" },
+    bakeoven: { en: "oven",     zh: "烤箱",   emoji: "🔥", img: "img/machine/bakeoven.png", unlock: { market: 1 } },
+    smoker:   { en: "smoker",   zh: "燻魚架", emoji: "🐟", img: "img/machine/smoker.png", unlock: { harbor: 1 } },
+  };
+  var MACHINE_MAX = 2;
+  // emoji＝料理本身，mini＝角落的小材料圖示（好幾道湯長一樣，靠它分）
+  var RECIPES = {
+    carrot_soup:   { machine: "pot", en: "carrot soup",   zh: "紅蘿蔔湯", emoji: "🥣", mini: "🥕", needs: [{ item: "carrot", n: 2 }],
+                     how: "Cut the carrots. Then cook them in the pot.", howZh: "把紅蘿蔔切塊，然後放進鍋子裡煮。" },
+    potato_soup:   { machine: "pot", en: "potato soup",   zh: "馬鈴薯湯", emoji: "🥣", mini: "🥔", needs: [{ item: "potato", n: 2 }],
+                     how: "Wash the potatoes. Then cook them in the pot.", howZh: "把馬鈴薯洗乾淨，然後放進鍋子裡煮。" },
+    corn_soup:     { machine: "pot", en: "corn soup",     zh: "玉米湯",   emoji: "🥣", mini: "🌽", needs: [{ item: "corn", n: 2 }],
+                     how: "Put the corn in the pot. Cook it until it is soft.", howZh: "把玉米放進鍋子裡，煮到玉米變軟。" },
+    pumpkin_soup:  { machine: "pot", en: "pumpkin soup",  zh: "南瓜湯",   emoji: "🥣", mini: "🎃", needs: [{ item: "pumpkin", n: 2 }],
+                     how: "Cut the pumpkin into pieces. Then cook it in the pot.", howZh: "把南瓜切成小塊，然後放進鍋子裡煮。" },
+    tomato_soup:   { machine: "pot", en: "tomato soup",   zh: "番茄湯",   emoji: "🥣", mini: "🍅", needs: [{ item: "tomato", n: 2 }],
+                     how: "Slice the tomatoes. Then cook them in the pot.", howZh: "把番茄切片，然後放進鍋子裡煮。" },
+    rice_porridge: { machine: "pot", en: "rice porridge", zh: "稀飯",     emoji: "🍚", mini: "🌾", needs: [{ item: "rice", n: 2 }],
+                     how: "Put the rice and some water in the pot. Cook it slowly.", howZh: "把米和一些水放進鍋子裡，慢慢煮。" },
+    carrot_cake:   { machine: "bakeoven", en: "carrot cake",  zh: "紅蘿蔔蛋糕", emoji: "🍰", mini: "🥕", needs: [{ item: "carrot", n: 2 }],
+                     how: "Mix the carrots with flour and eggs. Bake the cake in the oven.", howZh: "把紅蘿蔔和麵粉、蛋拌在一起，放進烤箱烤成蛋糕。" },
+    pumpkin_pie:   { machine: "bakeoven", en: "pumpkin pie",  zh: "南瓜派",     emoji: "🥧", mini: "🎃", needs: [{ item: "pumpkin", n: 2 }],
+                     how: "Put the pumpkin filling in the pie crust. Bake it in the oven.", howZh: "把南瓜餡放進派皮裡，再放進烤箱烤。" },
+    corn_bread:    { machine: "bakeoven", en: "cornbread",   zh: "玉米麵包",   emoji: "🍞", mini: "🌽", needs: [{ item: "corn", n: 2 }],
+                     how: "Mix cornmeal with flour, eggs, and milk. Bake it in the oven.", howZh: "把玉米粗粉和麵粉、蛋、牛奶拌勻，再放進烤箱烤。" },
+    french_fries:  { machine: "bakeoven", en: "French fries", zh: "薯條",       emoji: "🍟", mini: "🥔", needs: [{ item: "potato", n: 2 }],
+                     how: "Cut the potatoes into sticks. Bake them in the oven.", howZh: "把馬鈴薯切成長條，放進烤箱烤。" },
+    // 披薩：課本 Unit 3 的步驟。餐廳番外「披薩之夜」修好（拿到披薩石窯）才會做
+    pizza:         { machine: "bakeoven", en: "pizza", zh: "披薩", emoji: "🍕", mini: "🍅", needs: [{ item: "tomato", n: 2 }, { item: "corn", n: 1 }], unlock: { restaurant: 4 },
+                     how: "First, spread tomato sauce on the dough. Next, add some corn. Lastly, bake it in the oven.",
+                     howZh: "首先，把番茄醬抹在麵團上。接著，加一些玉米。最後，放進烤箱烤。" },
+    smoked_fish:   { machine: "smoker", en: "smoked fish", zh: "燻魚", emoji: "🍢", mini: "🐟", needs: [{ item: "fish", n: 2 }],
+                     how: "Put the fish on the rack. The smoke cooks it slowly.", howZh: "把魚放在架子上，讓煙慢慢把它燻熟。" },
+  };
+  // 料理售價：材料賣價合計＋COOK_EXTRA（魚算最便宜的那種）
+  var COOK_EXTRA = 2;
+  Object.keys(RECIPES).forEach(function (k) {
+    SELL[k] = RECIPES[k].needs.reduce(function (sum, nd) {
+      var each = nd.item === "fish" ? Math.min.apply(null, Object.keys(FISH).map(function (f) { return SELL[f]; })) : SELL[nd.item];
+      return sum + each * nd.n;
+    }, 0) + COOK_EXTRA;
+  });
   var BUY = { carrot_seed: 1, potato_seed: 1, corn_seed: 1, pumpkin_seed: 1, tomato_seed: 1,
-              flowers: 10, tree: 10, lantern: 10, bench: 10, mailbox: 10, rock: 10, fountain: 20, parasol: 10, boat: 20 };
-  var COST = { plant: 2, care: 1, gather: 2, fish: 2, dig: 2 };
+              flowers: 10, tree: 10, lantern: 10, bench: 10, mailbox: 10, rock: 10, fountain: 20, parasol: 10, boat: 20,
+              pot: 15, bakeoven: 20, smoker: 15 };
+  var COST = { plant: 2, care: 1, gather: 2, fish: 2, dig: 2, cook: 1 };
   var NAME = { wood: "木材", stone: "石頭", crop: "作物", carrot_seed: "紅蘿蔔種子", potato_seed: "馬鈴薯種子",
                corn_seed: "玉米種子", pumpkin_seed: "南瓜種子", tomato_seed: "番茄種子",
                rice: "稻米", carrot: "紅蘿蔔", potato: "馬鈴薯", corn: "玉米", pumpkin: "南瓜", tomato: "番茄", ap: "體力", money: "小鎮幣",
@@ -453,6 +502,8 @@
   Object.keys(FISH).forEach(function (k) { NAME[k] = FISH[k].zh; });
   Object.keys(MINERALS).forEach(function (k) { NAME[k] = MINERALS[k].zh; });
   Object.keys(DECOR).forEach(function (k) { if (DECOR[k].indoor) NAME[k] = DECOR[k].zh; });
+  Object.keys(MACHINES).forEach(function (k) { NAME[k] = MACHINES[k].zh; });
+  Object.keys(RECIPES).forEach(function (k) { NAME[k] = RECIPES[k].zh; });
   // 第 n 件（0 起算）：同一位村民的第 2 件要先做完第 1 件
   (function () {
     var nth = {};
@@ -747,7 +798,8 @@
         { emoji: "🥕", en: "carrots", zh: "紅蘿蔔", item: "carrot" },
         { emoji: "🌼", en: "flowers", zh: "花", item: "flowers" },
         { emoji: "🌧️", en: "rainy days", zh: "下雨天" },
-        { emoji: "🦐", en: "shrimp", zh: "蝦子", item: "shrimp" } ],
+        { emoji: "🦐", en: "shrimp", zh: "蝦子", item: "shrimp" },
+        { emoji: "🍰", en: "carrot cake", zh: "紅蘿蔔蛋糕", item: "carrot_cake", love: true } ],
       dislikes: [{ emoji: "📢", en: "loud noise", zh: "很吵的聲音" }, { emoji: "📄", en: "torn pages", zh: "破掉的書頁" }],
       intro: "Hi, I'm Mia. I'm the town librarian. I love quiet rainy days and a good story. I'm a little shy, but I always want to hear about your day.",
       introZh: "嗨，我是 Mia，小鎮的圖書館員。我喜歡安靜的下雨天和好看的故事。我有點害羞，但我一直都很想聽你說說你的一天。",
@@ -763,7 +815,8 @@
         { emoji: "🥔", en: "potatoes", zh: "馬鈴薯", item: "potato" },
         { emoji: "🪑", en: "benches", zh: "長椅", item: "bench" },
         { emoji: "😂", en: "jokes", zh: "笑話" },
-        { emoji: "⚙️", en: "iron ore", zh: "鐵礦", item: "iron" } ],
+        { emoji: "⚙️", en: "iron ore", zh: "鐵礦", item: "iron" },
+        { emoji: "🍟", en: "French fries", zh: "薯條", item: "french_fries", love: true } ],
       dislikes: [{ emoji: "🔧", en: "broken tools", zh: "壞掉的工具" }, { emoji: "🍽️", en: "eating alone", zh: "一個人吃飯" }],
       intro: "Hello! I'm Leo, the town carpenter. I can fix almost anything with my hammer. I get angry fast, but I say sorry fast too!",
       introZh: "哈囉！我是 Leo，小鎮的木匠。我拿著鐵鎚幾乎什麼都修得好。我很容易生氣，但我道歉也很快！",
@@ -780,7 +833,8 @@
         { emoji: "🌾", en: "rice", zh: "稻米", item: "rice" },
         { emoji: "🥔", en: "potatoes", zh: "馬鈴薯", item: "potato" },
         { emoji: "🎶", en: "singing", zh: "唱歌" },
-        { emoji: "🐟", en: "salmon", zh: "鮭魚", item: "salmon" } ],
+        { emoji: "🐟", en: "salmon", zh: "鮭魚", item: "salmon" },
+        { emoji: "🍞", en: "cornbread", zh: "玉米麵包", item: "corn_bread", love: true } ],
       dislikes: [{ emoji: "🔥", en: "burnt bread", zh: "烤焦的麵包" }, { emoji: "⏰", en: "being late", zh: "遲到" }],
       intro: "Good morning! I'm Nora, the baker. I get up very early to make bread. Please come and eat with me!",
       introZh: "早安！我是 Nora，麵包師。我每天很早起來做麵包。歡迎來跟我一起吃！",
@@ -798,7 +852,8 @@
         { emoji: "🥁", en: "playing the drums", zh: "打鼓" },
         { emoji: "🏮", en: "lanterns", zh: "燈籠", item: "lantern" },
         { emoji: "🌾", en: "rice", zh: "稻米", item: "rice" },
-        { emoji: "🦀", en: "crabs", zh: "螃蟹", item: "crab" } ],
+        { emoji: "🦀", en: "crabs", zh: "螃蟹", item: "crab" },
+        { emoji: "🍕", en: "pizza", zh: "披薩", item: "pizza", love: true } ],
       dislikes: [{ emoji: "🌧️", en: "rainy days", zh: "下雨天" }, { emoji: "🛏️", en: "going to bed early", zh: "早早上床睡覺" }],
       intro: "Hey! I'm Ben. I'm twelve years old. I love soccer and music. One day I want to play the drums on a big stage!",
       introZh: "嘿！我是 Ben，今年十二歲。我喜歡足球和音樂。總有一天，我要在大舞台上打鼓！",
@@ -815,7 +870,8 @@
         { emoji: "🗺️", en: "old maps", zh: "舊地圖" },
         { emoji: "🍵", en: "hot tea", zh: "熱茶" },
         { emoji: "💎", en: "amethysts", zh: "紫水晶", item: "amethyst" },
-        { emoji: "🌳", en: "trees", zh: "樹", item: "tree" } ],
+        { emoji: "🌳", en: "trees", zh: "樹", item: "tree" },
+        { emoji: "🍢", en: "smoked fish", zh: "燻魚", item: "smoked_fish", love: true } ],
       dislikes: [{ emoji: "📦", en: "messy shelves", zh: "亂七八糟的貨架" }, { emoji: "⌛", en: "waiting in line", zh: "排隊等候" }],
       intro: "Hello there. I'm Sam. I travel from town to town and sell things from far away. This town is lively now, so I want to stay a while.",
       introZh: "你好。我是 Sam。我從一個小鎮旅行到另一個小鎮，賣遠方來的東西。這個小鎮現在很熱鬧，所以我想待一陣子。",
@@ -833,7 +889,8 @@
         { emoji: "🌳", en: "trees", zh: "樹", item: "tree" },
         { emoji: "🎨", en: "drawing", zh: "畫畫" },
         { emoji: "☀️", en: "sunny mornings", zh: "晴朗的早晨" },
-        { emoji: "💠", en: "shiny quartz", zh: "亮晶晶的石英", item: "quartz" } ],
+        { emoji: "💠", en: "shiny quartz", zh: "亮晶晶的石英", item: "quartz" },
+        { emoji: "🥧", en: "pumpkin pie", zh: "南瓜派", item: "pumpkin_pie", love: true } ],
       dislikes: [{ emoji: "🌬️", en: "cold wind", zh: "冷風" }, { emoji: "👣", en: "people stepping on flowers", zh: "有人踩到花" }],
       intro: "Hi! I'm Lily. I sell flowers. I think every town needs more colors!",
       introZh: "嗨！我是 Lily，我賣花。我覺得每個小鎮都需要多一點顏色！",
@@ -851,7 +908,8 @@
         { emoji: "🚶", en: "long walks", zh: "散步走很遠" },
         { emoji: "🌾", en: "rice", zh: "稻米", item: "rice" },
         { emoji: "💬", en: "talking with everyone", zh: "跟大家聊天" },
-        { emoji: "🐟", en: "sardines", zh: "沙丁魚", item: "sardine" } ],
+        { emoji: "🐟", en: "sardines", zh: "沙丁魚", item: "sardine" },
+        { emoji: "🍚", en: "rice porridge", zh: "稀飯", item: "rice_porridge", love: true } ],
       dislikes: [{ emoji: "✉️", en: "lost letters", zh: "寄丟的信" }, { emoji: "☔", en: "wet letters", zh: "被雨淋濕的信" }],
       intro: "Hi there! I'm Tom, the mail carrier. I walk all over town every day. I know everyone's name!",
       introZh: "你好！我是 Tom，郵差。我每天走遍整個小鎮，我知道每個人的名字！",
@@ -869,7 +927,8 @@
         { emoji: "🐟", en: "tuna", zh: "鮪魚", item: "tuna" },
         { emoji: "🐙", en: "octopuses", zh: "章魚", item: "octopus" },
         { emoji: "🥔", en: "potatoes", zh: "馬鈴薯", item: "potato" },
-        { emoji: "🌅", en: "early mornings", zh: "清晨" } ],
+        { emoji: "🌅", en: "early mornings", zh: "清晨" },
+        { emoji: "🥣", en: "potato soup", zh: "馬鈴薯湯", item: "potato_soup", love: true } ],
       dislikes: [{ emoji: "⛈️", en: "storms", zh: "暴風雨" }, { emoji: "🕸️", en: "empty nets", zh: "空空的漁網" }],
       intro: "Hello! I'm Jack. I'm a fisherman. I go out to sea every morning before the sun comes up. The sea is my best friend.",
       introZh: "哈囉！我是 Jack，我是漁夫。我每天早上太陽出來前就出海。大海是我最好的朋友。",
@@ -887,7 +946,8 @@
         { emoji: "🥕", en: "carrots", zh: "紅蘿蔔", item: "carrot" },
         { emoji: "🎃", en: "pumpkins", zh: "南瓜", item: "pumpkin" },
         { emoji: "🚶", en: "morning walks", zh: "早上散步" },
-        { emoji: "💠", en: "quartz", zh: "石英", item: "quartz" } ],
+        { emoji: "💠", en: "quartz", zh: "石英", item: "quartz" },
+        { emoji: "🥣", en: "pumpkin soup", zh: "南瓜湯", item: "pumpkin_soup", love: true } ],
       dislikes: [{ emoji: "🍬", en: "too much candy", zh: "吃太多糖果" }, { emoji: "🌙", en: "staying up late", zh: "熬夜" }],
       intro: "Hello, I'm Rosa. I'm the town doctor. Do you have a fever or a cough? Come and see me. And don't forget to eat your vegetables!",
       introZh: "你好，我是 Rosa，小鎮的醫生。你發燒或咳嗽了嗎？來找我吧。還有，別忘了吃蔬菜！",
@@ -905,7 +965,8 @@
         { emoji: "🏃", en: "running on the beach", zh: "在海灘上跑步" },
         { emoji: "🌽", en: "corn", zh: "玉米", item: "corn" },
         { emoji: "🦀", en: "crabs", zh: "螃蟹", item: "crab" },
-        { emoji: "🟡", en: "gold ore", zh: "金礦", item: "gold" } ],
+        { emoji: "🟡", en: "gold ore", zh: "金礦", item: "gold" },
+        { emoji: "🥣", en: "corn soup", zh: "玉米湯", item: "corn_soup", love: true } ],
       dislikes: [{ emoji: "🗑️", en: "trash on the beach", zh: "海灘上的垃圾" }, { emoji: "🛋️", en: "lazy days", zh: "懶洋洋的日子" }],
       intro: "Hey! I'm Max. I'm a lifeguard. I keep everyone safe in the water. I love swimming and running. Do you want to race me?",
       introZh: "嘿！我是 Max，我是救生員。我負責讓大家在水裡平安。我喜歡游泳和跑步。你想跟我比賽嗎？",
@@ -1242,7 +1303,7 @@
   var api = { CROPS: CROPS, SELL: SELL, BUY: BUY, DECOR: DECOR, COST: COST, NAME: NAME, CARE_BONUS: CARE_BONUS, FILL_EXTRA: FILL_EXTRA,
               QUESTS: QUESTS, PHOTO_PROSPERITY: PHOTO_PROSPERITY,
               FISH: FISH, FISH_TIER: FISH_TIER, MINERALS: MINERALS, MINE_FLOORS: MINE_FLOORS, MINE_STONE_SAY: MINE_STONE_SAY, LINES: LINES,
-              HOUSE: HOUSE, CRAFTS: CRAFTS, CRAFT_HEARTS: CRAFT_HEARTS,
+              HOUSE: HOUSE, CRAFTS: CRAFTS, CRAFT_HEARTS: CRAFT_HEARTS, MACHINES: MACHINES, MACHINE_MAX: MACHINE_MAX, RECIPES: RECIPES, COOK_EXTRA: COOK_EXTRA,
               LANDMARKS: LANDMARKS, PROSPERITY: PROSPERITY, VILLAGERS: VILLAGERS, WEEKS: WEEKS, CHATS: CHATS, AWARDS: AWARDS };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.TownContent = api;

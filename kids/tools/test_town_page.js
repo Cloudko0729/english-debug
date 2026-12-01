@@ -395,6 +395,46 @@ ok("一般帳號就算呼叫也不會加", run("T.apTotal(st)") === apA);
 run("pick('test')"); ok("換回來進度還在", G.st.hearts.Mia === miaH0 + 1);
 ok("存檔帶 savedAt（雲端合併用）", !isNaN(Date.parse(JSON.parse(store.get("kidsTown.v1.test")).savedAt)));
 
+console.log("\n── 加工機：買、擺、做、隔天收、賣、送 ──");
+{
+  run("pick('test')");
+  day("2026-12-01");
+  run("testBoost(50); st.money = 200; st.inv.carrot = 2; st.town.market = st.town.market || 0; render(); tab('shop')");
+  ok("商店有加工機區和料理圖鑑", el("p-shop").innerHTML.includes("🍳 加工機") && el("p-shop").innerHTML.includes("📖 料理圖鑑"));
+  ok("可以買湯鍋", el("p-shop").innerHTML.includes("T.buy(st,'pot',1,C)"));
+  run("act(T.buy(st,'pot',1,C))");
+  // 找一塊空地
+  const spot = run("(() => { for (let y = 2; y < 10; y++) for (let x = 3; x < 16; x++) if (T.areaFree(st, x, y, 1, 1)) return [x, y]; })()");
+  run(`tab('farm'); tapCell(${spot[0]},${spot[1]})`);
+  ok("空地面板有「擺湯鍋」", el("sheet").innerHTML.includes("T.placeMachine(st,'pot'"));
+  run(`act(T.placeMachine(st,'pot',${spot[0]},${spot[1]},C)); sel = null; render()`);
+  ok("農莊畫出湯鍋", el("map").innerHTML.includes('class="machine') && el("map").innerHTML.includes("img/machine/pot.png"));
+  const mid = run("st.farm.machines[0].id");
+  run(`tapThing('${mid}')`);
+  const sh = el("sheet").innerHTML;
+  ok("湯鍋面板列出 6 道湯和做法語音", sh.includes("carrot soup") && sh.includes("rice porridge") && sh.includes("cook_carrot_soup") && !sh.includes("carrot cake"));
+  ok("紅蘿蔔夠了可以按「放進去」", sh.includes(`cookDish('${mid}','carrot_soup')`));
+  ok("寫出誰最愛這道", sh.includes("Rosa 的最愛"));
+  run(`cookDish('${mid}','carrot_soup')`);
+  ok("放進去了，格子上有 ⏳", G.st.farm.machines[0].job && el("map").innerHTML.includes("⏳"));
+  run(`tapThing('${mid}')`);
+  ok("面板寫明天才好、不能收回", el("sheet").innerHTML.includes("明天就好了") && !el("sheet").innerHTML.includes("storeMachine"));
+  day("2026-12-02");
+  ok("隔天格子變 ✅", el("map").innerHTML.includes("✅"));
+  run(`tapThing('${mid}')`);
+  ok("面板有收起來的按鈕", el("sheet").innerHTML.includes(`collectDish('${mid}')`));
+  run(`collectDish('${mid}')`);
+  ok("收到紅蘿蔔湯", G.st.inv.carrot_soup === 1 && G.st.cooked.carrot_soup === 1);
+  run("tab('shop')");
+  ok("出貨區有紅蘿蔔湯、圖鑑記到 1 道", el("p-shop").innerHTML.includes("T.sell(st,'carrot_soup'") && el("p-shop").innerHTML.includes("1/" + run("Object.keys(C.RECIPES).length")));
+  run("st.inv.carrot_cake = 1; openFolk('Mia')");
+  ok("送禮列出 Mia 的最愛紅蘿蔔蛋糕 ❤️+2", el("folkBox").innerHTML.includes("giveGift('Mia','carrot_cake')") && el("folkBox").innerHTML.includes("❤️+2"));
+  const h0 = run("st.hearts.Mia || 0");
+  run("giveGift('Mia','carrot_cake')");
+  ok("送了好感 +2（或到上限）", G.st.hearts.Mia === Math.min(20, h0 + 2), G.st.hearts.Mia);
+  run("closeFolk(); tab('farm')");
+}
+
 console.log("\n── 登入與雲端 ──");
 const pushed = [];
 S.cloudSave = s => pushed.push(s);

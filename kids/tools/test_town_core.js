@@ -973,5 +973,113 @@ console.log("\n── 跟村民一起做家具 ──");
   ok("舊存檔沒有 home／crafts 也讀得進來", no.home.level === 1 && Array.isArray(no.home.items) && typeof no.crafts === "object");
 }
 
+console.log("\n── 加工機與料理 ──");
+{
+  const day = "2026-12-01", next = "2026-12-02";
+  ok("每道料理都在背包欄位裡", Object.keys(C.RECIPES).every(k => k in fresh().inv));
+  ok("每道料理都有中英文名、做法、售價，機器存在", Object.keys(C.RECIPES).every(k => {
+    const r = C.RECIPES[k];
+    return r.en && r.zh && r.how && r.howZh && C.SELL[k] > 0 && C.MACHINES[r.machine] && C.NAME[k] === r.zh && r.needs.length;
+  }));
+  ok("每台加工機商店都有價錢", Object.keys(C.MACHINES).every(k => C.BUY[k] > 0 && C.NAME[k]));
+  ok("每台加工機至少做得出一道料理", Object.keys(C.MACHINES).every(k => T.recipesFor(k, C).length > 0));
+  // 經濟中性：料理多賺的錢 ≤ 做料理花的體力 × 2 幣（材料本身每體力 ≤ 2.4，混起來就不會超過 2.4）
+  const cheapFish = Math.min(...Object.keys(C.FISH).map(k => C.SELL[k]));
+  Object.keys(C.RECIPES).forEach(k => {
+    const inVal = C.RECIPES[k].needs.reduce((s, nd) => s + (nd.item === "fish" ? cheapFish : C.SELL[nd.item]) * nd.n, 0);
+    ok(k + " 售價 " + C.SELL[k] + " ≤ 材料 " + inVal + " ＋ " + C.COST.cook + " 體力 × 2", C.SELL[k] - inVal <= C.COST.cook * 2);
+  });
+  ok("料理只用得到作物或魚（才補得了或釣得到）", Object.values(C.RECIPES).every(r => r.needs.every(nd => C.CROPS[nd.item] || C.FISH[nd.item] || nd.item === "fish")));
+  ok("每位村民剛好一道最愛料理", Object.keys(C.VILLAGERS).every(v => C.VILLAGERS[v].likes.filter(x => x.love && C.RECIPES[x.item]).length === 1));
+
+  const st = fresh(); give(st, 3, day); st.money = 100;
+  ok("烤箱要市集第 1 階才開賣", !T.buy(st, "bakeoven", 1, C).ok);
+  ok("買湯鍋", T.buy(st, "pot", 1, C).ok && st.money === 100 - C.BUY.pot && st.machinesOwned.pot === 1);
+  T.buy(st, "pot", 1, C);
+  ok("湯鍋最多 2 台", !T.buy(st, "pot", 1, C).ok && T.machineCount(st, "pot") === 2);
+  ok("不能擺在路上或田上", !T.placeMachine(st, "pot", 3, 0, C).ok && !T.placeMachine(st, "pot", 4, 3, C).ok);
+  const pr = T.placeMachine(st, "pot", 8, 6, C);
+  ok("擺到空地", pr.ok && st.farm.machines.length === 1 && st.machinesOwned.pot === 1);
+  const m = st.farm.machines[0];
+  ok("加工機佔格子：不能再開田或擺裝飾在上面", T.occupied(st, 8, 6) === m.id && !T.addField(st, 7, 5).ok);
+  ok("材料不夠不能做", !T.cook(st, m.id, "carrot_soup", day, C).ok);
+  ok("湯鍋不能烤蛋糕", !T.cook(st, m.id, "carrot_cake", day, C).ok);
+  st.inv.carrot = 3;
+  const ap0 = T.apTotal(st);
+  const cr = T.cook(st, m.id, "carrot_soup", day, C);
+  ok("放兩根紅蘿蔔做湯：扣 1 體力、2 根紅蘿蔔", cr.ok && T.apTotal(st) === ap0 - C.COST.cook && st.inv.carrot === 1, cr.msg);
+  ok("一台一次一份", !T.cook(st, m.id, "carrot_soup", day, C).ok);
+  ok("當天收不到", !T.collect(st, m.id, day, C).ok && !T.machineReady(m, day));
+  ok("做的時候不能收回背包", !T.storeMachine(st, m.id).ok);
+  ok("搬家可以，料理跟著走", T.move(st, m.id, 9, 6).ok && m.job && m.job.recipe === "carrot_soup");
+  const co = T.collect(st, m.id, next, C);
+  ok("隔天收到 1 碗湯、圖鑑 +1", co.ok && co.first && st.inv.carrot_soup === 1 && st.cooked.carrot_soup === 1 && !m.job);
+  ok("晚幾天收也不會壞", (() => { st.inv.carrot = 2; T.cook(st, m.id, "carrot_soup", next, C); return T.collect(st, m.id, "2026-12-09", C).ok && st.inv.carrot_soup === 2; })());
+  const money0 = st.money;
+  ok("料理可以賣", T.sell(st, "carrot_soup", 1, C).ok && st.money === money0 + C.SELL.carrot_soup);
+  ok("空的可以收回背包", T.storeMachine(st, m.id).ok && st.machinesOwned.pot === 2 && !st.farm.machines.length);
+
+  // 用小鎮幣補材料
+  const s2 = fresh(); give(s2, 1, day); s2.money = 40; T.buy(s2, "pot", 1, C); T.placeMachine(s2, "pot", 8, 6, C);
+  const id2 = s2.farm.machines[0].id; s2.inv.potato = 1;
+  const fb = T.cook(s2, id2, "potato_soup", day, C, { buy: true });
+  ok("缺 1 顆馬鈴薯用錢補（賣價＋1）", fb.ok && s2.money === 40 - C.BUY.pot - (C.SELL.potato + C.FILL_EXTRA) && s2.inv.potato === 0, fb.msg);
+  // 燻魚：任何魚，先用最便宜的；魚不能用錢補
+  s2.town.harbor = 1; s2.money = 100; T.buy(s2, "smoker", 1, C); T.placeMachine(s2, "smoker", 10, 6, C);
+  const sm = s2.farm.machines.find(q => q.type === "smoker");
+  s2.inv.sardine = 1;
+  ok("魚不夠不能用錢補", !T.cook(s2, sm.id, "smoked_fish", day, C, { buy: true }).ok);
+  s2.inv.pufferfish = 1; s2.inv.eel = 1;
+  ok("燻魚先用最便宜的魚", T.cook(s2, sm.id, "smoked_fish", day, C).ok && s2.inv.pufferfish === 1 && !s2.inv.sardine && !s2.inv.eel);
+  // 披薩要餐廳番外修好
+  s2.town.market = 1; T.buy(s2, "bakeoven", 1, C); T.placeMachine(s2, "bakeoven", 11, 6, C);
+  const ov = s2.farm.machines.find(q => q.type === "bakeoven");
+  s2.inv.tomato = 2; s2.inv.corn = 1;
+  ok("餐廳番外還沒修好不能做披薩", !T.cook(s2, ov.id, "pizza", day, C).ok);
+  s2.town.restaurant = 4;
+  ok("修好就能做披薩", T.cook(s2, ov.id, "pizza", day, C).ok && s2.inv.tomato === 0 && s2.inv.corn === 0);
+
+  // 送最愛料理 ❤️+2
+  const s3 = fresh(); s3.inv.carrot_cake = 1; s3.inv.carrot = 1;
+  const g = T.gift(s3, "Mia", "carrot_cake", day, C);
+  ok("送 Mia 紅蘿蔔蛋糕（最愛）❤️ +2", g.ok && s3.hearts.Mia === 2 && g.msg.includes("+2"), g.msg);
+  ok("其他喜歡的東西還是 +1", T.gift(s3, "Mia", "carrot", next, C).ok && s3.hearts.Mia === 3);
+  s3.hearts.Leo = T.HEART_MAX - 1; s3.inv.french_fries = 1;
+  ok("好感不會超過上限", T.gift(s3, "Leo", "french_fries", day, C).ok && s3.hearts.Leo === T.HEART_MAX);
+  ok("不是最愛的料理不能送", !T.gift(s3, "Leo", "carrot_cake", next, C).ok);
+
+  // 存檔
+  const s4 = fresh(); s4.money = 50; give(s4, 1, day); T.buy(s4, "pot", 2, C); T.placeMachine(s4, "pot", 8, 6, C); s4.inv.rice = 2;
+  T.cook(s4, s4.farm.machines[0].id, "rice_porridge", day, C);
+  const n4 = T.normalize(JSON.parse(JSON.stringify(s4)), "test", day, C);
+  ok("存檔重開：機器、料理、背包都在", n4.farm.machines.length === 1 && n4.farm.machines[0].job.recipe === "rice_porridge" && n4.machinesOwned.pot === 1);
+  const bad = JSON.parse(JSON.stringify(s4));
+  bad.machinesOwned = { pot: 9, robot: 2 };
+  bad.farm.machines.push({ id: "m90", type: "pot", x: 1, y: 1, job: null }, { id: "m91", type: "pot", x: 12, y: 7, job: { recipe: "carrot_cake", start: day } },
+    { id: "m92", type: "pot", x: 13, y: 7, job: null }, { id: "<b>", type: "pot", x: 14, y: 7 }, { id: "m93", type: "pot", x: 8, y: 6 });
+  bad.cooked = { carrot_soup: 3, robot: 9 };
+  const nb = T.normalize(bad, "test", day, C);
+  ok("壞存檔：擺在房子上、重疊、壞 id 都丟掉，總數不超過 2 台", T.machineCount(nb, "pot") === 2 && nb.farm.machines.every(q => /^m\d+$/.test(q.id) && T.terrainAt(q.x, q.y) === "free"), nb.farm.machines);
+  ok("壞存檔：湯鍋裡的蛋糕清掉、沒有的機器和料理不收", !nb.farm.machines.some(q => q.job && q.job.recipe === "carrot_cake") && !nb.machinesOwned.robot && !nb.cooked.robot && nb.cooked.carrot_soup === 3);
+  const old = JSON.parse(JSON.stringify(fresh())); delete old.machinesOwned; delete old.cooked; delete old.farm.machines; delete old.inv.pizza;
+  const no = T.normalize(old, "test", day, C);
+  ok("舊存檔沒有加工機也讀得進來", Array.isArray(no.farm.machines) && !Object.keys(no.machinesOwned).length && no.inv.pizza === 0);
+}
+
+{
+  const day = "2026-12-01";
+  const s5 = fresh(); s5.money = 50; T.buy(s5, "pot", 2, C); T.placeMachine(s5, "pot", 8, 6, C);
+  const raw5 = JSON.parse(JSON.stringify(s5)); raw5.nextId = 2; raw5.farm.machines[0].id = "m2";
+  const n5 = T.normalize(raw5, "test", day, C);
+  T.placeMachine(n5, "pot", 9, 6, C);
+  ok("存檔的 nextId 太小：新擺的機器不會跟舊的同一個 id", new Set(n5.farm.machines.map(q => q.id)).size === 2, n5.farm.machines.map(q => q.id));
+  const raw6 = JSON.parse(JSON.stringify(s5)); raw6.farm.machines[0].job = { recipe: "rice_porridge", start: "2026-99-99" };
+  const raw7 = JSON.parse(JSON.stringify(s5)); raw7.farm.machines[0].job = { recipe: "rice_porridge", start: "2030-01-01" };
+  ok("存檔裡不存在的日期、未來的日期 → 當作今天放的，明天就收得到",
+    T.normalize(raw6, "test", day, C).farm.machines[0].job.start === day && T.normalize(raw7, "test", day, C).farm.machines[0].job.start === day);
+  const s6 = fresh(); s6.inv.pufferfish = 1; s6.inv.sardine = 1; s6.inv.tuna = 2;
+  eq("燻魚預覽：先用最便宜的", T.fishPlan(s6, 2, C), [{ k: "sardine", n: 1 }, { k: "tuna", n: 1 }]);
+}
+
 console.log(`\n${fail === 0 ? "✅" : "❌"} pass ${pass} / fail ${fail}\n`);
 process.exit(fail ? 1 : 0);

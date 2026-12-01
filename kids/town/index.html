@@ -105,6 +105,14 @@ h2{font-size:1.05rem;margin:4px 0 10px;font-weight:900}
 .item .top{display:flex;align-items:center;gap:8px}
 .item .em{font-size:1.6rem}
 .decor .di{width:92%;height:92%;vertical-align:middle}
+.machine{background:var(--grass);display:flex;align-items:center;justify-content:center;font-size:clamp(14px,3.6vw,24px);cursor:pointer;z-index:1;position:relative}
+.machine .di{width:92%;height:92%;vertical-align:middle}
+.machine .mb{position:absolute;right:-2px;top:-4px;font-size:.55em;line-height:1}
+.machine.done{box-shadow:inset 0 0 0 3px #ffd25a}
+.dish{position:relative;display:inline-block;line-height:1}
+.dish i{position:absolute;right:-.35em;bottom:-.2em;font-size:.55em;font-style:normal}
+.recipe{border:2px solid var(--wood-l);border-radius:8px;padding:8px 10px;margin:6px 0;background:#fff8e6}
+.recipe.lock{opacity:.6}
 details.extra{border:2px solid var(--ap);border-radius:8px;padding:8px 12px;margin:8px 0;background:#fffdf3}
 details.extra summary{font-weight:700;cursor:pointer}
 .rewardbox{display:flex;align-items:center;gap:10px;background:#fff3cf;border:2px dashed var(--ap);border-radius:8px;padding:8px 12px;margin:8px 0}
@@ -444,13 +452,17 @@ function renderToday(d) {
 const ICON = { ap: "⚡", money: "🪙", wood: "🪵", stone: "🪨", fish: "🐟" };
 // 裝飾圖示：有圖的（限定裝飾）用圖，圖載不到就退回 emoji
 const decorIcon = k => { const dd = C.DECOR[k]; return dd.img ? `<img class="fi di" src="${dd.img}" alt="${dd.en}" onerror="this.outerHTML='${dd.emoji}'">` : dd.emoji; };
-const thing = k => C.CROPS[k] || C.DECOR[k] || C.FISH[k] || C.MINERALS[k] || null;
+const thing = k => C.CROPS[k] || C.DECOR[k] || C.FISH[k] || C.MINERALS[k] || C.RECIPES[k] || C.MACHINES[k] || null;
+// 料理：料理圖示＋角落的小材料（好幾道湯長一樣，靠材料分）
+const dishIcon = k => { const r = C.RECIPES[k]; return `<span class="dish">${r.emoji}<i>${r.mini || ""}</i></span>`; };
+// 加工機：有圖用圖，圖載不到退回 emoji
+const machineIcon = k => { const m = C.MACHINES[k]; return `<img class="fi di" src="${m.img}" alt="${m.en}" onerror="this.outerHTML='${m.emoji}'">`; };
 // 魚用畫好的圖（img/fish/<id>.png），emoji 好幾種魚長一樣；圖載不到就退回 emoji
 const fishIcon = k => `<img class="fi" src="img/fish/${k}.png" alt="${C.FISH[k].en}" onerror="this.outerHTML='${C.FISH[k].emoji}'">`;
 // 礦石和石頭也用畫好的圖（img/ore/<id>.png）
 const oreEmoji = k => k === "stone" ? "🪨" : C.MINERALS[k].emoji;
 const oreIcon = k => `<img class="fi" src="img/ore/${k}.png" alt="${k === "stone" ? "stone" : C.MINERALS[k].en}" onerror="this.outerHTML='${oreEmoji(k)}'">`;
-const itemIcon = k => (k === "stone" || C.MINERALS[k]) ? oreIcon(k) : ICON[k] || (C.FISH[k] ? fishIcon(k) : C.DECOR[k] ? decorIcon(k) : (thing(k) && thing(k).emoji)) || "📦";
+const itemIcon = k => (k === "stone" || C.MINERALS[k]) ? oreIcon(k) : ICON[k] || (C.FISH[k] ? fishIcon(k) : C.DECOR[k] ? decorIcon(k) : C.RECIPES[k] ? dishIcon(k) : C.MACHINES[k] ? machineIcon(k) : (thing(k) && thing(k).emoji)) || "📦";
 const itemName = k => C.NAME[k] || k;
 function whereToGet(k) {
   if (k === "ap") return "做英文練習換體力";
@@ -463,6 +475,8 @@ function whereToGet(k) {
     return "去野外的礦坑挖" + (fl > 0 ? `（${C.MINE_FLOORS[fl].zh}以下才挖得到，要先挖 ${C.MINE_FLOORS[fl].at} 次）` : "");
   }
   if (C.CROPS[k]) return (C.CROPS[k].freeSeed ? "種田收成（種子免費）" : "去商店買種子，種田收成") + `，或用小鎮幣補（每個 ${C.SELL[k] + C.FILL_EXTRA} 幣）`;
+  if (C.RECIPES[k]) { const r = C.RECIPES[k], m = C.MACHINES[r.machine]; return `用${m.zh}做：${r.needs.map(nd => itemName(nd.item) + "×" + nd.n).join("＋")}（商店買${m.zh}，擺在農莊）`; }
+  if (C.MACHINES[k]) return "去商店買";
   if (C.DECOR[k] && C.DECOR[k].craft) return `跟 ${C.DECOR[k].craft} 一起做（村民分頁點 ${C.DECOR[k].craft}）`;
   if (C.DECOR[k] && C.DECOR[k].reward) return `修好${C.LANDMARKS[C.DECOR[k].reward].zh}的番外任務就會拿到`;
   if (C.DECOR[k]) return "去商店買（擺在農莊的可以收回再交）";
@@ -599,7 +613,7 @@ function reel() {
 }
 
 function fieldAt(x, y) { return st.farm.fields.find(f => x >= f.x && x <= f.x + 1 && y >= f.y && y <= f.y + 1); }
-function decorAt(x, y) { return st.farm.decor.find(q => q.x === x && q.y === y); }
+function decorAt(x, y) { return st.farm.decor.find(q => q.x === x && q.y === y) || st.farm.machines.find(q => q.x === x && q.y === y); }
 
 function renderMap(d) {
   let h = "";
@@ -626,19 +640,25 @@ function renderMap(d) {
   st.farm.decor.forEach(q => {
     h += `<div class="decor${sel === q.id ? " sel" : ""}" style="grid-column:${q.x + 1};grid-row:${q.y + 1}" onclick="tapThing('${q.id}')">${decorIcon(q.type)}</div>`;
   });
+  // 加工機：右上角 ⏳＝在做、✅＝好了可以收
+  st.farm.machines.forEach(q => {
+    const ready = T.machineReady(q, d), badge = !q.job ? "" : ready ? "✅" : "⏳";
+    h += `<div class="machine${ready ? " done" : ""}${sel === q.id ? " sel" : ""}" style="grid-column:${q.x + 1};grid-row:${q.y + 1}" onclick="tapThing('${q.id}')"
+      aria-label="${C.MACHINES[q.type].zh}">${machineIcon(q.type)}${badge ? `<span class="mb">${badge}</span>` : ""}</div>`;
+  });
   document.getElementById("map").innerHTML = h;
   const growing = st.farm.fields.filter(f => f.crop && !T.isRipe(f, d) && !T.caredToday(f, d)).length;
   const btn = document.getElementById("careBtn");
   btn.disabled = !growing;
   btn.innerHTML = growing ? `🚿 照料 ${growing} 片田（豐收機率 +${C.CARE_BONUS}%） <span class="cost">${T.careCost(st, d, C) ? T.careCost(st, d, C) + "⚡" : "今天付過了"}</span>` : (st.farm.lastCare === d ? "🚿 今天照料過了，明天再來" : "🚿 沒有要照料的田");
   document.getElementById("moveBar").hidden = !moving;
-  if (moving) document.getElementById("moveMsg").textContent = "點一塊空地放下" + (moving.type ? "：" + C.DECOR[moving.type].zh : "");
+  if (moving) document.getElementById("moveMsg").textContent = "點一塊空地放下" + (moving.type ? "：" + C.DECOR[moving.type].zh : moving.machine ? "：" + C.MACHINES[moving.machine].zh : "");
 }
 
 function tapCell(x, y) {
   const t = T.terrainAt(x, y);
   if (moving) {
-    const r = moving.type ? T.placeDecor(st, moving.type, x, y, today(), C) : T.move(st, moving.id, x, y);
+    const r = moving.type ? T.placeDecor(st, moving.type, x, y, today(), C) : moving.machine ? T.placeMachine(st, moving.machine, x, y, C) : T.move(st, moving.id, x, y);
     if (r.ok) { moving = null; sel = null; }
     return act(r);
   }
@@ -665,6 +685,7 @@ function renderSheet(d) {
         ? `<button class="btn" onclick="act(T.addField(st,${sel.x},${sel.y}));sel=null;render()">🟫 開一片田（2×2，免費，${st.farm.fields.length}/${T.maxFields(st)}）</button>`
         : `<span class="muted">🟫 田已經 ${st.farm.fields.length}/${T.maxFields(st)} 片${T.maxFields(st) < T.MAX_FIELDS + T.FIELD_BONUS_MAX ? "，小鎮每修好一階可以多開一片" : ""}</span>`}
       ${owned.map(k => `<button class="btn" onclick="act(T.placeDecor(st,'${k}',${sel.x},${sel.y},today(),C));sel=null;render()">${decorIcon(k)} 擺${C.DECOR[k].zh}（${st.decorOwned[k]}）</button>`).join("")}
+      ${Object.keys(st.machinesOwned).filter(k => st.machinesOwned[k] > 0).map(k => `<button class="btn" onclick="act(T.placeMachine(st,'${k}',${sel.x},${sel.y},C));sel=null;render()">${machineIcon(k)} 擺${C.MACHINES[k].zh}（${st.machinesOwned[k]}）</button>`).join("")}
       <button class="btn" onclick="sel=null;render()">關閉</button></div>
       ${owned.length ? "" : '<p class="muted">裝飾可以在商店買。</p>'}`;
     return;
@@ -688,6 +709,8 @@ function renderSheet(d) {
     h += `<div class="actions"><button class="btn" onclick="moving={id:'${f.id}'};sel=null;render()">↔ 搬家（免費）</button><button class="btn" onclick="sel=null;render()">關閉</button></div>`;
     el.innerHTML = h; return;
   }
+  const mc = T.machineOf(st, sel);
+  if (mc) { el.innerHTML = machineSheet(mc, d); return; }
   const q = st.farm.decor.find(z => z.id === sel);
   if (q) {
     const dd = C.DECOR[q.type];
@@ -698,6 +721,55 @@ function renderSheet(d) {
     return;
   }
   sel = null; el.hidden = true;
+}
+
+// ── 加工機：選食譜、放材料、隔天收 ─────────────────────────────────
+function machineSheet(m, d) {
+  const M = C.MACHINES[m.type];
+  let h = `<h2>${machineIcon(m.type)} ${esc(M.en)} <span class="muted">${esc(M.zh)}</span> <button class="btn" onclick="play(wordAudio('${M.en}'))">🔊</button></h2>`;
+  if (m.job) {
+    const r = C.RECIPES[m.job.recipe];
+    h += T.machineReady(m, d)
+      ? `<p>✅ <b>${esc(r.en)}</b>（${esc(r.zh)}）做好了！收起來不花體力。</p><div class="actions"><button class="btn go" onclick="collectDish('${m.id}')">${dishIcon(m.job.recipe)} 收起來</button></div>`
+      : `<p>⏳ 正在做 <b>${esc(r.en)}</b>（${esc(r.zh)}），${m.job.start} 放進去的，明天就好了。</p>`;
+  } else {
+    h += `<p class="muted">選一道料理，放材料進去要 ${C.COST.cook}⚡，明天來收。料理可以賣，也可以送給最愛它的村民（❤️ +2）。</p>`;
+    h += T.recipesFor(m.type, C).map(k => recipeHtml(k, m.id)).join("");
+  }
+  h += `<div class="actions"><button class="btn" onclick="moving={id:'${m.id}'};sel=null;render()">↔ 搬家</button>
+    ${m.job ? "" : `<button class="btn" onclick="act(T.storeMachine(st,'${m.id}'));sel=null;render()">🎒 收回背包</button>`}
+    <button class="btn" onclick="sel=null;render()">關閉</button></div>`;
+  return h;
+}
+// 一張食譜卡：名字、做法（英文＋語音）、材料、誰最愛、做的按鈕
+function recipeHtml(k, mid) {
+  const r = C.RECIPES[k], open = T.unlocked(st, r);
+  const fans = Object.keys(C.VILLAGERS).filter(v => C.VILLAGERS[v].likes.some(x => x.item === k && x.love));
+  const lockNote = Object.keys(r.unlock || {}).map(L => `${C.LANDMARKS[L].zh}第 ${r.unlock[L]} 階修好後才會做`).join("、");
+  const okAll = r.needs.every(nd => T.haveOf(st, nd.item, C) >= nd.n), ap = T.apTotal(st) >= C.COST.cook;
+  const f = T.craftFill(st, r, C), fillable = r.needs.every(nd => T.haveOf(st, nd.item, C) >= nd.n || T.fillCost(st, nd.item, nd.n, C));
+  return `<div class="recipe${open ? "" : " lock"}"><b>${dishIcon(k)} ${esc(r.en)}</b> <button class="btn" onclick="play(wordAudio('${r.en}'))">🔊</button> <span class="muted">${esc(r.zh)}　賣 ${C.SELL[k]}🪙${fans.length ? "　💖 " + fans.join("、") + " 的最愛" : ""}</span>
+    <div class="line">${esc(r.how)} <button class="btn" onclick="play(townAudio('cook_${k}'))">🔊</button></div><div class="zh">${esc(r.howZh)}</div>
+    <div>材料：${r.needs.map(nd => `${itemIcon(nd.item)} ${esc(itemName(nd.item))} ×${nd.n}（有 ${Math.min(T.haveOf(st, nd.item, C), nd.n)}）`).join("　")}</div>
+    ${fishNote(r)}
+    ${!open ? `<div class="muted">🔒 ${lockNote}</div>` : mid ? `<div class="actions">
+      <button class="btn go" ${okAll && ap ? "" : "disabled"} onclick="cookDish('${mid}','${k}')">放進去 <span class="cost">${C.COST.cook}⚡</span></button>
+      ${f && fillable ? `<button class="btn" ${ap && st.money >= f.cost ? "" : "disabled"} onclick="cookDish('${mid}','${k}',true)">🪙 補齊再做 ${spend(f.cost)}</button>` : ""}</div>` : ""}</div>`;
+}
+// 要用任何魚的料理：先列出這次會用掉哪幾條魚；魚直接賣比做成料理還值錢的話，先提醒
+function fishNote(r) {
+  const nd = r.needs.find(x => x.item === "fish");
+  if (!nd) return "";
+  const plan = T.fishPlan(st, nd.n, C);
+  if (!plan.length) return `<div class="muted">🐟 哪一種魚都可以，會先用最便宜的。</div>`;
+  const worth = plan.reduce((a, p) => a + C.SELL[p.k] * p.n, 0), k = Object.keys(C.RECIPES).find(x => C.RECIPES[x] === r);
+  return `<div class="muted">🐟 這次會用：${plan.map(p => `${itemIcon(p.k)} ${esc(C.FISH[p.k].zh)}×${p.n}`).join("、")}（會先用最便宜的）</div>`
+    + (worth > C.SELL[k] - C.COST.cook * 2 ? `<div class="spend" style="font-size:.85rem;font-weight:400">⚠️ 這些魚直接賣 ${worth}🪙，做成${esc(r.zh)}只賣 ${C.SELL[k]}🪙。想送給最愛的人再做，想賺錢就直接賣魚。</div>` : "");
+}
+function cookDish(id, k, buy) { act(T.cook(st, id, k, today(), C, buy ? { buy: true } : undefined)); }
+function collectDish(id) {
+  const r = act(T.collect(st, id, today(), C));
+  if (r && r.ok) play(wordAudio(C.RECIPES[r.dish].en));
 }
 
 // ── 我的家（屋內） ─────────────────────────────────────────────────
@@ -789,12 +861,30 @@ function renderShop() {
     return `<div class="item"><div class="top"><span class="em">${dd.emoji}</span><div><div class="en">${dd.en}</div><div class="zh">${dd.zh}　背包 <span class="n">${st.decorOwned[k] || 0}</span></div></div></div>
       ${open ? `<button class="btn" onclick="act(T.buy(st,'${k}',1,C))">買 ${spend(C.BUY[k])}</button>` : `<span class="muted">🔒 ${lockNote(dd)}</span>`}</div>`;
   }).join("");
+  const machines = Object.keys(C.MACHINES).map(k => {
+    const M = C.MACHINES[k], open = T.unlocked(st, M), n = T.machineCount(st, k), full = n >= C.MACHINE_MAX;
+    const makes = T.recipesFor(k, C).map(r => C.RECIPES[r].zh).join("、");
+    return `<div class="item"><div class="top"><span class="em">${machineIcon(k)}</span><div><div class="en">${M.en}</div><div class="zh">${M.zh}　有 <span class="n">${n}</span>/${C.MACHINE_MAX}　背包 <span class="n">${st.machinesOwned[k] || 0}</span><br>做：${makes}</div></div></div>
+      ${!open ? `<span class="muted">🔒 ${lockNote(M)}</span>` : full ? `<span class="muted">已經 ${C.MACHINE_MAX} 台了</span>` : `<button class="btn" onclick="act(T.buy(st,'${k}',1,C))">買 ${spend(C.BUY[k])}</button>`}</div>`;
+  }).join("");
   document.getElementById("p-shop").innerHTML = `
     <h2>📦 出貨</h2><p class="muted">作物賣掉換小鎮幣。稻米種子永遠免費，錢花光也能重新開始。</p><div class="grid2">${sellRows}</div>
     <h2 style="margin-top:16px">🌱 種子</h2><div class="grid2">${seeds}</div>
     <h2 style="margin-top:16px">🌼 裝飾</h2><p class="muted">擺在農莊裡不會賺錢，但每件會讓繁榮度 +${C.PROSPERITY.decor}（最多算 ${C.PROSPERITY.decorMax} 件），有些村民的任務也要用到。買了可以隨時免費搬家或收回。</p><div class="grid2">${decor}</div>
+    <h2 style="margin-top:16px">🍳 加工機</h2><p class="muted">擺在農莊，把作物或魚做成料理：放材料 ${C.COST.cook}⚡，明天收。每種最多 ${C.MACHINE_MAX} 台。</p><div class="grid2">${machines}</div>
+    <h2 style="margin-top:16px">📖 料理圖鑑 <span class="muted" style="font-size:.85rem">${Object.keys(C.RECIPES).filter(k => st.cooked[k]).length}/${Object.keys(C.RECIPES).length}</span></h2>
+    <p class="muted">做過的料理會記在這裡。點一道可以聽名字。</p>${dishDex()}
     <h2 style="margin-top:16px">🎁 限定裝飾</h2><p class="muted">商店買不到。把地標的番外任務做完，村民會送你一個。</p><div class="grid2">${special}</div>
     <h2 style="margin-top:16px">🎒 材料</h2><p>🪵 wood <span class="n">${st.inv.wood}</span>　${itemIcon("stone")} stone <span class="n">${st.inv.stone}</span></p>`;
+}
+
+// 料理圖鑑：做過的顯示名字和次數，沒做過的寫用哪台機器做
+function dishDex() {
+  return `<div class="dex">${Object.keys(C.RECIPES).map(k => {
+    const r = C.RECIPES[k], n = st.cooked[k] || 0;
+    return n ? `<div onclick="play(wordAudio('${r.en}'))"><span class="em">${dishIcon(k)}</span><b>${esc(r.en)}</b><br>${esc(r.zh)} ×${n}</div>`
+             : `<div class="no"><span class="em">❔</span>${esc(r.zh)}<br>用${esc(C.MACHINES[r.machine].zh)}做</div>`;
+  }).join("")}</div>`;
 }
 
 // ── 村民與信件 ─────────────────────────────────────────────────────
@@ -1038,9 +1128,9 @@ function giftHtml(v) {
   if (full) return `<div class="lbl">🎁 送禮</div><p class="muted">❤️ ${v} 的好感已經滿了，喜歡的東西留著送別人吧。</p>`;
   const btns = items.map(k => {
     const n = T.haveOf(st, k, C);
-    return `<button class="btn" ${n && !done ? "" : "disabled"} onclick="giveGift('${v}','${k}')">${itemIcon(k)} ${esc(itemName(k))}（有 ${n}）</button>`;
+    return `<button class="btn" ${n && !done ? "" : "disabled"} onclick="giveGift('${v}','${k}')">${itemIcon(k)} ${esc(itemName(k))}（有 ${n}）${T.giftHearts(v, k, C) > 1 ? " 💖❤️+2" : ""}</button>`;
   }).join("");
-  return `<div class="lbl">🎁 送禮（一天一次，好感 +1）</div><div class="gifts">${btns}</div>
+  return `<div class="lbl">🎁 送禮（一天一次，好感 +1；💖 最愛的料理 +2）</div><div class="gifts">${btns}</div>
     ${done ? `<p class="muted">今天已經送過了，明天再來。</p>` : `<p class="muted">送 ${v} 喜歡的東西。沒有的話：${items.map(k => itemName(k) + "→" + whereToGet(k)).join("；")}。</p>`}`;
 }
 function giveGift(v, k) {

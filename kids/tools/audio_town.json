@@ -391,6 +391,18 @@
   "craft_max-trophy": "You work so hard for our town. You should get a trophy! Let's make one. Please bring one piece of copper ore and one piece of iron ore.",
   "craft_max-trophy_say": "I did my best!",
   "craft_max-bath": "After swimming, a warm bath feels great. Let's build a bathtub for your house! Please bring six stones.",
-  "craft_max-bath_say": "I'm taking a bath. It feels great!"
+  "craft_max-bath_say": "I'm taking a bath. It feels great!",
+  "cook_carrot_soup": "Cut the carrots. Then cook them in the pot.",
+  "cook_potato_soup": "Wash the potatoes. Then cook them in the pot.",
+  "cook_corn_soup": "Put the corn in the pot. Cook it until it is soft.",
+  "cook_pumpkin_soup": "Cut the pumpkin into pieces. Then cook it in the pot.",
+  "cook_tomato_soup": "Slice the tomatoes. Then cook them in the pot.",
+  "cook_rice_porridge": "Put the rice and some water in the pot. Cook it slowly.",
+  "cook_carrot_cake": "Mix the carrots with flour and eggs. Bake the cake in the oven.",
+  "cook_pumpkin_pie": "Put the pumpkin filling in the pie crust. Bake it in the oven.",
+  "cook_corn_bread": "Mix cornmeal with flour, eggs, and milk. Bake it in the oven.",
+  "cook_french_fries": "Cut the potatoes into sticks. Bake them in the oven.",
+  "cook_pizza": "First, spread tomato sauce on the dough. Next, add some corn. Lastly, bake it in the oven.",
+  "cook_smoked_fish": "Put the fish on the rack. The smoke cooks it slowly."
  }
 }

@@ -72,7 +72,10 @@
              // 魚（要跟 town_content.js 的 FISH 一致）
              sardine: 0, crab: 0, shrimp: 0, tuna: 0, eel: 0, salmon: 0, squid: 0, octopus: 0, pufferfish: 0,
              // 礦（MINERALS）
-             copper: 0, iron: 0, gold: 0, quartz: 0, amethyst: 0 },
+             copper: 0, iron: 0, gold: 0, quartz: 0, amethyst: 0,
+             // 料理（RECIPES）
+             carrot_soup: 0, potato_soup: 0, corn_soup: 0, pumpkin_soup: 0, tomato_soup: 0, rice_porridge: 0,
+             carrot_cake: 0, pumpkin_pie: 0, corn_bread: 0, french_fries: 0, pizza: 0, smoked_fish: 0 },
       dex: {},                   // 圖鑑：釣到／挖到過幾次 { 物品: 次數 }
       mine: { digs: 0, floor: null }, // digs＝挖了幾次（決定最深開到第幾層）；floor＝現在選在哪一層（null＝最深那層）
       gifts: {},                 // 送禮：{ 村民: 最後送的那天 }，一天一次
@@ -82,7 +85,10 @@
       farm: {
         fields: [{ id: "f1", x: 4, y: 3, crop: null, plantedDate: null, careDates: [] }],
         decor: [], lastCare: null,
+        machines: [],            // 加工機 { id: "m3", type, x, y, job: null | { recipe, start } }
       },
+      machinesOwned: {},         // 買了還沒擺出去的加工機 { 種類: 台數 }
+      cooked: {},                // 料理圖鑑：做過幾次 { 料理: 次數 }
       home: { level: 1, items: [] },   // 屋內：level＝房子第幾級（HOUSE），items＝擺著的家具 { id: "h3", type, x, y }
       crafts: {},                // 跟村民一起做的家具 { 任務id: 那天 }
       town: { plaza: 0 },        // 每個地標修好了幾階
@@ -217,6 +223,7 @@
       if (f.id !== ignoreId && x >= f.x && x <= f.x + 1 && y >= f.y && y <= f.y + 1) hit = f.id;
     });
     st.farm.decor.forEach(function (d) { if (d.id !== ignoreId && d.x === x && d.y === y) hit = d.id; });
+    (st.farm.machines || []).forEach(function (m) { if (m.id !== ignoreId && m.x === x && m.y === y) hit = m.id; });
     return hit;
   }
   function areaFree(st, x, y, w, h, ignoreId) {
@@ -245,7 +252,7 @@
       if (!areaFree(st, x, y, 2, 2, id)) return fail("這裡放不下");
       f.x = x; f.y = y; return done(st, "搬好了");
     }
-    var d = st.farm.decor.find(function (q) { return q.id === id; });
+    var d = st.farm.decor.find(function (q) { return q.id === id; }) || st.farm.machines.find(function (q) { return q.id === id; });
     if (d) {
       if (!areaFree(st, x, y, 1, 1, id)) return fail("這裡放不下");
       d.x = x; d.y = y; return done(st, "搬好了");
@@ -319,6 +326,7 @@
     if (!qty(n)) return fail("數量不對");
     var price = C.BUY[item];
     if (!price) return fail("商店沒有賣這個");
+    if (C.MACHINES && C.MACHINES[item]) return buyMachine(st, item, n, price, C);
     var thing = C.DECOR[item] || C.CROPS[item.replace(/_seed$/, "")];
     if (!unlocked(st, thing)) return fail("還沒開賣");
     if (st.money < price * n) return fail("小鎮幣不夠");
@@ -326,6 +334,92 @@
     if (C.DECOR[item]) st.decorOwned[item] = (st.decorOwned[item] || 0) + n;
     else st.inv[item] = (st.inv[item] || 0) + n;
     return done(st, "買好了，花 " + price * n + " 小鎮幣");
+  }
+
+  // ── 加工機與料理 ────────────────────────────────────────────────────────
+  // 加工機：商店買 → 背包（machinesOwned）→ 擺到農莊空地。每種最多 MACHINE_MAX 台（背包＋農莊）。
+  // 放材料扣 COST.cook 體力；放進去那天之後（日期換日）才能收。晚收不會壞，一台一次一份。
+  function machineCount(st, type) {
+    return (st.machinesOwned[type] || 0) + st.farm.machines.filter(function (m) { return m.type === type; }).length;
+  }
+  function buyMachine(st, type, n, price, C) {
+    var mc = C.MACHINES[type], max = C.MACHINE_MAX || 2;
+    if (!unlocked(st, mc)) return fail("還沒開賣");
+    if (machineCount(st, type) + n > max) return fail(mc.zh + "最多 " + max + " 台");
+    if (st.money < price * n) return fail("小鎮幣不夠");
+    st.money -= price * n;
+    st.machinesOwned[type] = (st.machinesOwned[type] || 0) + n;
+    return done(st, "買好了，花 " + price * n + " 小鎮幣。到農莊點一塊空地把" + mc.zh + "擺出來");
+  }
+  function placeMachine(st, type, x, y, C) {
+    if (!C.MACHINES[type]) return fail("沒有這種加工機");
+    if ((st.machinesOwned[type] || 0) < 1) return fail("背包裡沒有" + C.MACHINES[type].zh);
+    if (!areaFree(st, x, y, 1, 1)) return fail("這裡放不下");
+    st.machinesOwned[type]--;
+    st.farm.machines.push({ id: "m" + (st.nextId++), type: type, x: x, y: y, job: null });
+    return done(st, "擺好了" + C.MACHINES[type].zh + "，點它就能做料理");
+  }
+  function storeMachine(st, id) {
+    var i = st.farm.machines.findIndex(function (m) { return m.id === id; });
+    if (i < 0) return fail("找不到");
+    if (st.farm.machines[i].job) return fail("裡面還有東西，做好收起來才能收回");
+    var m = st.farm.machines.splice(i, 1)[0];
+    st.machinesOwned[m.type] = (st.machinesOwned[m.type] || 0) + 1;
+    return done(st, "收回背包了");
+  }
+  function machineOf(st, id) { return st.farm.machines.find(function (m) { return m.id === id; }) || null; }
+  // 做好了沒：放進去之後過了一天
+  function machineReady(m, today) { return !!(m && m.job) && dayDiff(m.job.start, today) >= 1; }
+  // 這種機器做得出來的料理（含還沒開放的，畫面上要列出來告訴他怎麼開）
+  function recipesFor(type, C) {
+    return Object.keys(C.RECIPES).filter(function (k) { return C.RECIPES[k].machine === type; });
+  }
+  function fishPlan(st, n, C) {
+    var out = [];
+    Object.keys(C.FISH).sort(function (a, b) { return (C.SELL[a] || 0) - (C.SELL[b] || 0) || (a < b ? -1 : 1); }).forEach(function (k) {
+      var use = Math.min(n, st.inv[k] || 0);
+      if (use) { out.push({ k: k, n: use }); n -= use; }
+    });
+    return out;
+  }
+  function cook(st, id, recipe, today, C, opts) {
+    var m = machineOf(st, id);
+    if (!m) return fail("找不到這台加工機");
+    if (m.job) return fail(machineReady(m, today) ? "裡面的料理做好了，先收起來" : "還在做，明天再來");
+    var rc = C.RECIPES[recipe];
+    if (!rc || rc.machine !== m.type) return fail(C.MACHINES[m.type].zh + "不能做這個");
+    if (!unlocked(st, rc)) return fail(rc.zh + "還不能做");
+    if (apTotal(st) < C.COST.cook) return fail("體力不夠（做料理要 " + C.COST.cook + "）");
+    var bought = 0;
+    if (opts && opts.buy) {
+      var other = rc.needs.filter(function (nd) { return haveOf(st, nd.item, C) < nd.n && !fillCost(st, nd.item, nd.n, C); });
+      if (other.length) return fail("還差 " + other.map(function (nd) { return (nd.n - haveOf(st, nd.item, C)) + " " + (C.NAME[nd.item] || nd.item); }).join("、") + "（不能用小鎮幣補）");
+      var f = craftFill(st, rc, C);
+      if (f && st.money < f.cost) return fail("小鎮幣不夠（補齊要 " + f.cost + " 幣）");
+      rc.needs.forEach(function (nd) {
+        if (haveOf(st, nd.item, C) >= nd.n) return;
+        bought += fillCost(st, nd.item, nd.n, C).cost;
+        fillUp(st, nd.item, nd.n, C);
+      });
+    }
+    var miss = rc.needs.filter(function (nd) { return haveOf(st, nd.item, C) < nd.n; });
+    if (miss.length) return fail("還差 " + miss.map(function (nd) { return (nd.n - haveOf(st, nd.item, C)) + " " + (C.NAME[nd.item] || nd.item); }).join("、"));
+    spend(st, C.COST.cook);
+    rc.needs.forEach(function (nd) { take(st, nd.item, nd.n, C); });
+    m.job = { recipe: recipe, start: today };
+    return done(st, (bought ? "花 " + bought + " 小鎮幣補齊，" : "") + "放進" + C.MACHINES[m.type].zh + "了，明天就能收 " + rc.en);
+  }
+  function collect(st, id, today, C) {
+    var m = machineOf(st, id);
+    if (!m || !m.job) return fail("裡面沒有東西");
+    if (!machineReady(m, today)) return fail("還在做，明天再來");
+    var k = m.job.recipe, rc = C.RECIPES[k], first = !st.cooked[k];
+    m.job = null;
+    st.inv[k] = (st.inv[k] || 0) + 1;
+    st.cooked[k] = (st.cooked[k] || 0) + 1;
+    note(st, today, (first ? "第一次做出" : "做好了") + rc.zh, rc.en);
+    var r = done(st, (first ? "📖 新料理！" : "") + "做好了 " + rc.en + "（" + rc.zh + "）");
+    r.dish = k; r.first = first; return r;
   }
   // 主線階段數：extra＝true 的是修好之後才加的番外階段（有限定裝飾），不擋下一個地標
   function coreStages(L) { return L.stages.filter(function (sg) { return !sg.extra; }).length; }
@@ -684,6 +778,11 @@
 
   // ── 送禮 ────────────────────────────────────────────────────────────────
   // 只能送村民喜歡的東西（likes 裡有 item 的），每位一天一次，好感 +1（最多 HEART_MAX）
+  // 最愛料理（likes 標 love）好感 +2，其他 +1
+  function giftHearts(v, item, C) {
+    var like = (C.VILLAGERS[v].likes || []).find(function (x) { return x.item === item; });
+    return like && like.love ? 2 : 1;
+  }
   function giftable(v, C) { return (C.VILLAGERS[v].likes || []).filter(function (x) { return x.item; }).map(function (x) { return x.item; }); }
   function gift(st, v, item, today, C) {
     if (!isResident(st, v, C)) return fail(v + " 還沒搬來");
@@ -694,11 +793,11 @@
     take(st, item, 1, C);
     st.gifts[v] = today;
     var before = st.hearts[v] || 0;
-    st.hearts[v] = Math.min(HEART_MAX, before + 1);
+    st.hearts[v] = Math.min(HEART_MAX, before + giftHearts(v, item, C));
     note(st, today, "送 " + v + " " + (C.NAME[item] || item), "");
     var came = arrive(st, today, C);
     st.rev++;
-    return { ok: true, msg: v + "：" + C.LINES.thanks + "　❤️ +1" +
+    return { ok: true, msg: v + "：" + C.LINES.thanks + "　❤️ +" + (st.hearts[v] - before) +
              (came.length ? "　🏠 " + came.join("、") + " 搬來小鎮了！" : ""), arrived: came };
   }
 
@@ -885,6 +984,7 @@
   // 這些值之後會被插進畫面，不能讓匯入檔夾帶文字或程式碼。
   var DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
   function isDate(v) { return typeof v === "string" && DATE_RE.test(v); }
+  function realDate(v) { return isDate(v) && ymd(parse(v)) === v; }
   function int(v, max) { v = Math.floor(Number(v)); if (!isFinite(v) || v < 0) v = 0; return max != null ? Math.min(v, max) : v; }
   function str(v, max) { return String(v == null ? "" : v).slice(0, max || 200); }
   function dates(a) { return Array.isArray(a) ? a.filter(function (d) { return DATE_RE.test(d); }).slice(0, 400) : []; }
@@ -933,6 +1033,26 @@
     st.farm.decor = (Array.isArray(farm.decor) ? farm.decor : []).filter(function (d) {
       return d && /^d\d+$/.test(d.id) && C.DECOR[d.type] && !C.DECOR[d.type].indoor && !seen[d.id] && (seen[d.id] = 1);
     }).slice(0, MAX_DECOR).map(function (d) { return { id: d.id, type: d.type, x: int(d.x, W - 1), y: int(d.y, H - 1) }; });
+    // 加工機：種類要存在、id 不重複、放在空地上不重疊；裡面的料理要是這台做得出來的
+    var MC = C.MACHINES || {}, RC = C.RECIPES || {}, own0 = Object.prototype.hasOwnProperty;
+    (Array.isArray(farm.machines) ? farm.machines : []).forEach(function (m) {
+      if (!m || !/^m\d+$/.test(m.id) || !own0.call(MC, m.type) || seen[m.id]) return;
+      var g = { id: m.id, type: m.type, x: int(m.x, W - 1), y: int(m.y, H - 1), job: null }, j = obj(m.job);
+      if (terrainAt(g.x, g.y) !== "free" || occupied(st, g.x, g.y)) return;
+      if (own0.call(RC, j.recipe) && RC[j.recipe].machine === m.type) g.job = { recipe: j.recipe, start: realDate(j.start) && j.start <= today ? j.start : today };
+      seen[m.id] = 1;
+      st.farm.machines.push(g);
+    });
+    var mo = obj(raw.machinesOwned);
+    Object.keys(MC).forEach(function (k) {
+      var max = C.MACHINE_MAX || 2, placed = st.farm.machines.filter(function (m) { return m.type === k; });
+      // 超過上限（存檔被改）：多的從後面丟掉
+      placed.slice(max).forEach(function (m) { st.farm.machines.splice(st.farm.machines.indexOf(m), 1); });
+      var bag = Math.min(int(mo[k], max), Math.max(0, max - placed.length));
+      if (bag) st.machinesOwned[k] = bag;
+    });
+    var ck = obj(raw.cooked);
+    Object.keys(RC).forEach(function (k) { var n = int(ck[k], 100000); if (n) st.cooked[k] = n; });
     st.farm.lastCare = DATE_RE.test(farm.lastCare) ? farm.lastCare : null;
     var cp = obj(farm.carePaid);
     if (DATE_RE.test(cp.date)) st.farm.carePaid = { date: cp.date, n: int(cp.n, 2) };
@@ -1025,6 +1145,9 @@
     });
     st.log = (Array.isArray(raw.log) ? raw.log : []).slice(0, 40).map(function (x) { x = obj(x); return { date: str(x.date, 10), text: str(x.text) }; });
     if (DATE_RE.test(raw.firstHarvest)) st.firstHarvest = raw.firstHarvest;
+    st.farm.fields.concat(st.farm.decor, st.farm.machines, st.home.items).forEach(function (q) {
+      st.nextId = Math.max(st.nextId, int(String(q.id).slice(1)) + 1);
+    });
     return st;
   }
 
@@ -1073,6 +1196,8 @@
     roll: roll, unlocked: unlocked, landmarkOpen: landmarkOpen, chatOf: chatOf, chatSpeaker: chatSpeaker, chatPrize: chatPrize, chatSeedKinds: chatSeedKinds, chatAnswer: chatAnswer, claimAwards: claimAwards,
     addField: addField, move: move, plant: plant, care: care, harvest: harvest,
     sell: sell, buy: buy, gather: gather, placeDecor: placeDecor, storeDecor: storeDecor,
+    machineCount: machineCount, placeMachine: placeMachine, storeMachine: storeMachine, machineOf: machineOf, machineReady: machineReady,
+    recipesFor: recipesFor, cook: cook, collect: collect, giftHearts: giftHearts, fishPlan: fishPlan,
     materialNeed: materialNeed, nextGoal: nextGoal, stageView: stageView, doTask: doTask, haveOf: haveOf,
     isResident: isResident, prosperity: prosperity, prosperityLevel: prosperityLevel, arrive: arrive,
     readCard: readCard, answer: answer, deliver: deliver, finishStory: finishStory,
