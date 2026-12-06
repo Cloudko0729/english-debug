@@ -2220,6 +2220,109 @@ const WEEK_DRILLS = {
       },
     ]
   },
+  "2026-12-1": {            // 12 月第1週 金錢與零用錢 · 學校 Unit 4：第三人稱 gets / has / goes / does、Does he…? No, he doesn't.
+    listenBlank: [
+      { full: "I only have a few coins left.", display: "I only have ___ coins left.", answer: "a few", exclude: ["many","gold","golden","enough","extra","double","a lot of"] },
+      { full: "My brother is always hungry. He eats a lot.", display: "My brother is always hungry. He eats ___.", answer: "a lot", exclude: ["expensive fruit","much","enough","a few","extra","double"] },
+      { full: "There are a lot of people in the night market.", display: "There are ___ people in the night market.", answer: "a lot of", exclude: ["many","a few","enough","extra","golden","double"] },
+      { full: "I don't have enough money to buy this game.", display: "I don't have ___ money to buy this game.", answer: "enough", exclude: ["much","a lot of","extra","a few","double"] },
+      { full: "We have a lot of homework today.", display: "We have a ___ of homework today.", answer: "lot", exclude: ["number","amount","million","bill","deal"] },
+      { full: "How many apples do you want?", display: "How ___ apples do you want?", answer: "many", exclude: ["much"] },
+      { full: "How much is this pencil box?", display: "How ___ is this pencil box?", answer: "much", exclude: ["many"] },
+      { full: "What is your phone number?", display: "What is your phone ___?", answer: "number", exclude: ["bill"] },
+      { full: "Two plus three is five.", display: "Two ___ three is five.", answer: "plus" },
+      { full: "We learn addition in math class.", display: "We learn ___ in math class.", answer: "addition" },
+      { full: "Can you count the coins in the box?", display: "Can you ___ the coins in the box?", answer: "count", exclude: ["double","spend","lend","earn"] },
+      { full: "Two pens for ten dollars? That's a good deal!", display: "Two pens for ten dollars? That's a good ___!", answer: "deal", exclude: ["shop","comment","cause","banker","number","amount","base"] },
+      { full: "This big burger has double cheese.", display: "This big burger has ___ cheese.", answer: "double", exclude: ["extra","a lot of","enough","much","golden"] },
+      { full: "Can I have some extra sauce, please?", display: "Can I have some ___ sauce, please?", answer: "extra", exclude: ["double","golden","basic"] },
+      { full: "The king has a crown made of gold.", display: "The king has a crown made of ___.", answer: "gold", exclude: ["golden"] },
+      { full: "The farmer has a golden pumpkin.", display: "The farmer has a ___ pumpkin.", answer: "golden", exclude: ["gold","extra","basic","double"] },
+      { full: "The banker works at the bank and helps people with their money.", display: "The ___ works at the bank and helps people with their money.", answer: "banker" },
+      { full: "After dinner, Dad pays the bill.", display: "After dinner, Dad pays the ___.", answer: "bill", exclude: ["banker","shop","debt","amount"] },
+      { full: "I earn money by washing my dad's car.", display: "I ___ money by washing my dad's car.", answer: "earn", exclude: ["spend","count","lend"] },
+      { full: "Starfruit is an expensive fruit in Stardew Valley.", display: "Starfruit is an ___ in Stardew Valley.", answer: "expensive fruit", exclude: ["addition","amount"] },
+      { full: "Can you lend me your eraser?", display: "Can you ___ me your eraser?", answer: "lend" },
+      { full: "The city has two million people.", display: "The city has two ___ people.", answer: "million", exclude: ["extra"] },
+      { full: "Let's go to the shop and buy some milk.", display: "Let's go to the ___ and buy some milk.", answer: "shop", exclude: ["base"] },
+      { full: "Don't spend all your money on candy.", display: "Don't ___ all your money on candy.", answer: "spend" },
+      { full: "Our secret base is in the tree house.", display: "Our secret ___ is in the tree house.", answer: "base", exclude: ["shop"] },
+      { full: "First, learn the basic rules of the game.", display: "First, learn the ___ rules of the game.", answer: "basic", exclude: ["extra","golden","many"] },
+      { full: "Too much candy is the cause of his bad teeth.", display: "Too much candy is the ___ of his bad teeth.", answer: "cause", exclude: ["base","amount"] },
+      { full: "Our teacher writes a nice comment on my homework.", display: "Our teacher writes a nice ___ on my homework.", answer: "comment", exclude: ["number"] },
+      { full: "Please write the amount of money on the paper.", display: "Please write the ___ of money on the paper.", answer: "amount", exclude: ["number"] },
+      { full: "He has a big debt. He needs to pay back the money.", display: "He has a big ___. He needs to pay back the money.", answer: "debt", exclude: ["bill"] },
+    ],
+    reorder: [
+      { sentence: "What time does Pierre open his shop?", chunks: ["What time","does Pierre","open his shop?"] },
+      { sentence: "He opens his shop at nine.", chunks: ["He opens","his shop","at nine."] },
+      { sentence: "How much is this cake?", chunks: ["How much","is","this cake?"] },
+      { sentence: "It's sixty dollars.", chunks: ["It's","sixty","dollars."] },
+      { sentence: "How many coins do you have?", chunks: ["How many","coins","do you have?"] },
+      { sentence: "I have a lot of coins.", chunks: ["I have","a lot of","coins."] },
+      { sentence: "My brother gets up at six forty-five.", chunks: ["My brother","gets up","at six forty-five."] },
+      { sentence: "Does he have breakfast at seven?", chunks: ["Does he","have breakfast","at seven?"] },
+      { sentence: "No, he doesn't. He has breakfast at seven thirty.", chunks: ["No, he doesn't. He","has breakfast","at seven thirty."] },
+      { sentence: "She does her homework at eight.", chunks: ["She does","her homework","at eight."] },
+      { sentence: "Mom goes to the shop on Sundays.", chunks: ["Mom goes","to the shop","on Sundays."] },
+      { sentence: "I don't have enough money.", chunks: ["I don't have","enough","money."] },
+      { sentence: "Can you lend me ten dollars?", chunks: ["Can you","lend me","ten dollars?"] },
+      { sentence: "I earn money by washing the dishes.", chunks: ["I earn money","by washing","the dishes."] },
+      { sentence: "Don't spend all your money.", chunks: ["Don't spend","all","your money."] },
+      { sentence: "Two plus five is seven.", chunks: ["Two","plus five","is seven."] },
+      { sentence: "Would you like some extra sauce?", chunks: ["Would you like","some extra","sauce?"] },
+      { sentence: "Starfruit is an expensive fruit.", chunks: ["Starfruit","is an","expensive fruit."] },
+      { sentence: "The banker counts the money.", chunks: ["The banker","counts","the money."] },
+      { sentence: "Dad pays the bill after dinner.", chunks: ["Dad pays","the bill","after dinner."] },
+    ],
+    reading: [
+      {
+        passage: "In Stardew Valley, you can earn gold on your farm. Every evening, you put your crops in the shipping bin. The next morning, you get the gold. Parsnips are cheap, but starfruit is an expensive fruit. One starfruit can get you a lot of gold! Pierre's shop opens at nine. You can spend your gold on seeds there. But don't spend all of it. You need some for new tools, too.",
+        questions: [
+          { q: "When do you put your crops in the shipping bin?", choices: ["Every evening","Every morning","At nine","On Sundays"], answer: "Every evening" },
+          { q: "Which one is an expensive fruit?", choices: ["Starfruit","Parsnips","Seeds","Tools"], answer: "Starfruit" },
+          { q: "What time does Pierre's shop open?", choices: ["At nine","At seven","In the evening","At noon"], answer: "At nine" },
+          { q: "In the story, what can you spend your gold on at Pierre's shop?", choices: ["Seeds","Starfruit","Gold","A farm"], answer: "Seeds" },
+        ]
+      },
+      {
+        passage: "Ken is in the sixth grade. He gets fifty dollars every week from his mom. He doesn't spend it all. He puts twenty dollars in his piggy bank. He spends a few dollars on snacks. On Saturdays, he washes his dad's car and earns an extra thirty dollars. Now he has enough money for a new basketball. \"I can buy it myself!\" he says.",
+        questions: [
+          { q: "How much money does Ken get from his mom every week?", choices: ["Fifty dollars","Twenty dollars","Thirty dollars","A few dollars"], answer: "Fifty dollars" },
+          { q: "How does Ken earn extra money?", choices: ["He washes his dad's car","He sells snacks","He helps at a shop","He plays basketball"], answer: "He washes his dad's car" },
+          { q: "How much does he put in his piggy bank every week?", choices: ["Twenty dollars","Fifty dollars","Thirty dollars","Ten dollars"], answer: "Twenty dollars" },
+          { q: "What does Ken have enough money for now?", choices: ["A new basketball","A piggy bank","A new car","A new game"], answer: "A new basketball" },
+        ]
+      },
+      {
+        passage: "Ms. Chen is a banker. She gets up at six fifteen and has breakfast at six forty-five. She goes to work at seven thirty. At the bank, she counts a lot of money and helps people. She has lunch at twelve thirty. She goes home at five and has dinner at six thirty. She goes to bed at ten. She is busy, but she likes her job.",
+        questions: [
+          { q: "What time does Ms. Chen get up?", choices: ["At six fifteen","At six forty-five","At seven thirty","At ten"], answer: "At six fifteen" },
+          { q: "Does Ms. Chen have lunch at twelve?", choices: ["No, she doesn't. She has lunch at twelve thirty.","Yes, she does.","No, she doesn't. She has lunch at twelve.","Yes, she is."], answer: "No, she doesn't. She has lunch at twelve thirty." },
+          { q: "What does she do at the bank?", choices: ["She counts money and helps people","She cooks lunch","She sells seeds","She teaches English"], answer: "She counts money and helps people" },
+          { q: "What time does she go to bed?", choices: ["At ten","At five","At six thirty","At twelve thirty"], answer: "At ten" },
+        ]
+      },
+      {
+        passage: "Amy and her brother go to the night market. Amy would like some fried chicken. It's sixty dollars. Her brother would like some bubble tea. It's fifty dollars. \"Sixty plus fifty is one hundred and ten,\" Amy says. They only have one hundred dollars. It's not enough! Then they see a sign: \"Chicken and tea, only ninety dollars!\" \"What a good deal!\" they say.",
+        questions: [
+          { q: "How much is the fried chicken?", choices: ["Sixty dollars","Fifty dollars","Ninety dollars","One hundred dollars"], answer: "Sixty dollars" },
+          { q: "What would Amy's brother like?", choices: ["Some bubble tea","Some fried chicken","Some noodles","Some juice"], answer: "Some bubble tea" },
+          { q: "How much money do they have?", choices: ["One hundred dollars","One hundred and ten dollars","Ninety dollars","Sixty dollars"], answer: "One hundred dollars" },
+          { q: "Why is it a good deal?", choices: ["Chicken and tea are only ninety dollars","The tea is free","They have a lot of money","The chicken is fifty dollars"], answer: "Chicken and tea are only ninety dollars" },
+        ]
+      },
+      {
+        passage: "Tom wants a new game. It costs one thousand dollars, but he only has six hundred. He asks his sister, \"Can you lend me four hundred dollars?\" His sister says, \"OK, but you have to pay me back.\" Now Tom has a debt. Every Sunday, he helps Grandma in her garden, and she gives him one hundred dollars. After four weeks, he pays back all the money. His sister says, \"Good job!\"",
+        questions: [
+          { q: "Who lends Tom the money?", choices: ["His sister","His grandma","His mom","His friend"], answer: "His sister" },
+          { q: "How much money does Tom need from his sister?", choices: ["Four hundred dollars","Six hundred dollars","One thousand dollars","One hundred dollars"], answer: "Four hundred dollars" },
+          { q: "What does Tom do every Sunday?", choices: ["He helps Grandma in her garden","He plays the new game","He goes to the shop","He washes the car"], answer: "He helps Grandma in her garden" },
+          { q: "How many weeks does Tom need to pay back the money?", choices: ["Four weeks","One week","Six weeks","Ten weeks"], answer: "Four weeks" },
+        ]
+      },
+    ]
+  },
 };
 // 每篇短文的「沒教過的生字」中文解釋（index 對應該週 reading[]）
 const PASSAGE_GLOSSARY = {
@@ -2384,6 +2487,13 @@ const PASSAGE_GLOSSARY = {
     [{"en":"gets up","zh":"起床"},{"en":"has breakfast","zh":"吃早餐"},{"en":"goes out to sea","zh":"出海"},{"en":"boat","zh":"船"},{"en":"catches","zh":"抓、捕"},{"en":"all morning","zh":"一整個早上"},{"en":"goes home","zh":"回家"},{"en":"takes a nap","zh":"睡午覺"},{"en":"has dinner","zh":"吃晚餐"},{"en":"goes to bed","zh":"上床睡覺"},{"en":"hard","zh":"辛苦的"},{"en":"sea","zh":"海"},{"en":"sleep late","zh":"睡到很晚"}],
     [{"en":"sixth grade","zh":"六年級"},{"en":"grows up","zh":"長大"},{"en":"would like to","zh":"想要"},{"en":"ask questions","zh":"問問題"},{"en":"write stories","zh":"寫故事"},{"en":"short","zh":"短的"},{"en":"news story","zh":"新聞報導"},{"en":"school newspaper","zh":"校刊、學校的報紙"},{"en":"so","zh":"所以"},{"en":"He'd like to","zh":"他想要……（He'd 是 He would 的縮寫）"},{"en":"work hard","zh":"努力"},{"en":"will get","zh":"會得到"}],
     [{"en":"is putting on a play","zh":"正在準備演一齣戲"},{"en":"play","zh":"戲劇、話劇"},{"en":"where to stand","zh":"站在哪裡"},{"en":"what to say","zh":"說什麼"},{"en":"ship's captain","zh":"船長"},{"en":"lights","zh":"燈光"},{"en":"music","zh":"音樂"},{"en":"help him with","zh":"幫他做……"},{"en":"On the day of the show","zh":"演出當天"},{"en":"fifth grade","zh":"五年級"},{"en":"dance","zh":"跳舞"},{"en":"parents","zh":"家長（複數）"},{"en":"watch","zh":"觀看"},{"en":"writer","zh":"作者（寫這段文章的人）"},{"en":"plays","zh":"扮演"}],
+  ],
+  "2026-12-1": [
+    [{"en":"Stardew Valley","zh":"《星露谷物語》（遊戲名稱）"},{"en":"earn","zh":"賺"},{"en":"gold","zh":"金幣（遊戲裡的錢）"},{"en":"crops","zh":"農作物"},{"en":"shipping bin","zh":"出貨箱（遊戲裡賣東西的箱子）"},{"en":"The next morning","zh":"隔天早上"},{"en":"parsnips","zh":"防風草（遊戲裡便宜的蔬菜）"},{"en":"cheap","zh":"便宜的"},{"en":"starfruit","zh":"楊桃（遊戲裡很貴的水果）"},{"en":"can get you","zh":"可以讓你得到"},{"en":"Pierre","zh":"Pierre（遊戲裡雜貨店老闆）"},{"en":"seeds","zh":"種子"},{"en":"all of it","zh":"全部"},{"en":"tools","zh":"工具"}],
+    [{"en":"sixth grade","zh":"六年級"},{"en":"dollars","zh":"元"},{"en":"every week","zh":"每個星期"},{"en":"doesn't spend it all","zh":"沒有全部花掉"},{"en":"piggy bank","zh":"小豬撲滿"},{"en":"snacks","zh":"零食"},{"en":"washes","zh":"洗"},{"en":"earns","zh":"賺"},{"en":"extra","zh":"額外的"},{"en":"enough","zh":"足夠的"},{"en":"basketball","zh":"籃球"},{"en":"myself","zh":"我自己"}],
+    [{"en":"banker","zh":"銀行員"},{"en":"gets up","zh":"起床"},{"en":"has breakfast","zh":"吃早餐"},{"en":"goes to work","zh":"去上班"},{"en":"bank","zh":"銀行"},{"en":"counts","zh":"數、算"},{"en":"helps people","zh":"幫助別人"},{"en":"has lunch","zh":"吃午餐"},{"en":"goes home","zh":"回家"},{"en":"has dinner","zh":"吃晚餐"},{"en":"goes to bed","zh":"上床睡覺"},{"en":"busy","zh":"忙碌的"},{"en":"job","zh":"工作"}],
+    [{"en":"night market","zh":"夜市"},{"en":"would like","zh":"想要"},{"en":"fried chicken","zh":"炸雞"},{"en":"bubble tea","zh":"珍珠奶茶"},{"en":"plus","zh":"加"},{"en":"one hundred and ten","zh":"一百一十"},{"en":"only","zh":"只有"},{"en":"enough","zh":"足夠的"},{"en":"sign","zh":"招牌、告示"},{"en":"ninety","zh":"九十"},{"en":"What a good deal!","zh":"真划算！"}],
+    [{"en":"costs","zh":"價錢是"},{"en":"one thousand","zh":"一千"},{"en":"six hundred","zh":"六百"},{"en":"asks","zh":"問"},{"en":"lend","zh":"借（給別人）"},{"en":"four hundred","zh":"四百"},{"en":"have to","zh":"必須"},{"en":"pay me back","zh":"還我錢"},{"en":"debt","zh":"欠的錢、債"},{"en":"helps","zh":"幫忙"},{"en":"garden","zh":"花園"},{"en":"gives","zh":"給"},{"en":"After four weeks","zh":"四個星期以後"},{"en":"pays back","zh":"還錢"},{"en":"Good job!","zh":"做得好！"}],
   ],
 };
 function weekDrillFor(monthStr, weekN) { return WEEK_DRILLS[monthStr + "-" + weekN] || null; }

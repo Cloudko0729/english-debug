@@ -1270,6 +1270,41 @@
           answer: "b", why: "課本 Unit 4 的回答：No, I don't. 後面再說真正的時間。a 說「不是七點」又說「七點吃」，前後矛盾。Do you…? 肯定用 Yes, I do.，否定用 No, I don't.，不能用 Yes, I am.。" },
       ],
     },
+    "2026-12-06": {
+      theme: "金錢與零用錢",
+      items: [
+        { id: "c1206-mia", speaker: "Mia", en: "These apple pies are sixty dollars each. How many would you like?", zh: "這些蘋果派一個六十元。你想要幾個？",
+          choices: [
+            { id: "a", en: "It's sixty dollars.", zh: "六十元。" },
+            { id: "b", en: "Two, please.", zh: "兩個，謝謝。" },
+            { id: "c", en: "Yes, she does.", zh: "是的，她會。" } ],
+          answer: "b", why: "How many 問「幾個」，回答數量：Two, please.。It's sixty dollars. 回答的是 How much（多少錢），Mia 已經說過價錢了；Yes, she does. 是回答 Does she…? 的問句。" },
+        { id: "c1206-ben", speaker: "Ben", en: "I want a new ball, but I don't have enough money.", zh: "我想要一顆新球，可是我的錢不夠。",
+          choices: [
+            { id: "a", en: "You can wash cars and earn some money.", zh: "你可以去洗車賺一些錢。" },
+            { id: "b", en: "Great! You have a lot of money.", zh: "太好了！你有很多錢。" },
+            { id: "c", en: "At seven thirty.", zh: "七點半。" } ],
+          answer: "a", why: "Ben 說錢不夠（not enough money），回答要幫他想辦法：去做事賺錢（earn some money）。b 跟他說的相反；At seven thirty. 是回答 What time…?。" },
+        { id: "c1206-sam", speaker: "Sam", en: "Does your brother get up at six?", zh: "你哥哥（弟弟）六點起床嗎？",
+          choices: [
+            { id: "a", en: "Yes, I do.", zh: "是的，我會。" },
+            { id: "b", en: "No, he don't. He get up at six thirty.", zh: "不，他六點半起床。" },
+            { id: "c", en: "No, he doesn't. He gets up at six thirty.", zh: "不，他六點半起床。" } ],
+          answer: "c", why: "問的是哥哥（he），用 does 問，就用 does 答：No, he doesn't.；後面說他的時間，動詞要加 s：He gets up at six thirty.。b 的 don't 和 get 都沒有變；Yes, I do. 回答的是「你自己」。" },
+        { id: "c1206-jack", speaker: "Jack", en: "What time does your mom go home?", zh: "你媽媽幾點回家？",
+          choices: [
+            { id: "a", en: "Yes, she does.", zh: "是的，她會。" },
+            { id: "b", en: "She goes home at five thirty.", zh: "她五點半回家。" },
+            { id: "c", en: "She go home at five thirty.", zh: "她五點半回家。" } ],
+          answer: "b", why: "What time 問幾點，要說時間；主角是媽媽（she），go 要變成 goes：She goes home at five thirty.。c 的 go 沒有變；Yes, she does. 是回答 Does she…? 的問句。" },
+        { id: "c1206-leo", speaker: "Leo", en: "Oh no, I forgot my eraser. Can you lend me yours?", zh: "糟糕，我忘了帶橡皮擦。可以借我你的嗎？",
+          choices: [
+            { id: "a", en: "Sure. Here you are.", zh: "當然，給你。" },
+            { id: "b", en: "It's ten dollars.", zh: "十元。" },
+            { id: "c", en: "I'm fine, thank you.", zh: "我很好，謝謝。" } ],
+          answer: "a", why: "Can you lend me…? 是請你借他東西，回答借或不借，借的話把東西遞過去說 Here you are.。It's ten dollars. 是說價錢；I'm fine, thank you. 是回答 How are you?。" },
+      ],
+    },
   };
   Object.keys(CHATS).forEach(function (wk) { CHATS[wk].items.forEach(function (q, i) { q.week = wk; q.idx = i; }); });
 
@@ -1284,6 +1319,7 @@
       { id: "final-w3", on: "2026-11-27", ap: 30, note: "期末考練習第 3 週：五天寫完了" },
       { id: "final-w3-weekend", on: "2026-11-28", ap: 20, note: "第 3 週週末複習寫完了" },
       { id: "final-w4", on: "2026-12-05", ap: 30, note: "期末考練習第 4 週：五天寫完了" },
+      { id: "final-w4-weekend", on: "2026-12-06", ap: 10, note: "第 4 週週日複習寫完了，幾乎全對" },
     ],
     jonathan: [
       { id: "final-w1", on: "2026-11-09", ap: 30, note: "期末考練習第 1 週：五天提早寫完，也訂正了" },
@@ -1293,6 +1329,7 @@
       { id: "final-w3", on: "2026-11-27", ap: 30, note: "期末考練習第 3 週：五天寫完了" },
       { id: "final-w3-weekend", on: "2026-11-28", ap: 20, note: "第 3 週週末複習寫完了" },
       { id: "final-w4", on: "2026-12-05", ap: 30, note: "期末考練習第 4 週：五天寫完了" },
+      { id: "final-w4-weekend", on: "2026-12-06", ap: 10, note: "第 4 週週日複習寫完了，幾乎全對" },
     ],
   };
 

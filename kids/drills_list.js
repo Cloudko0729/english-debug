@@ -144,4 +144,9 @@ const DRILLS = [
   { day: 139, date: "2026-12-02", theme: "vocab", kind: "vocab", eng: "每日測驗", zh: "第5週 職業與夢想＋文法根基", icon: "👩‍🚀" },
   { day: 140, date: "2026-12-03", theme: "vocab", kind: "vocab", eng: "每日測驗", zh: "第5週 職業與夢想＋文法根基", icon: "👩‍🚀" },
   { day: 141, date: "2026-12-04", theme: "vocab", kind: "vocab", eng: "每日測驗", zh: "第5週 職業與夢想＋文法根基", icon: "👩‍🚀" },
+  { day: 142, date: "2026-12-07", theme: "vocab", kind: "vocab", eng: "每日測驗", zh: "第1週 金錢與零用錢＋文法根基", icon: "💰" },
+  { day: 143, date: "2026-12-08", theme: "vocab", kind: "vocab", eng: "每日測驗", zh: "第1週 金錢與零用錢＋文法根基", icon: "💰" },
+  { day: 144, date: "2026-12-09", theme: "vocab", kind: "vocab", eng: "每日測驗", zh: "第1週 金錢與零用錢＋文法根基", icon: "💰" },
+  { day: 145, date: "2026-12-10", theme: "vocab", kind: "vocab", eng: "每日測驗", zh: "第1週 金錢與零用錢＋文法根基", icon: "💰" },
+  { day: 146, date: "2026-12-11", theme: "vocab", kind: "vocab", eng: "每日測驗", zh: "第1週 金錢與零用錢＋文法根基", icon: "💰" },
 ];

@@ -1319,6 +1319,11 @@
   "oc": "oc",
   "auxv": "aux.v",
   "num": "num",
-  "recorder": "recorder"
+  "recorder": "recorder",
+  "afew": "a few",
+  "alot": "a lot",
+  "many": "many",
+  "much": "much",
+  "spend": "spend"
  }
 }
