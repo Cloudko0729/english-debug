@@ -275,6 +275,21 @@
   "task_r4-sauce": "Next, spread some tomato sauce on the dough. Can you help me?",
   "task_r4-cheese": "Then, add cheese and tomato slices on top. Can you give me eight coins to buy some cheese?",
   "task_r4-bake": "Lastly, bake the pizza in the oven. We need four pieces of wood for the fire.",
+  "task_f1-clean": "There is a lot of old metal behind my workshop. Can you help me clean it up?",
+  "task_f1-stone": "I want to build a forge. It's a place where we heat metal. Please bring eight stones.",
+  "task_f1-roof": "Leo gets up at five every day. He works very hard! Let's build a roof for him. Please bring five pieces of wood.",
+  "task_f1-potato": "Leo doesn't have breakfast. He goes to work at six! I'll make potato bread for him. Please bring three potatoes.",
+  "task_f1-lantern": "Leo goes home at nine. The road is dark at night. Can we hang a lantern by the door?",
+  "task_f2-iron": "An anvil is a big iron block. Leo will use it to shape hot metal. Can you find three pieces of iron ore?",
+  "task_f2-bellows": "I'm making bellows. They blow air into the fire and make it hotter. Please bring four pieces of wood.",
+  "task_f2-carry": "The anvil is so heavy! I swim every morning, so I'm strong. Let's carry it together!",
+  "task_f2-gloves": "Hot metal can burn your hands. Leo needs thick gloves. Can you give me six coins to buy some?",
+  "task_f2-corn": "Leo has lunch at twelve, but he eats very fast. Let's cook him a good lunch. Please bring three ears of corn.",
+  "task_f3-bell": "Let's make a copper bell for the shop door. Please bring four pieces of copper ore.",
+  "task_f3-wood": "Does Leo have enough wood for the fire? No, he doesn't! Please bring six pieces of wood.",
+  "task_f3-fries": "Leo's favorite food is French fries. Let's give him some when his shop opens! Can you make one plate of French fries in your oven?",
+  "task_f3-bench": "Everyone wants to watch Leo at work. Let's put two benches outside the shop.",
+  "task_f3-sign": "I'm making a sign: \"Leo's Forge. Open at eight.\" Can you help me paint it?",
   "catch_sardine": "You caught a sardine!",
   "catch_crab": "You caught a crab!",
   "catch_shrimp": "You caught a shrimp!",
@@ -423,6 +438,9 @@
   "cook_corn_bread": "Mix cornmeal with flour, eggs, and milk. Bake it in the oven.",
   "cook_french_fries": "Cut the potatoes into sticks. Bake them in the oven.",
   "cook_pizza": "First, spread tomato sauce on the dough. Next, add some corn. Lastly, bake it in the oven.",
-  "cook_smoked_fish": "Put the fish on the rack. The smoke cooks it slowly."
+  "cook_smoked_fish": "Put the fish on the rack. The smoke cooks it slowly.",
+  "cook_copper_bar": "Put the copper ore in the furnace. Tomorrow you will get a copper bar.",
+  "cook_iron_bar": "Iron needs a very hot fire to melt. Put the iron ore in the furnace and wait until tomorrow.",
+  "cook_gold_bar": "Put the gold ore in the furnace. Tomorrow you will get a shiny gold bar."
  }
 }

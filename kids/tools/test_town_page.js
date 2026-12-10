@@ -360,8 +360,11 @@ console.log("\n── 每週聊天題 ──");
   const q = run("C.CHATS['2026-10-25'].items[0]");
   ok("村民分頁有本週聊天題", el("p-mail").innerHTML.includes("本週聊天題") && el("p-mail").innerHTML.includes(q.en));
   ok("沒答的聊天題讓分頁有紅點", el("t-mail").innerHTML.includes("dot"));
+  const card = () => el("p-mail").innerHTML.split('<div class="card chatq').find(c => c.includes(q.en));
+  ok("沒答之前：沒有「看中文」、卡片不展開中文", !card().includes("showZh(") && !/^[^"]*showzh/.test(card()));
   const ap = run("T.apTotal(st)"), inv = JSON.stringify(G.st.inv);
   run(`answerChat('${q.id}','${q.answer}')`);
+  ok("答完：題目和選項的中文自動出現", /^[^"]*showzh/.test(card()) && card().includes(q.choices[0].zh));
   const a = G.st.chats[q.id];
   ok("答對有記錄、有獎勵", a && a.ok && (run("T.apTotal(st)") === ap + 5 || JSON.stringify(G.st.inv) !== inv), a);
   ok("答完顯示拿到什麼和解說", el("p-mail").innerHTML.includes("答對了！拿到") && el("p-mail").innerHTML.includes(q.why));
@@ -400,7 +403,7 @@ console.log("\n── 加工機：買、擺、做、隔天收、賣、送 ──
   run("pick('test')");
   day("2026-12-01");
   run("testBoost(50); st.money = 200; st.inv.carrot = 2; st.town.market = st.town.market || 0; render(); tab('shop')");
-  ok("商店有加工機區和料理圖鑑", el("p-shop").innerHTML.includes("🍳 加工機") && el("p-shop").innerHTML.includes("📖 料理圖鑑"));
+  ok("商店有加工機區和料理圖鑑", el("p-shop").innerHTML.includes("🍳 加工機") && el("p-shop").innerHTML.includes("📖 加工圖鑑"));
   ok("可以買湯鍋", el("p-shop").innerHTML.includes("T.buy(st,'pot',1,C)"));
   run("act(T.buy(st,'pot',1,C))");
   // 找一塊空地

@@ -75,7 +75,8 @@
              copper: 0, iron: 0, gold: 0, quartz: 0, amethyst: 0,
              // 料理（RECIPES）
              carrot_soup: 0, potato_soup: 0, corn_soup: 0, pumpkin_soup: 0, tomato_soup: 0, rice_porridge: 0,
-             carrot_cake: 0, pumpkin_pie: 0, corn_bread: 0, french_fries: 0, pizza: 0, smoked_fish: 0 },
+             carrot_cake: 0, pumpkin_pie: 0, corn_bread: 0, french_fries: 0, pizza: 0, smoked_fish: 0,
+             copper_bar: 0, iron_bar: 0, gold_bar: 0 },
       dex: {},                   // 圖鑑：釣到／挖到過幾次 { 物品: 次數 }
       mine: { digs: 0, floor: null }, // digs＝挖了幾次（決定最深開到第幾層）；floor＝現在選在哪一層（null＝最深那層）
       gifts: {},                 // 送禮：{ 村民: 最後送的那天 }，一天一次
@@ -357,7 +358,7 @@
     if (!areaFree(st, x, y, 1, 1)) return fail("這裡放不下");
     st.machinesOwned[type]--;
     st.farm.machines.push({ id: "m" + (st.nextId++), type: type, x: x, y: y, job: null });
-    return done(st, "擺好了" + C.MACHINES[type].zh + "，點它就能做料理");
+    return done(st, "擺好了" + C.MACHINES[type].zh + "，點它就能用");
   }
   function storeMachine(st, id) {
     var i = st.farm.machines.findIndex(function (m) { return m.id === id; });
@@ -385,11 +386,11 @@
   function cook(st, id, recipe, today, C, opts) {
     var m = machineOf(st, id);
     if (!m) return fail("找不到這台加工機");
-    if (m.job) return fail(machineReady(m, today) ? "裡面的料理做好了，先收起來" : "還在做，明天再來");
+    if (m.job) return fail(machineReady(m, today) ? "裡面的東西做好了，先收起來" : "還在做，明天再來");
     var rc = C.RECIPES[recipe];
     if (!rc || rc.machine !== m.type) return fail(C.MACHINES[m.type].zh + "不能做這個");
     if (!unlocked(st, rc)) return fail(rc.zh + "還不能做");
-    if (apTotal(st) < C.COST.cook) return fail("體力不夠（做料理要 " + C.COST.cook + "）");
+    if (apTotal(st) < C.COST.cook) return fail("體力不夠（加工要 " + C.COST.cook + "）");
     var bought = 0;
     if (opts && opts.buy) {
       var other = rc.needs.filter(function (nd) { return haveOf(st, nd.item, C) < nd.n && !fillCost(st, nd.item, nd.n, C); });
@@ -418,7 +419,7 @@
     st.inv[k] = (st.inv[k] || 0) + 1;
     st.cooked[k] = (st.cooked[k] || 0) + 1;
     note(st, today, (first ? "第一次做出" : "做好了") + rc.zh, rc.en);
-    var r = done(st, (first ? "📖 新料理！" : "") + "做好了 " + rc.en + "（" + rc.zh + "）");
+    var r = done(st, (first ? (rc.kind === "bar" ? "📖 新的金屬條！" : "📖 新料理！") : "") + "做好了 " + rc.en + "（" + rc.zh + "）");
     r.dish = k; r.first = first; return r;
   }
   // 主線階段數：extra＝true 的是修好之後才加的番外階段（有限定裝飾），不擋下一個地標

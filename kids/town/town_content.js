@@ -449,6 +449,8 @@
     pot:      { en: "soup pot", zh: "湯鍋",   emoji: "🍲", img: "img/machine/pot.png" },
     bakeoven: { en: "oven",     zh: "烤箱",   emoji: "🔥", img: "img/machine/bakeoven.png", unlock: { market: 1 } },
     smoker:   { en: "smoker",   zh: "燻魚架", emoji: "🐟", img: "img/machine/smoker.png", unlock: { harbor: 1 } },
+    // 熔爐：鐵匠舖三階都修好才開賣。把礦石熔成金屬條（kind: "bar"，不是料理）
+    furnace:  { en: "furnace",  zh: "熔爐",   emoji: "🧱", img: "img/machine/furnace.png", unlock: { forge: 3 }, ore: true },
   };
   var MACHINE_MAX = 2;
   // emoji＝料理本身，mini＝角落的小材料圖示（好幾道湯長一樣，靠它分）
@@ -479,6 +481,13 @@
                      howZh: "首先，把番茄醬抹在麵團上。接著，加一些玉米。最後，放進烤箱烤。" },
     smoked_fish:   { machine: "smoker", en: "smoked fish", zh: "燻魚", emoji: "🍢", mini: "🐟", needs: [{ item: "fish", n: 2 }],
                      how: "Put the fish on the rack. The smoke cooks it slowly.", howZh: "把魚放在架子上，讓煙慢慢把它燻熟。" },
+    // 金屬條：熔爐做。礦石不能用小鎮幣補，要自己去礦坑挖
+    copper_bar:    { machine: "furnace", kind: "bar", en: "copper bar", zh: "銅條", emoji: "🟧", mini: "🔥", needs: [{ item: "copper", n: 2 }],
+                     how: "Put the copper ore in the furnace. Tomorrow you will get a copper bar.", howZh: "把銅礦放進熔爐，明天就會拿到一條銅條。" },
+    iron_bar:      { machine: "furnace", kind: "bar", en: "iron bar", zh: "鐵條", emoji: "⬛", mini: "🔥", needs: [{ item: "iron", n: 2 }],
+                     how: "Iron needs a very hot fire to melt. Put the iron ore in the furnace and wait until tomorrow.", howZh: "鐵要很熱的火才會熔。把鐵礦放進熔爐，等到明天。" },
+    gold_bar:      { machine: "furnace", kind: "bar", en: "gold bar", zh: "金條", emoji: "🟨", mini: "🔥", needs: [{ item: "gold", n: 2 }],
+                     how: "Put the gold ore in the furnace. Tomorrow you will get a shiny gold bar.", howZh: "把金礦放進熔爐，明天就會拿到一條閃亮的金條。" },
   };
   // 料理售價：材料賣價合計＋COOK_EXTRA（魚算最便宜的那種）
   var COOK_EXTRA = 2;
@@ -490,7 +499,7 @@
   });
   var BUY = { carrot_seed: 1, potato_seed: 1, corn_seed: 1, pumpkin_seed: 1, tomato_seed: 1,
               flowers: 10, tree: 10, lantern: 10, bench: 10, mailbox: 10, rock: 10, fountain: 20, parasol: 10, boat: 20,
-              pot: 15, bakeoven: 20, smoker: 15 };
+              pot: 15, bakeoven: 20, smoker: 15, furnace: 25 };
   var COST = { plant: 2, care: 1, gather: 2, fish: 2, dig: 2, cook: 1 };
   var NAME = { wood: "木材", stone: "石頭", crop: "作物", carrot_seed: "紅蘿蔔種子", potato_seed: "馬鈴薯種子",
                corn_seed: "玉米種子", pumpkin_seed: "南瓜種子", tomato_seed: "番茄種子",
@@ -756,6 +765,50 @@
         ] },
       ],
     },
+    // 鐵匠舖：在廣場旁、Leo 工坊後面。餐廳主線修好才開放；三階都修好，商店開賣熔爐（礦石 → 金屬條）。
+    // 句子用 Unit 4 的作息、時間和第三人稱（Leo gets up at five. He doesn't have breakfast.）
+    forge: {
+      zh: "廣場鐵匠舖", en: "the forge", after: "restaurant",
+      look: ["🏚️ 廣場旁、Leo 工坊後面一塊堆滿舊金屬的空地", "🧱 蓋好石頭火爐", "🔨 有了大鐵砧和風箱", "⚒️ 鐵匠舖開張，叮叮噹噹好熱鬧"],
+      stages: [
+        { title: "石頭火爐", photo: { caption: "A forge for Leo", captionZh: "Leo 的火爐" }, done: "舊金屬清乾淨了，石頭火爐也蓋好了", tasks: [
+          { id: "f1-clean", by: "Leo", need: { item: "ap", n: 6 },
+            en: "There is a lot of old metal behind my workshop. Can you help me clean it up?", zh: "我的工坊後面有好多舊金屬。你可以幫我清乾淨嗎？" },
+          { id: "f1-stone", by: "Leo", need: { item: "stone", n: 8 },
+            en: "I want to build a forge. It's a place where we heat metal. Please bring eight stones.", zh: "我想蓋一座鍛造爐，那是我們加熱金屬的地方。請帶八顆石頭來。" },
+          { id: "f1-roof", by: "Sam", need: { item: "wood", n: 5 },
+            en: "Leo gets up at five every day. He works very hard! Let's build a roof for him. Please bring five pieces of wood.", zh: "Leo 每天五點起床，他工作好認真！我們幫他蓋個屋頂吧。請帶五塊木材來。" },
+          { id: "f1-potato", by: "Nora", need: { item: "potato", n: 3 },
+            en: "Leo doesn't have breakfast. He goes to work at six! I'll make potato bread for him. Please bring three potatoes.", zh: "Leo 都不吃早餐，六點就去工作了！我要做馬鈴薯麵包給他。請帶三顆馬鈴薯來。" },
+          { id: "f1-lantern", by: "Tom", need: { item: "lantern", n: 1 },
+            en: "Leo goes home at nine. The road is dark at night. Can we hang a lantern by the door?", zh: "Leo 九點才回家，晚上那條路很暗。我們可以在門邊掛一個燈籠嗎？" },
+        ] },
+        { title: "鐵砧與風箱", photo: { caption: "The big anvil", captionZh: "大鐵砧" }, done: "大鐵砧搬進來了，風箱也裝好了，準備第一次生火", tasks: [
+          { id: "f2-iron", by: "Jack", need: { item: "iron", n: 3 },
+            en: "An anvil is a big iron block. Leo will use it to shape hot metal. Can you find three pieces of iron ore?", zh: "鐵砧是一大塊鐵，Leo 會用它把高溫的金屬敲成需要的形狀。你可以找到三塊鐵礦嗎？" },
+          { id: "f2-bellows", by: "Leo", need: { item: "wood", n: 4 },
+            en: "I'm making bellows. They blow air into the fire and make it hotter. Please bring four pieces of wood.", zh: "我在做風箱，它會把空氣吹進火裡，讓火更熱。請帶四塊木材來。" },
+          { id: "f2-carry", by: "Max", need: { item: "ap", n: 8 },
+            en: "The anvil is so heavy! I swim every morning, so I'm strong. Let's carry it together!", zh: "鐵砧好重！我每天早上都游泳，所以我很有力氣。我們一起搬吧！" },
+          { id: "f2-gloves", by: "Rosa", need: { item: "money", n: 6 },
+            en: "Hot metal can burn your hands. Leo needs thick gloves. Can you give me six coins to buy some?", zh: "高溫的金屬可能會燙傷你的手，Leo 需要厚手套。你可以給我六枚小鎮幣去買嗎？" },
+          { id: "f2-corn", by: "Mia", need: { item: "corn", n: 3 },
+            en: "Leo has lunch at twelve, but he eats very fast. Let's cook him a good lunch. Please bring three ears of corn.", zh: "Leo 十二點吃午餐，可是他吃得好快。我們幫他煮一頓好吃的午餐吧。請帶三根玉米來。" },
+        ] },
+        { title: "第一次開爐", photo: { caption: "The first fire", captionZh: "第一次開爐" }, done: "鐵匠舖開張了！Leo 打出一個銅鈴掛在門口，每天早上八點開門；商店開始賣熔爐", tasks: [
+          { id: "f3-bell", by: "Sam", need: { item: "copper", n: 4 },
+            en: "Let's make a copper bell for the shop door. Please bring four pieces of copper ore.", zh: "我們來做一個掛在店門口的銅鈴吧。請帶四塊銅礦來。" },
+          { id: "f3-wood", by: "Ben", need: { item: "wood", n: 6 },
+            en: "Does Leo have enough wood for the fire? No, he doesn't! Please bring six pieces of wood.", zh: "Leo 的木材夠生火嗎？不夠！請帶六塊木材來。" },
+          { id: "f3-fries", by: "Nora", need: { item: "french_fries", n: 1 },
+            en: "Leo's favorite food is French fries. Let's give him some when his shop opens! Can you make one plate of French fries in your oven?", zh: "Leo 最愛吃薯條。我們在他的店開張時送他一些吧！你可以用你的烤箱做一盤薯條嗎？" },
+          { id: "f3-bench", by: "Tom", need: { item: "bench", n: 2 },
+            en: "Everyone wants to watch Leo at work. Let's put two benches outside the shop.", zh: "大家都想看 Leo 工作。我們在店外面放兩張長椅吧。" },
+          { id: "f3-sign", by: "Mia", need: { item: "ap", n: 6 },
+            en: "I'm making a sign: \"Leo's Forge. Open at eight.\" Can you help me paint it?", zh: "我在做一塊招牌：「Leo 的鐵匠舖，八點開門。」你可以幫我上色嗎？" },
+        ] },
+      ],
+    },
   };
 
   // 繁榮度：不存檔，每次從進度算出來（任務、修好的階段、好感、擺出來的裝飾）。
@@ -781,6 +834,9 @@
       { at: 980,  zh: "遠近馳名的小鎮",     emoji: "🎪" },
       { at: 1050, zh: "大家都想來的小鎮",   emoji: "⚓" },
       { at: 1120, zh: "四季小鎮・傳奇",     emoji: "🍕" },
+      { at: 1190, zh: "生起爐火的小鎮",     emoji: "🧱" },
+      { at: 1260, zh: "叮叮噹噹的小鎮",     emoji: "🔨" },
+      { at: 1330, zh: "什麼都做得出來的小鎮", emoji: "⚒️" },
     ],
   };
 
@@ -816,6 +872,7 @@
         { emoji: "🪑", en: "benches", zh: "長椅", item: "bench" },
         { emoji: "😂", en: "jokes", zh: "笑話" },
         { emoji: "⚙️", en: "iron ore", zh: "鐵礦", item: "iron" },
+        { emoji: "⬛", en: "iron bars", zh: "鐵條", item: "iron_bar" },
         { emoji: "🍟", en: "French fries", zh: "薯條", item: "french_fries", love: true } ],
       dislikes: [{ emoji: "🔧", en: "broken tools", zh: "壞掉的工具" }, { emoji: "🍽️", en: "eating alone", zh: "一個人吃飯" }],
       intro: "Hello! I'm Leo, the town carpenter. I can fix almost anything with my hammer. I get angry fast, but I say sorry fast too!",
@@ -871,6 +928,7 @@
         { emoji: "🍵", en: "hot tea", zh: "熱茶" },
         { emoji: "💎", en: "amethysts", zh: "紫水晶", item: "amethyst" },
         { emoji: "🌳", en: "trees", zh: "樹", item: "tree" },
+        { emoji: "🟧", en: "copper bars", zh: "銅條", item: "copper_bar" },
         { emoji: "🍢", en: "smoked fish", zh: "燻魚", item: "smoked_fish", love: true } ],
       dislikes: [{ emoji: "📦", en: "messy shelves", zh: "亂七八糟的貨架" }, { emoji: "⌛", en: "waiting in line", zh: "排隊等候" }],
       intro: "Hello there. I'm Sam. I travel from town to town and sell things from far away. This town is lively now, so I want to stay a while.",
@@ -966,6 +1024,7 @@
         { emoji: "🌽", en: "corn", zh: "玉米", item: "corn" },
         { emoji: "🦀", en: "crabs", zh: "螃蟹", item: "crab" },
         { emoji: "🟡", en: "gold ore", zh: "金礦", item: "gold" },
+        { emoji: "🟨", en: "gold bars", zh: "金條", item: "gold_bar" },
         { emoji: "🥣", en: "corn soup", zh: "玉米湯", item: "corn_soup", love: true } ],
       dislikes: [{ emoji: "🗑️", en: "trash on the beach", zh: "海灘上的垃圾" }, { emoji: "🛋️", en: "lazy days", zh: "懶洋洋的日子" }],
       intro: "Hey! I'm Max. I'm a lifeguard. I keep everyone safe in the water. I love swimming and running. Do you want to race me?",

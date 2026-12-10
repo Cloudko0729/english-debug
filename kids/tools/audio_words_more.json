@@ -1324,6 +1324,10 @@
   "alot": "a lot",
   "many": "many",
   "much": "much",
-  "spend": "spend"
+  "spend": "spend",
+  "furnace": "Furnace.",
+  "copperbar": "copper bar",
+  "ironbar": "iron bar",
+  "goldbar": "gold bar"
  }
 }

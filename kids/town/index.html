@@ -733,7 +733,8 @@ function machineSheet(m, d) {
       ? `<p>✅ <b>${esc(r.en)}</b>（${esc(r.zh)}）做好了！收起來不花體力。</p><div class="actions"><button class="btn go" onclick="collectDish('${m.id}')">${dishIcon(m.job.recipe)} 收起來</button></div>`
       : `<p>⏳ 正在做 <b>${esc(r.en)}</b>（${esc(r.zh)}），${m.job.start} 放進去的，明天就好了。</p>`;
   } else {
-    h += `<p class="muted">選一道料理，放材料進去要 ${C.COST.cook}⚡，明天來收。料理可以賣，也可以送給最愛它的村民（❤️ +2）。</p>`;
+    h += M.ore ? `<p class="muted">選一種礦，放進去要 ${C.COST.cook}⚡，明天來收。金屬條可以賣，也可以送給喜歡它的村民（❤️ +1）。礦石不能用小鎮幣補，要自己去礦坑挖。</p>`
+      : `<p class="muted">選一道料理，放材料進去要 ${C.COST.cook}⚡，明天來收。料理可以賣，也可以送給最愛它的村民（❤️ +2）。</p>`;
     h += T.recipesFor(m.type, C).map(k => recipeHtml(k, m.id)).join("");
   }
   h += `<div class="actions"><button class="btn" onclick="moving={id:'${m.id}'};sel=null;render()">↔ 搬家</button>
@@ -745,10 +746,11 @@ function machineSheet(m, d) {
 function recipeHtml(k, mid) {
   const r = C.RECIPES[k], open = T.unlocked(st, r);
   const fans = Object.keys(C.VILLAGERS).filter(v => C.VILLAGERS[v].likes.some(x => x.item === k && x.love));
+  const likers = Object.keys(C.VILLAGERS).filter(v => C.VILLAGERS[v].likes.some(x => x.item === k && !x.love));
   const lockNote = Object.keys(r.unlock || {}).map(L => `${C.LANDMARKS[L].zh}第 ${r.unlock[L]} 階修好後才會做`).join("、");
   const okAll = r.needs.every(nd => T.haveOf(st, nd.item, C) >= nd.n), ap = T.apTotal(st) >= C.COST.cook;
   const f = T.craftFill(st, r, C), fillable = r.needs.every(nd => T.haveOf(st, nd.item, C) >= nd.n || T.fillCost(st, nd.item, nd.n, C));
-  return `<div class="recipe${open ? "" : " lock"}"><b>${dishIcon(k)} ${esc(r.en)}</b> <button class="btn" onclick="play(wordAudio('${r.en}'))">🔊</button> <span class="muted">${esc(r.zh)}　賣 ${C.SELL[k]}🪙${fans.length ? "　💖 " + fans.join("、") + " 的最愛" : ""}</span>
+  return `<div class="recipe${open ? "" : " lock"}"><b>${dishIcon(k)} ${esc(r.en)}</b> <button class="btn" onclick="play(wordAudio('${r.en}'))">🔊</button> <span class="muted">${esc(r.zh)}　賣 ${C.SELL[k]}🪙${fans.length ? "　💖 " + fans.join("、") + " 的最愛" : ""}${likers.length ? "　🎁 " + likers.join("、") + " 喜歡" : ""}</span>
     <div class="line">${esc(r.how)} <button class="btn" onclick="play(townAudio('cook_${k}'))">🔊</button></div><div class="zh">${esc(r.howZh)}</div>
     <div>材料：${r.needs.map(nd => `${itemIcon(nd.item)} ${esc(itemName(nd.item))} ×${nd.n}（有 ${Math.min(T.haveOf(st, nd.item, C), nd.n)}）`).join("　")}</div>
     ${fishNote(r)}
@@ -871,9 +873,9 @@ function renderShop() {
     <h2>📦 出貨</h2><p class="muted">作物賣掉換小鎮幣。稻米種子永遠免費，錢花光也能重新開始。</p><div class="grid2">${sellRows}</div>
     <h2 style="margin-top:16px">🌱 種子</h2><div class="grid2">${seeds}</div>
     <h2 style="margin-top:16px">🌼 裝飾</h2><p class="muted">擺在農莊裡不會賺錢，但每件會讓繁榮度 +${C.PROSPERITY.decor}（最多算 ${C.PROSPERITY.decorMax} 件），有些村民的任務也要用到。買了可以隨時免費搬家或收回。</p><div class="grid2">${decor}</div>
-    <h2 style="margin-top:16px">🍳 加工機</h2><p class="muted">擺在農莊，把作物或魚做成料理：放材料 ${C.COST.cook}⚡，明天收。每種最多 ${C.MACHINE_MAX} 台。</p><div class="grid2">${machines}</div>
-    <h2 style="margin-top:16px">📖 料理圖鑑 <span class="muted" style="font-size:.85rem">${Object.keys(C.RECIPES).filter(k => st.cooked[k]).length}/${Object.keys(C.RECIPES).length}</span></h2>
-    <p class="muted">做過的料理會記在這裡。點一道可以聽名字。</p>${dishDex()}
+    <h2 style="margin-top:16px">🍳 加工機</h2><p class="muted">擺在農莊，把作物或魚做成料理、把礦石熔成金屬條：放材料 ${C.COST.cook}⚡，明天收。每種最多 ${C.MACHINE_MAX} 台。</p><div class="grid2">${machines}</div>
+    <h2 style="margin-top:16px">📖 加工圖鑑 <span class="muted" style="font-size:.85rem">${Object.keys(C.RECIPES).filter(k => st.cooked[k]).length}/${Object.keys(C.RECIPES).length}</span></h2>
+    <p class="muted">做過的料理和金屬條會記在這裡。點一個可以聽名字。</p>${dishDex()}
     <h2 style="margin-top:16px">🎁 限定裝飾</h2><p class="muted">商店買不到。把地標的番外任務做完，村民會送你一個。</p><div class="grid2">${special}</div>
     <h2 style="margin-top:16px">🎒 材料</h2><p>🪵 wood <span class="n">${st.inv.wood}</span>　${itemIcon("stone")} stone <span class="n">${st.inv.stone}</span></p>`;
 }
@@ -929,12 +931,13 @@ function chatHtml() {
   const W = C.CHATS[T.contentWeek(today())];
   if (!W) return `<h2>💬 本週聊天題</h2><div class="card"><span class="muted">這週的聊天題還在準備，晚點再來看看。</span></div>`;
   const left = W.items.filter(q => !st.chats[q.id]).length;
-  let h = `<h2>💬 本週聊天題・${W.theme}</h2><p class="muted">村民跟你聊天，選出最適合的回答。每題只能答一次，答對隨機拿到 ⚡${T.CHAT_AP} 體力或 ${T.CHAT_SEEDS} 顆種子。${left ? `還有 ${left} 題。` : "這週都答完了！"}</p>`;
+  let h = `<h2>💬 本週聊天題・${W.theme}</h2><p class="muted">村民跟你聊天，選出最適合的回答。中文答完才會出現。每題只能答一次，答對隨機拿到 ⚡${T.CHAT_AP} 體力或 ${T.CHAT_SEEDS} 顆種子。${left ? `還有 ${left} 題。` : "這週都答完了！"}</p>`;
   W.items.forEach(q => {
     const a = st.chats[q.id], who = T.chatSpeaker(st, q, C);
-    h += `<div class="card chatq${a ? " done" : " new"}${zhOpen.has(q.id) ? " showzh" : ""}"><div class="who2">💬 <span onclick="openFolk('${who}')">${pic(who, true)}</span> ${who}${a ? "" : ' <span class="chip">新</span>'}</div>
+    // 中文答完才出現：答之前看得到選項的中文，就不用讀英文也能選對
+    h += `<div class="card chatq${a ? " done showzh" : " new"}"><div class="who2">💬 <span onclick="openFolk('${who}')">${pic(who, true)}</span> ${who}${a ? "" : ' <span class="chip">新</span>'}</div>
       <div class="en">${esc(q.en)}</div>
-      <div class="actions"><button class="btn" onclick="play(townAudio('${q.id}'))">🔊 聽</button><button class="btn" onclick="showZh('${q.id}')">看中文</button></div>
+      <div class="actions"><button class="btn" onclick="play(townAudio('${q.id}'))">🔊 聽</button>${a ? "" : '<span class="muted">先聽、先讀英文，答完才會顯示中文</span>'}</div>
       <div class="zh">${esc(q.zh)}</div>`;
     h += q.choices.map(o => {
       const cls = !a ? "" : o.id === q.answer ? " right" : o.id === a.choice ? " wrongpick" : "";
@@ -1179,7 +1182,7 @@ function prosperHtml() {
     <div class="residents">${residents().map(n => `<span onclick="openFolk('${n}')">${pic(n)}</span>`).join("")}${soonHtml()}</div>
     <div class="muted" style="font-size:.78rem">繁榮度怎麼來：完成任務 +${P.task}、修好一階 +${P.stage}、村民每顆 ❤️ +${P.heart}、農莊擺裝飾每件 +${P.decor}（最多算 ${P.decorMax} 件）</div></div>`;
 }
-const LM_ICON = { plaza: "🏛️", market: "🧺", harbor: "⚓", restaurant: "🍳" };
+const LM_ICON = { plaza: "🏛️", market: "🧺", harbor: "⚓", restaurant: "🍳", forge: "⚒️" };
 // 作物不夠時：用小鎮幣補齊再交（每個＝賣價＋1）。夠了或不是作物就不顯示
 function fillBtn(item, n, onclick) {
   const f = T.fillCost(st, item, n, C);

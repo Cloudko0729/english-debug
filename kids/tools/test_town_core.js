@@ -357,7 +357,7 @@ console.log("\n── 廣場任務：每階 5 個、同時開放 ──");
   st.town.restaurant = 1;
   ok("餐廳第 1 階修好開賣番茄種子", T.buy(st, "tomato_seed", 1, C).ok);
   ok("餐廳第 2 階的需求有番茄", T.stageView(st, "restaurant", C).parts.some(x => x.k === "tomato" && x.need === 3));
-  st.town.restaurant = 3;
+  st.town.restaurant = 3; st.town.forge = 3;
   ok("主線都修好：下一個目標是番外（從廣場開始）", T.nextGoal(st, C).key === "plaza" && T.nextGoal(st, C).extra);
   Object.keys(C.LANDMARKS).forEach(k => st.town[k] = C.LANDMARKS[k].stages.length);
   ok("番外也都做完就沒有下一個目標", T.nextGoal(st, C) === null);
@@ -367,7 +367,8 @@ console.log("\n── 番外階段：不擋主線、任何魚、照順序、限�
 {
   const day = "2026-11-13";
   const all = () => { const s = fresh(); Object.keys(C.VILLAGERS).forEach(v => { if (C.VILLAGERS[v].arrive) s.residents[v] = day; }); return s; };
-  Object.keys(C.LANDMARKS).forEach(k => {
+  ok("鐵匠舖只有 3 階主線、沒有番外", C.LANDMARKS.forge.stages.length === 3 && T.coreStages(C.LANDMARKS.forge) === 3);
+  Object.keys(C.LANDMARKS).filter(k => k !== "forge").forEach(k => {
     const L = C.LANDMARKS[k], ex = L.stages.filter(sg => sg.extra);
     ok(k + "：剛好一個番外、排在最後、有獎勵裝飾和故事", ex.length === 1 && L.stages[L.stages.length - 1].extra && !!C.DECOR[ex[0].reward] && C.DECOR[ex[0].reward].reward === k && !!ex[0].story);
     ok(k + "：限定裝飾商店不賣", !C.BUY[ex[0].reward] && !T.buy(Object.assign(all(), { money: 999 }), ex[0].reward, 1, C).ok);
@@ -416,6 +417,7 @@ console.log("\n── 番外階段：不擋主線、任何魚、照順序、限�
   // 番外任務的村民：做到那個地標主線修完時一定已經搬來（只靠任務和任務送的好感）
   const keys = Object.keys(C.LANDMARKS);
   keys.forEach((k, i) => {
+    if (!C.LANDMARKS[k].stages[3]) return;
     const s2 = fresh();
     // 只算任務本身送的好感（每個任務給出題的村民 +1，封頂 20）
     keys.slice(0, i + 1).forEach(kk => { s2.town[kk] = 3;
@@ -989,7 +991,8 @@ console.log("\n── 加工機與料理 ──");
     const inVal = C.RECIPES[k].needs.reduce((s, nd) => s + (nd.item === "fish" ? cheapFish : C.SELL[nd.item]) * nd.n, 0);
     ok(k + " 售價 " + C.SELL[k] + " ≤ 材料 " + inVal + " ＋ " + C.COST.cook + " 體力 × 2", C.SELL[k] - inVal <= C.COST.cook * 2);
   });
-  ok("料理只用得到作物或魚（才補得了或釣得到）", Object.values(C.RECIPES).every(r => r.needs.every(nd => C.CROPS[nd.item] || C.FISH[nd.item] || nd.item === "fish")));
+  ok("料理只用得到作物或魚（才補得了或釣得到）", Object.values(C.RECIPES).filter(r => r.kind !== "bar").every(r => r.needs.every(nd => C.CROPS[nd.item] || C.FISH[nd.item] || nd.item === "fish")));
+  ok("金屬條只用礦（熔爐做）", Object.values(C.RECIPES).filter(r => r.kind === "bar").every(r => r.machine === "furnace" && r.needs.every(nd => C.MINERALS[nd.item])));
   ok("每位村民剛好一道最愛料理", Object.keys(C.VILLAGERS).every(v => C.VILLAGERS[v].likes.filter(x => x.love && C.RECIPES[x.item]).length === 1));
 
   const st = fresh(); give(st, 3, day); st.money = 100;
@@ -1079,6 +1082,36 @@ console.log("\n── 加工機與料理 ──");
     T.normalize(raw6, "test", day, C).farm.machines[0].job.start === day && T.normalize(raw7, "test", day, C).farm.machines[0].job.start === day);
   const s6 = fresh(); s6.inv.pufferfish = 1; s6.inv.sardine = 1; s6.inv.tuna = 2;
   eq("燻魚預覽：先用最便宜的", T.fishPlan(s6, 2, C), [{ k: "sardine", n: 1 }, { k: "tuna", n: 1 }]);
+}
+
+console.log("\n── 鐵匠舖與熔爐 ──");
+{
+  const day = "2026-12-10", next = "2026-12-11";
+  const all = () => { const s = fresh(); Object.keys(C.VILLAGERS).forEach(v => { if (C.VILLAGERS[v].arrive) s.residents[v] = day; }); return s; };
+  let st = all(); st.town.plaza = 4; st.town.market = 4; st.town.harbor = 4; st.town.restaurant = 2;
+  ok("餐廳主線沒修完，鐵匠舖還沒開", !T.landmarkOpen(st, "forge", C));
+  st.town.restaurant = 3;
+  ok("餐廳主線修完（番外沒做）鐵匠舖就開", T.landmarkOpen(st, "forge", C) && T.nextGoal(st, C).key === "forge");
+  st.money = 100;
+  ok("鐵匠舖沒修完不能買熔爐", !T.buy(st, "furnace", 1, C).ok);
+  // 三階照順序交完
+  st.inv.stone = 8; st.inv.potato = 3; st.inv.wood = 15; st.inv.iron = 3; st.inv.corn = 3; st.inv.copper = 4; st.inv.french_fries = 1;
+  st.decorOwned.lantern = 1; st.decorOwned.bench = 2; give(st, 30, day);
+  let r;
+  C.LANDMARKS.forge.stages.forEach(sg => sg.tasks.forEach(t => { r = T.doTask(st, "forge", t.id, day, C); if (!r.ok) console.log("   ", t.id, r.msg); }));
+  eq("鐵匠舖三階修完", st.town.forge, 3);
+  ok("修完可以買熔爐", T.buy(st, "furnace", 1, C).ok && st.machinesOwned.furnace === 1);
+  T.placeMachine(st, "furnace", 10, 6, C);
+  const fu = st.farm.machines.find(q => q.type === "furnace");
+  ok("熔爐不能做料理", !T.cook(st, fu.id, "carrot_soup", day, C).ok);
+  st.inv.copper = 1;
+  ok("礦不夠不能用小鎮幣補", !T.cook(st, fu.id, "copper_bar", day, C, { buy: true }).ok);
+  st.inv.copper = 2;
+  ok("兩塊銅礦熔成銅條", T.cook(st, fu.id, "copper_bar", day, C).ok && st.inv.copper === 0);
+  r = T.collect(st, fu.id, next, C);
+  ok("隔天收到銅條", r.ok && st.inv.copper_bar === 1 && r.msg.includes("金屬條"), r.msg);
+  ok("送 Sam 銅條 ❤️ +1", T.gift(st, "Sam", "copper_bar", next, C).ok && st.inv.copper_bar === 0);
+  ok("金屬條可以賣", (st.inv.iron_bar = 1, T.sell(st, "iron_bar", 1, C).ok));
 }
 
 console.log(`\n${fail === 0 ? "✅" : "❌"} pass ${pass} / fail ${fail}\n`);
