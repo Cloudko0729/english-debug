@@ -1364,6 +1364,41 @@
           answer: "a", why: "Can you lend me…? 是請你借他東西，回答借或不借，借的話把東西遞過去說 Here you are.。It's ten dollars. 是說價錢；I'm fine, thank you. 是回答 How are you?。" },
       ],
     },
+    "2026-12-13": {
+      theme: "冬天與衣物",
+      items: [
+        { id: "c1213-nora", speaker: "Nora", en: "It's so cold today! Would you like some hot soup?", zh: "今天好冷！你要不要喝一些熱湯？",
+          choices: [
+            { id: "a", en: "Yes, please. Thank you!", zh: "好，麻煩了。謝謝！" },
+            { id: "b", en: "It's sixty dollars.", zh: "六十元。" },
+            { id: "c", en: "Yes, she does.", zh: "是的，她會。" } ],
+          answer: "a", why: "Would you like some…? 問你要不要，要就說 Yes, please.，不要就說 No, thank you.。It's sixty dollars. 是說價錢；Yes, she does. 是回答 Does she…? 的問句。" },
+        { id: "c1213-tom", speaker: "Tom", en: "Does your sister wear a coat to school?", zh: "你姊姊（妹妹）穿外套去上學嗎？",
+          choices: [
+            { id: "a", en: "Yes, I do.", zh: "是的，我會。" },
+            { id: "b", en: "Yes, she does. She wears a red coat.", zh: "是的，她穿一件紅色外套。" },
+            { id: "c", en: "Yes, she do. She wear a red coat.", zh: "是的，她穿一件紅色外套。" } ],
+          answer: "b", why: "問的是姊姊（she），用 does 問就用 does 答：Yes, she does.；後面說她穿什麼，wear 要加 s：She wears a red coat.。c 的 do 和 wear 都沒有變；Yes, I do. 回答的是「你自己」。" },
+        { id: "c1213-rosa", speaker: "Rosa", en: "What time does your dad go home?", zh: "你爸爸幾點回家？",
+          choices: [
+            { id: "a", en: "He go home at six.", zh: "他六點回家。" },
+            { id: "b", en: "He goes home at six.", zh: "他六點回家。" },
+            { id: "c", en: "Yes, he does.", zh: "是的，他會。" } ],
+          answer: "b", why: "What time 問幾點，要說時間；主角是爸爸（he），go 要變成 goes：He goes home at six.。a 的 go 沒有變；Yes, he does. 是回答 Does he…? 的問句。" },
+        { id: "c1213-max", speaker: "Max", en: "Brr, I'm cold. Where is my jacket?", zh: "好冷。我的夾克在哪裡？",
+          choices: [
+            { id: "a", en: "It's in the closet.", zh: "在衣櫃裡。" },
+            { id: "b", en: "Twice a week.", zh: "一星期兩次。" },
+            { id: "c", en: "At seven thirty.", zh: "七點半。" } ],
+          answer: "a", why: "Where 問在哪裡，要說地方：It's in the closet.。Twice a week. 回答的是 How often（多常）；At seven thirty. 回答的是 What time（幾點）。" },
+        { id: "c1213-mia", speaker: "Mia", en: "This sweater is too small for me.", zh: "這件毛衣我穿太小了。",
+          choices: [
+            { id: "a", en: "Here is an extra large one. Try it on.", zh: "這裡有一件特大號的，試穿看看。" },
+            { id: "b", en: "Great! It's too small.", zh: "太好了！它太小了。" },
+            { id: "c", en: "No, thank you.", zh: "不用了，謝謝。" } ],
+          answer: "a", why: "Mia 說毛衣太小，回答要幫她解決：拿一件特大號（extra large）的給她試。b 聽起來像在高興她穿不下；No, thank you. 是拒絕別人給你的東西。" },
+      ],
+    },
   };
   Object.keys(CHATS).forEach(function (wk) { CHATS[wk].items.forEach(function (q, i) { q.week = wk; q.idx = i; }); });
 

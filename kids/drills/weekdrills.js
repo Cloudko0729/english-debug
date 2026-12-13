@@ -2323,6 +2323,109 @@ const WEEK_DRILLS = {
       },
     ]
   },
+  "2026-12-2": {            // 12 月第2週 冬天與衣物 · 學校 Unit 4 收尾＋期末複習：第三人稱 wears / puts on / goes、Does she…? Yes, she does.、First / Next / Then / Lastly
+    listenBlank: [
+      { full: "I lost a button on my coat.", display: "I lost a ___ on my coat.", answer: "button", exclude: ["belt","hanger"] },
+      { full: "I put on my pajamas before bed.", display: "I put on my ___ before bed.", answer: "pajamas", exclude: ["clothes","jeans","underwear","shoe","belt","clothing"] },
+      { full: "I can't find my left shoe.", display: "I can't find my left ___.", answer: "shoe", exclude: ["button","belt","hanger"] },
+      { full: "My winter coats are in the closet.", display: "My winter coats are in the ___.", answer: "closet", exclude: ["dresser","dryer"] },
+      { full: "Mom cleans the table with a wet cloth.", display: "Mom cleans the table with a wet ___.", answer: "cloth", exclude: ["hanger","button","belt","cotton"] },
+      { full: "This sofa is soft and comfortable.", display: "This sofa is soft and ___.", answer: "comfortable", exclude: ["beautiful","fashionable","good looking","nice looking","handsome","extra large"] },
+      { full: "My socks are in the top drawer of the dresser.", display: "My socks are in the top drawer of the ___.", answer: "dresser", exclude: ["closet","dryer","heater"] },
+      { full: "Put the wet clothes in the dryer.", display: "Put the wet clothes in the ___.", answer: "dryer", exclude: ["closet","dresser","heater"] },
+      { full: "Hang your jacket on a hanger.", display: "Hang your jacket on a ___.", answer: "hanger", exclude: ["belt","branch","button","heater"] },
+      { full: "It's cold. Please turn on the heater.", display: "It's cold. Please turn on the ___.", answer: "heater", exclude: ["dryer"] },
+      { full: "Pack some clean underwear for the trip.", display: "Pack some clean ___ for the trip.", answer: "underwear", exclude: ["clothes","pajamas","jeans","clothing","cotton","cloth"] },
+      { full: "The snow on the mountain is beautiful.", display: "The snow on the mountain is ___.", answer: "beautiful", exclude: ["comfortable","fashionable","handsome","good looking","nice looking"] },
+      { full: "She sings beautifully.", display: "She sings ___.", answer: "beautifully", exclude: ["twice"] },
+      { full: "The prince in the story is good looking.", display: "The prince in the story is ___.", answer: "good looking", exclude: ["handsome","beautiful","nice looking","fashionable","comfortable"] },
+      { full: "That is a nice looking jacket.", display: "That is a ___ jacket.", answer: "nice looking", exclude: ["good looking","beautiful","comfortable","fashionable","handsome","extra large","cotton","cloth"] },
+      { full: "My dad wears extra large T-shirts.", display: "My dad wears ___ T-shirts.", answer: "extra large", exclude: ["comfortable","fashionable","beautiful","nice looking","good looking","cotton","handsome"] },
+      { full: "These jeans are too big. I need a belt.", display: "These jeans are too big. I need a ___.", answer: "belt", exclude: ["button","hanger"] },
+      { full: "I wash my clothes on Sundays.", display: "I wash my ___ on Sundays.", answer: "clothes", exclude: ["clothing","jeans","pajamas","underwear","shoe","belt","cloth","hanger"] },
+      { full: "This shop sells winter clothing.", display: "This shop sells winter ___.", answer: "clothing", exclude: ["clothes","jeans","pajamas","underwear","cotton","cloth"] },
+      { full: "My T-shirt is made of cotton.", display: "My T-shirt is made of ___.", answer: "cotton", exclude: ["cloth"] },
+      { full: "He wears blue jeans on weekends.", display: "He wears blue ___ on weekends.", answer: "jeans", exclude: ["clothes","pajamas","underwear","clothing","cotton","cloth"] },
+      { full: "I like the style of your new jacket.", display: "I like the ___ of your new jacket.", answer: "style", exclude: ["button","belt","cloth","cotton"] },
+      { full: "The new teacher is tall and handsome.", display: "The new teacher is tall and ___.", answer: "handsome", exclude: ["good looking","beautiful","nice looking","fashionable","comfortable"] },
+      { full: "The food is good, and the service is fast.", display: "The food is good, and the ___ is fast.", answer: "service" },
+      { full: "I brush my teeth twice a day.", display: "I brush my teeth ___ a day.", answer: "twice" },
+      { full: "There is snow on the tree branch.", display: "There is snow on the tree ___.", answer: "branch", exclude: ["hanger"] },
+      { full: "My cat sleeps beside the heater.", display: "My cat sleeps ___ the heater.", answer: "beside", exclude: ["besides"] },
+      { full: "Besides a coat, you need a hat and gloves.", display: "___ a coat, you need a hat and gloves.", answer: "besides", exclude: ["beside"] },
+      { full: "Taiwan has a warm climate.", display: "Taiwan has a warm ___.", answer: "climate", exclude: ["style"] },
+      { full: "Her new boots are very fashionable.", display: "Her new boots are very ___.", answer: "fashionable", exclude: ["comfortable","beautiful","handsome","good looking","nice looking","extra large"] },
+    ],
+    reorder: [
+      { sentence: "It's cold, so put on your coat.", chunks: ["It's cold,","so put on","your coat."] },
+      { sentence: "My brother puts on his jacket.", chunks: ["My brother","puts on","his jacket."] },
+      { sentence: "She wears her pajamas at night.", chunks: ["She wears","her pajamas","at night."] },
+      { sentence: "Does he wear jeans on weekends?", chunks: ["Does he","wear jeans","on weekends?"] },
+      { sentence: "No, he doesn't. He wears shorts.", chunks: ["No, he doesn't.","He wears","shorts."] },
+      { sentence: "Mom washes the clothes on Sundays.", chunks: ["Mom washes","the clothes","on Sundays."] },
+      { sentence: "Put the wet clothes in the dryer.", chunks: ["Put","the wet clothes","in the dryer."] },
+      { sentence: "My coats are in the closet.", chunks: ["My coats","are in","the closet."] },
+      { sentence: "Hang your jacket on the hanger.", chunks: ["Hang","your jacket","on the hanger."] },
+      { sentence: "Please turn on the heater.", chunks: ["Please","turn on","the heater."] },
+      { sentence: "These shoes are very comfortable.", chunks: ["These shoes","are very","comfortable."] },
+      { sentence: "My T-shirt is made of cotton.", chunks: ["My T-shirt","is made of","cotton."] },
+      { sentence: "I need a belt for my jeans.", chunks: ["I need","a belt","for my jeans."] },
+      { sentence: "What time does she go to bed?", chunks: ["What time","does she","go to bed?"] },
+      { sentence: "Does she go to bed at nine?", chunks: ["Does she","go to bed","at nine?"] },
+      { sentence: "Yes, she does. She goes to bed at nine.", chunks: ["Yes, she does.","She goes to bed","at nine."] },
+      { sentence: "Would you like some hot soup?", chunks: ["Would you like","some","hot soup?"] },
+      { sentence: "We go swimming twice a week.", chunks: ["We go swimming","twice","a week."] },
+      { sentence: "The dog sleeps beside the heater.", chunks: ["The dog sleeps","beside","the heater."] },
+      { sentence: "Taiwan has a warm climate.", chunks: ["Taiwan has","a warm","climate."] },
+    ],
+    reading: [
+      {
+        passage: "It's winter in Stardew Valley. There is snow on every tree branch, and no crops grow outside. Every morning, the farmer gets up at six and puts on his warm coat. He feeds his chickens. Then he goes to the mines to find copper and iron. In the evening, he goes home and sits beside the fire. On the twenty-fifth day of winter, the town has a big party, and everyone gives a gift.",
+        questions: [
+          { q: "What time does the farmer get up?", choices: ["At six","At seven","In the evening","At twenty-five"], answer: "At six" },
+          { q: "Where does the farmer go after he feeds his chickens?", choices: ["To the mines","To the beach","To bed","To school"], answer: "To the mines" },
+          { q: "Where does he sit in the evening?", choices: ["Beside the fire","In the mines","On a tree branch","In the snow"], answer: "Beside the fire" },
+          { q: "What does everyone do at the big party?", choices: ["Everyone gives a gift","Everyone plants crops","Everyone goes to the mines","Everyone feeds chickens"], answer: "Everyone gives a gift" },
+        ]
+      },
+      {
+        passage: "Lisa goes to a clothing shop with her mom. It's cold, so she needs a new coat. She likes a red coat. It's beautiful, but it's too small. The woman in the shop gives her a bigger one. \"This one is warm and comfortable,\" Lisa says. Her mom buys it. Lisa also gets a belt for her jeans. The service in the shop is very good, so they say \"Thank you\" and smile.",
+        questions: [
+          { q: "Why does Lisa need a new coat?", choices: ["Because it's cold","Because it's hot","Because her coat is red","Because she likes belts"], answer: "Because it's cold" },
+          { q: "What's wrong with the red coat?", choices: ["It's too small","It's too big","It's too long","It's not beautiful"], answer: "It's too small" },
+          { q: "What else does Lisa get?", choices: ["A belt for her jeans","A red hat","New shoes","Some pajamas"], answer: "A belt for her jeans" },
+          { q: "How is the service in the shop?", choices: ["Very good","Very slow","Not good","Very cold"], answer: "Very good" },
+        ]
+      },
+      {
+        passage: "Ben's grandpa lives in Canada. The climate there is very cold in winter. Grandpa gets up at seven. He has hot tea and toast for breakfast. Before he goes out, he puts on a hat, gloves, and a thick coat. He walks his dog twice a day. At night, he turns on the heater and reads a book. He goes to bed at ten.",
+        questions: [
+          { q: "What is the climate like in Canada in winter?", choices: ["Very cold","Very hot","Warm","Rainy"], answer: "Very cold" },
+          { q: "What does Grandpa have for breakfast?", choices: ["Hot tea and toast","Noodles and soup","Milk and a sandwich","Rice and eggs"], answer: "Hot tea and toast" },
+          { q: "How many times a day does he walk his dog?", choices: ["Twice","Once","Three times","Ten times"], answer: "Twice" },
+          { q: "Does Grandpa go to bed at nine?", choices: ["No, he doesn't. He goes to bed at ten.","Yes, he does.","No, he doesn't. He goes to bed at seven.","Yes, he is."], answer: "No, he doesn't. He goes to bed at ten." },
+        ]
+      },
+      {
+        passage: "On Sundays, Amy helps her mom with the clothes. First, they wash the clothes. Next, they put the wet clothes in the dryer. Then, Amy hangs the shirts on hangers and puts them in the closet. Lastly, she puts her socks and underwear in the dresser. Her pajamas are clean and soft now. \"I love clean clothes!\" she says.",
+        questions: [
+          { q: "When does Amy help her mom with the clothes?", choices: ["On Sundays","On Mondays","Every night","At seven"], answer: "On Sundays" },
+          { q: "Where do they put the wet clothes?", choices: ["In the dryer","In the closet","In the dresser","On the bed"], answer: "In the dryer" },
+          { q: "After the clothes are dry, where does Amy put the shirts?", choices: ["In the closet","In the dryer","In the dresser","In her bag"], answer: "In the closet" },
+          { q: "What does Amy do last?", choices: ["She puts her socks and underwear in the dresser","She washes the clothes","She puts the clothes in the dryer","She goes to bed"], answer: "She puts her socks and underwear in the dresser" },
+        ]
+      },
+      {
+        passage: "Mia likes fashionable clothes. She often wears a nice looking jacket and blue jeans. Her brother Kevin doesn't care about style. He wears a comfortable gray sweater every day. \"Is that your only sweater?\" Mia asks. \"No, I have three gray sweaters. They all look the same!\" Kevin says. Their mom laughs. \"Kevin, you look handsome in any clothes.\"",
+        questions: [
+          { q: "Who likes fashionable clothes?", choices: ["Mia","Kevin","Mom","Dad"], answer: "Mia" },
+          { q: "What does Kevin wear every day?", choices: ["A comfortable gray sweater","A nice looking jacket","Blue jeans","A new coat"], answer: "A comfortable gray sweater" },
+          { q: "How many sweaters does Kevin have?", choices: ["Three","One","Two","Four"], answer: "Three" },
+          { q: "What does Mom say?", choices: ["Kevin looks handsome in any clothes","Kevin needs a new sweater","Mia's jacket is too big","Kevin is fashionable"], answer: "Kevin looks handsome in any clothes" },
+        ]
+      },
+    ]
+  },
 };
 // 每篇短文的「沒教過的生字」中文解釋（index 對應該週 reading[]）
 const PASSAGE_GLOSSARY = {
@@ -2494,6 +2597,13 @@ const PASSAGE_GLOSSARY = {
     [{"en":"banker","zh":"銀行員"},{"en":"gets up","zh":"起床"},{"en":"has breakfast","zh":"吃早餐"},{"en":"goes to work","zh":"去上班"},{"en":"bank","zh":"銀行"},{"en":"counts","zh":"數、算"},{"en":"helps people","zh":"幫助別人"},{"en":"has lunch","zh":"吃午餐"},{"en":"goes home","zh":"回家"},{"en":"has dinner","zh":"吃晚餐"},{"en":"goes to bed","zh":"上床睡覺"},{"en":"busy","zh":"忙碌的"},{"en":"job","zh":"工作"}],
     [{"en":"night market","zh":"夜市"},{"en":"would like","zh":"想要"},{"en":"fried chicken","zh":"炸雞"},{"en":"bubble tea","zh":"珍珠奶茶"},{"en":"plus","zh":"加"},{"en":"one hundred and ten","zh":"一百一十"},{"en":"only","zh":"只有"},{"en":"enough","zh":"足夠的"},{"en":"sign","zh":"招牌、告示"},{"en":"ninety","zh":"九十"},{"en":"What a good deal!","zh":"真划算！"}],
     [{"en":"costs","zh":"價錢是"},{"en":"one thousand","zh":"一千"},{"en":"six hundred","zh":"六百"},{"en":"asks","zh":"問"},{"en":"lend","zh":"借（給別人）"},{"en":"four hundred","zh":"四百"},{"en":"have to","zh":"必須"},{"en":"pay me back","zh":"還我錢"},{"en":"debt","zh":"欠的錢、債"},{"en":"helps","zh":"幫忙"},{"en":"garden","zh":"花園"},{"en":"gives","zh":"給"},{"en":"After four weeks","zh":"四個星期以後"},{"en":"pays back","zh":"還錢"},{"en":"Good job!","zh":"做得好！"}],
+  ],
+  "2026-12-2": [
+    [{"en":"Stardew Valley","zh":"《星露谷物語》（遊戲名稱）"},{"en":"snow","zh":"雪"},{"en":"crops","zh":"農作物"},{"en":"grow outside","zh":"在外面長"},{"en":"puts on","zh":"穿上"},{"en":"warm coat","zh":"保暖的外套"},{"en":"feeds","zh":"餵"},{"en":"chickens","zh":"雞"},{"en":"the mines","zh":"礦坑"},{"en":"copper","zh":"銅"},{"en":"iron","zh":"鐵"},{"en":"fire","zh":"爐火"},{"en":"twenty-fifth","zh":"第二十五"},{"en":"party","zh":"派對"},{"en":"everyone","zh":"每個人、大家"},{"en":"gift","zh":"禮物"}],
+    [{"en":"clothing shop","zh":"服飾店"},{"en":"needs","zh":"需要"},{"en":"What's wrong with","zh":"……怎麼了、有什麼問題"},{"en":"else","zh":"其他"},{"en":"coat","zh":"外套、大衣"},{"en":"too small","zh":"太小"},{"en":"The woman in the shop","zh":"店裡的女店員"},{"en":"bigger","zh":"比較大的"},{"en":"warm","zh":"保暖的"},{"en":"buys","zh":"買"},{"en":"also","zh":"也"},{"en":"smile","zh":"微笑"}],
+    [{"en":"grandpa","zh":"爺爺、外公"},{"en":"before","zh":"在……之前"},{"en":"How many times","zh":"幾次"},{"en":"lives in","zh":"住在"},{"en":"Canada","zh":"加拿大"},{"en":"toast","zh":"吐司"},{"en":"goes out","zh":"出門"},{"en":"gloves","zh":"手套"},{"en":"thick","zh":"厚的"},{"en":"walks his dog","zh":"遛狗"},{"en":"turns on","zh":"打開（電器）"},{"en":"reads a book","zh":"看書"}],
+    [{"en":"helps … with","zh":"幫忙做……"},{"en":"wash","zh":"洗"},{"en":"wet","zh":"濕的"},{"en":"hangs","zh":"掛"},{"en":"shirts","zh":"襯衫"},{"en":"socks","zh":"襪子"},{"en":"clean","zh":"乾淨的"},{"en":"soft","zh":"柔軟的"}],
+    [{"en":"jacket","zh":"夾克、外套"},{"en":"doesn't care about","zh":"不在乎"},{"en":"gray","zh":"灰色的"},{"en":"sweater","zh":"毛衣"},{"en":"only","zh":"唯一的"},{"en":"look the same","zh":"看起來一樣"},{"en":"laughs","zh":"笑"},{"en":"look handsome","zh":"看起來很帥"},{"en":"in any clothes","zh":"穿什麼衣服都"}],
   ],
 };
 function weekDrillFor(monthStr, weekN) { return WEEK_DRILLS[monthStr + "-" + weekN] || null; }

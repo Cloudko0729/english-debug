@@ -149,4 +149,9 @@ const DRILLS = [
   { day: 144, date: "2026-12-09", theme: "vocab", kind: "vocab", eng: "每日測驗", zh: "第1週 金錢與零用錢＋文法根基", icon: "💰" },
   { day: 145, date: "2026-12-10", theme: "vocab", kind: "vocab", eng: "每日測驗", zh: "第1週 金錢與零用錢＋文法根基", icon: "💰" },
   { day: 146, date: "2026-12-11", theme: "vocab", kind: "vocab", eng: "每日測驗", zh: "第1週 金錢與零用錢＋文法根基", icon: "💰" },
+  { day: 147, date: "2026-12-14", theme: "vocab", kind: "vocab", eng: "每日測驗", zh: "第2週 冬天與衣物＋文法根基", icon: "🧣" },
+  { day: 148, date: "2026-12-15", theme: "vocab", kind: "vocab", eng: "每日測驗", zh: "第2週 冬天與衣物＋文法根基", icon: "🧣" },
+  { day: 149, date: "2026-12-16", theme: "vocab", kind: "vocab", eng: "每日測驗", zh: "第2週 冬天與衣物＋文法根基", icon: "🧣" },
+  { day: 150, date: "2026-12-17", theme: "vocab", kind: "vocab", eng: "每日測驗", zh: "第2週 冬天與衣物＋文法根基", icon: "🧣" },
+  { day: 151, date: "2026-12-18", theme: "vocab", kind: "vocab", eng: "每日測驗", zh: "第2週 冬天與衣物＋文法根基", icon: "🧣" },
 ];
