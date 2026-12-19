@@ -2426,6 +2426,109 @@ const WEEK_DRILLS = {
       },
     ]
   },
+  "2026-12-3": {            // 12 月第3週 聖誕與禮物 · 學校 Unit 4 總複習：第三人稱 goes / gets / does、Does she…? No, she doesn't.、We / My brother and I 動詞不變、You're an early bird.
+    listenBlank: [
+      { full: "There is a little angel on top of the tree.", display: "There is a little ___ on top of the tree.", answer: "angel", exclude: ["bell","candle","chocolate","cream"] },
+      { full: "Would you like some hot chocolate?", display: "Would you like some hot ___?", answer: "chocolate", exclude: ["cream"] },
+      { full: "We put up a Christmas tree every December.", display: "We put up a ___ tree every December.", answer: "Christmas", exclude: ["christmas","christmas eve","Christmas Eve","thanksgiving","Thanksgiving","large","special"] },
+      { full: "On Christmas Eve, we have a big dinner at Grandma's house.", display: "On ___, we have a big dinner at Grandma's house.", answer: "Christmas Eve", exclude: ["christmas","Christmas","christmas eve","thanksgiving","Thanksgiving"] },
+      { full: "My aunt sings at church on Sundays.", display: "My aunt sings at ___ on Sundays.", answer: "church" },
+      { full: "They pray for peace before dinner.", display: "They ___ for peace before dinner.", answer: "pray", exclude: ["hurry"] },
+      { full: "Did you receive my card?", display: "Did you ___ my card?", answer: "receive", exclude: ["decorate","forgive"] },
+      { full: "Today is a special day. It's my birthday!", display: "Today is a ___ day. It's my birthday!", answer: "special", exclude: ["peaceful","large","christmas","Christmas","thanksgiving","Thanksgiving"] },
+      { full: "There are several gifts under the tree.", display: "There are ___ gifts under the tree.", answer: "several", exclude: ["large","special","whatever","generous","chocolate","christmas","Christmas","christmas eve","Christmas Eve","thanksgiving","Thanksgiving"] },
+      { full: "Put some cream on the cake.", display: "Put some ___ on the cake.", answer: "cream", exclude: ["chocolate","candle","angel"] },
+      { full: "The teacher gives each child a candy cane.", display: "The teacher gives ___ child a candy cane.", answer: "each", exclude: ["either"] },
+      { full: "There are two cakes. You can have either one.", display: "There are two cakes. You can have ___ one.", answer: "either", exclude: ["each","whatever","large","special"] },
+      { full: "What else do you want for Christmas?", display: "What ___ do you want for Christmas?", answer: "else", exclude: ["chocolate","cream","bell","candle","bench","angel"] },
+      { full: "We have to hurry. The party starts at six.", display: "We have to ___. The party starts at six.", answer: "hurry", exclude: ["pray","decorate","forgive"] },
+      { full: "Can I have a large hot chocolate, please?", display: "Can I have a ___ hot chocolate, please?", answer: "large", exclude: ["special","generous"] },
+      { full: "The bathroom is on your left.", display: "The bathroom is on your ___.", answer: "left" },
+      { full: "I can hear the church bell.", display: "I can hear the church ___.", answer: "bell" },
+      { full: "My cousin goes to the movies with her boyfriend.", display: "My cousin goes to the movies with her ___.", answer: "boyfriend", exclude: ["girlfriend","church"] },
+      { full: "Mom lights a candle on the table.", display: "Mom lights a ___ on the table.", answer: "candle" },
+      { full: "Let's decorate the tree with lights and bells.", display: "Let's ___ the tree with lights and bells.", answer: "decorate" },
+      { full: "I like all sweets, especially chocolate.", display: "I like all sweets, ___ chocolate.", answer: "especially" },
+      { full: "My brother buys a gift for his girlfriend.", display: "My brother buys a gift for his ___.", answer: "girlfriend", exclude: ["boyfriend","church"] },
+      { full: "The children shout with joy.", display: "The children shout with ___.", answer: "joy" },
+      { full: "We wish for peace in the world.", display: "We wish for ___ in the world.", answer: "peace", exclude: ["joy"] },
+      { full: "The snowy town is quiet and peaceful.", display: "The snowy town is quiet and ___.", answer: "peaceful", exclude: ["special","large"] },
+      { full: "In America, people eat turkey on Thanksgiving.", display: "In America, people eat turkey on ___.", answer: "Thanksgiving", exclude: ["thanksgiving","christmas","Christmas","christmas eve","Christmas Eve"] },
+      { full: "You can eat whatever you like.", display: "You can eat ___ you like.", answer: "whatever", exclude: ["chocolate","cream"] },
+      { full: "Grandpa sits on a bench in the park.", display: "Grandpa sits on a ___ in the park.", answer: "bench" },
+      { full: "I'm sorry. Please forgive me.", display: "I'm sorry. Please ___ me.", answer: "forgive" },
+      { full: "Uncle Tom is generous. He gives gifts to everyone.", display: "Uncle Tom is ___. He gives gifts to everyone.", answer: "generous", exclude: ["special","peaceful","large"] },
+    ],
+    reorder: [
+      { sentence: "We decorate the tree on Christmas Eve.", chunks: ["We decorate","the tree","on Christmas Eve."] },
+      { sentence: "She lights a candle at night.", chunks: ["She lights","a candle","at night."] },
+      { sentence: "He gives his sister some chocolate.", chunks: ["He gives","his sister","some chocolate."] },
+      { sentence: "What else do you want?", chunks: ["What else","do you","want?"] },
+      { sentence: "Does she go to church on Sundays?", chunks: ["Does she","go to church","on Sundays?"] },
+      { sentence: "She goes to church at nine.", chunks: ["She goes","to church","at nine."] },
+      { sentence: "The party starts at six.", chunks: ["The party","starts","at six."] },
+      { sentence: "Each child gets a gift.", chunks: ["Each child","gets","a gift."] },
+      { sentence: "I receive several cards every year.", chunks: ["I receive","several cards","every year."] },
+      { sentence: "My brother and I have dinner at six.", chunks: ["My brother and I","have dinner","at six."] },
+      { sentence: "Turn left at the church.", chunks: ["Turn left","at","the church."] },
+      { sentence: "My dad sits on the bench.", chunks: ["My dad","sits on","the bench."] },
+      { sentence: "Would you like some cream?", chunks: ["Would you like","some","cream?"] },
+      { sentence: "What time does he get up?", chunks: ["What time","does he","get up?"] },
+      { sentence: "Does he go to bed at ten? No, he doesn't.", chunks: ["Does he go to bed","at ten?","No, he doesn't."] },
+      { sentence: "Grandma is very generous.", chunks: ["Grandma","is very","generous."] },
+      { sentence: "The town is quiet and peaceful.", chunks: ["The town is","quiet and","peaceful."] },
+      { sentence: "You can have either cake.", chunks: ["You can have","either","cake."] },
+      { sentence: "I like sweets, especially chocolate.", chunks: ["I like sweets,","especially","chocolate."] },
+      { sentence: "Please forgive me.", chunks: ["Please","forgive","me."] },
+    ],
+    reading: [
+      {
+        passage: "It's winter in Stardew Valley. The farmer wants to give a gift to each friend in town. He gets up early and goes to the mines. He finds several shiny stones. Then he goes home and bakes a chocolate cake for his old neighbor. In the evening, everyone meets in the town square. There are bells and candles everywhere. The farmer is very generous, so his friends are full of joy.",
+        questions: [
+          { q: "What does the farmer find in the mines?", choices: ["Several shiny stones","A chocolate cake","Bells and candles","His old neighbor"], answer: "Several shiny stones" },
+          { q: "Who is the chocolate cake for?", choices: ["His old neighbor","His dog","His teacher","His chickens"], answer: "His old neighbor" },
+          { q: "What is in the town square?", choices: ["Bells and candles","Chickens and cows","Shiny stones","Snow and crops"], answer: "Bells and candles" },
+          { q: "Why are his friends full of joy?", choices: ["Because the farmer is very generous","Because it's very cold","Because the mines are open","Because they get up early"], answer: "Because the farmer is very generous" },
+        ]
+      },
+      {
+        passage: "On Christmas Eve, Amy doesn't go to bed at nine. She stays up late with her family. At six, they have a large dinner. After dinner, they decorate the tree with angels and bells. At eleven, they go to church and pray for peace. Amy goes to bed at twelve thirty. She is tired, but she is very happy.",
+        questions: [
+          { q: "Does Amy go to bed at nine on Christmas Eve?", choices: ["No, she doesn't. She goes to bed at twelve thirty.","Yes, she does.","No, she doesn't. She goes to bed at six.","Yes, she is."], answer: "No, she doesn't. She goes to bed at twelve thirty." },
+          { q: "What time do they have dinner?", choices: ["At six","At nine","At eleven","At twelve thirty"], answer: "At six" },
+          { q: "What do they decorate the tree with?", choices: ["Angels and bells","Candles and chocolate","Cards and cream","Lights and stars"], answer: "Angels and bells" },
+          { q: "Where do they go at eleven?", choices: ["To church","To bed","To school","To the park"], answer: "To church" },
+        ]
+      },
+      {
+        passage: "Ben wants to buy gifts for his family. His sister likes sweets, especially chocolate, so he buys her a box of chocolate. His grandpa sits on a bench in the park every morning, so Ben buys him a warm scarf. \"What else do I need?\" Ben thinks. \"Oh! A card for Mom.\" He makes a card and draws a little angel on it. Mom receives the card and smiles.",
+        questions: [
+          { q: "What does Ben buy for his sister?", choices: ["A box of chocolate","A warm scarf","A card","A little angel"], answer: "A box of chocolate" },
+          { q: "Where does Grandpa sit every morning?", choices: ["On a bench in the park","At church","In the kitchen","At school"], answer: "On a bench in the park" },
+          { q: "What does Ben draw on the card?", choices: ["A little angel","A bell","A candle","A tree"], answer: "A little angel" },
+          { q: "Who receives the card?", choices: ["Mom","Grandpa","His sister","Ben"], answer: "Mom" },
+        ]
+      },
+      {
+        passage: "There are two pieces of cake on the table: a chocolate one and a cream one. Tom and his little brother Sam both want the chocolate cake. \"It's mine!\" Tom shouts. Sam starts to cry. Then Tom feels bad. \"Sorry, Sam. Please forgive me. You can have whatever you like.\" Sam takes the chocolate cake, and Tom takes the cream cake. Now the house is peaceful again.",
+        questions: [
+          { q: "What cakes are on the table?", choices: ["A chocolate one and a cream one","Two chocolate ones","Two cream ones","A fruit one and a cream one"], answer: "A chocolate one and a cream one" },
+          { q: "Why does Sam cry?", choices: ["Because Tom shouts at him","Because the cake is bad","Because he is sick","Because Mom is angry"], answer: "Because Tom shouts at him" },
+          { q: "What does Tom say to Sam?", choices: ["Please forgive me.","It's my birthday.","Hurry up!","Good night."], answer: "Please forgive me." },
+          { q: "Which cake does Tom take?", choices: ["The cream cake","The chocolate cake","Both cakes","No cake"], answer: "The cream cake" },
+        ]
+      },
+      {
+        passage: "Mia lives in New York. In November, her family has Thanksgiving dinner. They eat turkey and say thank you for all the good things. In December, they get ready for Christmas. Mia gets up at seven and goes to school. After school, she hurries home and decorates cookies with her mom. On Christmas morning, she gets up at six. She wants to open her gifts! Her mom laughs and says, \"You're an early bird today!\"",
+        questions: [
+          { q: "What do they eat for Thanksgiving dinner?", choices: ["Turkey","Dumplings","Pizza","Noodles"], answer: "Turkey" },
+          { q: "What does Mia do after school in December?", choices: ["She decorates cookies with her mom","She goes to church","She goes to bed","She opens her gifts"], answer: "She decorates cookies with her mom" },
+          { q: "What time does Mia get up on Christmas morning?", choices: ["At six","At seven","At eight","At nine"], answer: "At six" },
+          { q: "Why does Mom say \"You're an early bird today\"?", choices: ["Because Mia gets up early","Because Mia likes birds","Because Mia eats turkey","Because Mia goes to bed early"], answer: "Because Mia gets up early" },
+        ]
+      },
+    ]
+  },
 };
 // 每篇短文的「沒教過的生字」中文解釋（index 對應該週 reading[]）
 const PASSAGE_GLOSSARY = {
@@ -2604,6 +2707,13 @@ const PASSAGE_GLOSSARY = {
     [{"en":"grandpa","zh":"爺爺、外公"},{"en":"before","zh":"在……之前"},{"en":"How many times","zh":"幾次"},{"en":"lives in","zh":"住在"},{"en":"Canada","zh":"加拿大"},{"en":"toast","zh":"吐司"},{"en":"goes out","zh":"出門"},{"en":"gloves","zh":"手套"},{"en":"thick","zh":"厚的"},{"en":"walks his dog","zh":"遛狗"},{"en":"turns on","zh":"打開（電器）"},{"en":"reads a book","zh":"看書"}],
     [{"en":"helps … with","zh":"幫忙做……"},{"en":"wash","zh":"洗"},{"en":"wet","zh":"濕的"},{"en":"hangs","zh":"掛"},{"en":"shirts","zh":"襯衫"},{"en":"socks","zh":"襪子"},{"en":"clean","zh":"乾淨的"},{"en":"soft","zh":"柔軟的"}],
     [{"en":"jacket","zh":"夾克、外套"},{"en":"doesn't care about","zh":"不在乎"},{"en":"gray","zh":"灰色的"},{"en":"sweater","zh":"毛衣"},{"en":"only","zh":"唯一的"},{"en":"look the same","zh":"看起來一樣"},{"en":"laughs","zh":"笑"},{"en":"look handsome","zh":"看起來很帥"},{"en":"in any clothes","zh":"穿什麼衣服都"}],
+  ],
+  "2026-12-3": [
+    [{"en":"Stardew Valley","zh":"《星露谷物語》（遊戲名稱）"},{"en":"farmer","zh":"農夫"},{"en":"gift","zh":"禮物"},{"en":"the mines","zh":"礦坑"},{"en":"shiny stones","zh":"閃亮的石頭"},{"en":"bakes","zh":"烤"},{"en":"neighbor","zh":"鄰居"},{"en":"town square","zh":"小鎮廣場"},{"en":"everywhere","zh":"到處"},{"en":"full of joy","zh":"充滿喜悅"}],
+    [{"en":"stays up late","zh":"熬夜、很晚才睡"},{"en":"family","zh":"家人"},{"en":"tired","zh":"累的"},{"en":"happy","zh":"快樂的"}],
+    [{"en":"sweets","zh":"甜食、糖果"},{"en":"a box of","zh":"一盒"},{"en":"scarf","zh":"圍巾"},{"en":"thinks","zh":"心想"},{"en":"card","zh":"卡片"},{"en":"draws","zh":"畫"},{"en":"smiles","zh":"微笑"}],
+    [{"en":"pieces of cake","zh":"幾塊蛋糕"},{"en":"both","zh":"兩個都"},{"en":"It's mine!","zh":"是我的！"},{"en":"shouts","zh":"大叫"},{"en":"starts to cry","zh":"開始哭"},{"en":"feels bad","zh":"覺得難過、過意不去"},{"en":"takes","zh":"拿"},{"en":"again","zh":"再次"}],
+    [{"en":"New York","zh":"紐約"},{"en":"November","zh":"十一月"},{"en":"turkey","zh":"火雞"},{"en":"all the good things","zh":"所有美好的事"},{"en":"get ready for","zh":"準備迎接"},{"en":"December","zh":"十二月"},{"en":"cookies","zh":"餅乾"},{"en":"open her gifts","zh":"拆禮物"},{"en":"laughs","zh":"笑"},{"en":"early bird","zh":"早起的人"}],
   ],
 };
 function weekDrillFor(monthStr, weekN) { return WEEK_DRILLS[monthStr + "-" + weekN] || null; }

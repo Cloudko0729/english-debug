@@ -18,7 +18,8 @@ def four(ans="", show=False, wide=False):
 
 
 def blank(ans, show):
-    w = max(5.5, len(ans) * 0.62 + 1)
+    cjk = sum(1 for c in ans if ord(c) > 0x2e80)  # 中文字要手寫，一個字給約 1.2em
+    w = max(5.5, (len(ans) - cjk) * 0.62 + cjk * 1.2 + 1)
     inner = E(ans) if show else "&nbsp;"
     return f'<span class="bl{" on" if show else ""}" style="min-width:{w:.1f}em">{inner}</span>'
 

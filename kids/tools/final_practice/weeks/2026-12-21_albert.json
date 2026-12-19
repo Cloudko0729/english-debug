@@ -1,0 +1,663 @@
+{
+ "week": "2026-12-21",
+ "file": "albert-2026-12-21_期末考練習_第7週",
+ "title": "期末考練習・第 7 週",
+ "focus": "Unit 4 總複習（作息、時間、他她動詞、Does 問句、好習慣、Review 2、ou / ow）",
+ "days": [
+  {
+   "date": "2026-12-21",
+   "label": "星期一",
+   "sections": [
+    {
+     "type": "recall",
+     "title": "作息片語（只看中文，課本 p.64–65）",
+     "items": [
+      {
+       "zh": "起床",
+       "en": "get up"
+      },
+      {
+       "zh": "吃早餐",
+       "en": "have breakfast"
+      },
+      {
+       "zh": "上學",
+       "en": "go to school"
+      },
+      {
+       "zh": "吃午餐",
+       "en": "have lunch"
+      },
+      {
+       "zh": "回家",
+       "en": "go home"
+      },
+      {
+       "zh": "吃晚餐",
+       "en": "have dinner"
+      },
+      {
+       "zh": "寫功課（我的）",
+       "en": "do my homework"
+      },
+      {
+       "zh": "上床睡覺",
+       "en": "go to bed"
+      }
+     ],
+     "cols": 2,
+     "note": "照課本 p.64–65 的片語寫；寫完對講解 p.5。"
+    },
+    {
+     "type": "recall",
+     "title": "時間寫英文字（講解 p.5）",
+     "items": [
+      {
+       "zh": "6:40",
+       "en": "six forty"
+      },
+      {
+       "zh": "7:15",
+       "en": "seven fifteen"
+      },
+      {
+       "zh": "4:45",
+       "en": "four forty-five"
+      },
+      {
+       "zh": "12:50",
+       "en": "twelve fifty"
+      },
+      {
+       "zh": "9:30",
+       "en": "nine thirty"
+      },
+      {
+       "zh": "11:40",
+       "en": "eleven forty"
+      }
+     ],
+     "cols": 3,
+     "note": "先寫幾點，再寫幾分；注意數字的拼法和連字號。"
+    },
+    {
+     "type": "lines",
+     "title": "課文句的意思（Story p.61–63）",
+     "note": "寫出這句真正想說的意思。",
+     "items": [
+      {
+       "text": "You're an early bird. → {{你是早起的人。}}"
+      },
+      {
+       "text": "Oops! Sorry for waking you up. → {{抱歉把你吵醒了。}}"
+      },
+      {
+       "text": "Who's calling? → {{是誰打來的？}}"
+      }
+     ]
+    },
+    {
+     "type": "circle",
+     "title": "at 還是 on？",
+     "cols": 2,
+     "note": "幾點、在某個地方用 at；星期幾、平日、週末用 on。",
+     "items": [
+      {
+       "text": "We play basketball ( at / on ) Sundays.",
+       "ans": "on"
+      },
+      {
+       "text": "Do you swim ( at / on ) Saturdays?",
+       "ans": "on"
+      },
+      {
+       "text": "See you ( at / on ) the park.",
+       "ans": "at"
+      },
+      {
+       "text": "School starts ( at / on ) 7:50.",
+       "ans": "at"
+      }
+     ]
+    },
+    {
+     "type": "recall",
+     "title": "錯字複習（只看中文）",
+     "items": [
+      {
+       "zh": "四十",
+       "en": "forty"
+      },
+      {
+       "zh": "五十",
+       "en": "fifty"
+      },
+      {
+       "zh": "十五",
+       "en": "fifteen"
+      },
+      {
+       "zh": "房子",
+       "en": "house"
+      }
+     ],
+     "cols": 2,
+     "review": true
+    }
+   ]
+  },
+  {
+   "date": "2026-12-22",
+   "label": "星期二",
+   "sections": [
+    {
+     "type": "circle",
+     "title": "Read and Circle（課本 p.68，講解 p.6）",
+     "cols": 1,
+     "note": "先找主角：I、Haru、還是 Haru and I？只有一個他、她，動詞才要變。",
+     "items": [
+      {
+       "text": "I ( get / gets ) up at six. It's seven in Japan.",
+       "ans": "get"
+      },
+      {
+       "text": "Haru ( have / has ) breakfast at seven.",
+       "ans": "has"
+      },
+      {
+       "text": "At four, I go home, and Haru ( do / does ) her homework.",
+       "ans": "does"
+      },
+      {
+       "text": "Haru and I ( has / have ) a video call before bed.",
+       "ans": "have"
+      },
+      {
+       "text": "I ( goes / go ) to bed at nine.",
+       "ans": "go"
+      },
+      {
+       "text": "Haru ( go / goes ) to bed at nine, too.",
+       "ans": "goes"
+      }
+     ]
+    },
+    {
+     "type": "sort",
+     "title": "主角分兩邊（講解 p.6）",
+     "cols": [
+      "get / have / go / do",
+      "gets / has / goes / does"
+     ],
+     "note": "把每個主角寫到對的那一排。",
+     "words": [
+      [
+       "I",
+       "我",
+       "get / have / go / do"
+      ],
+      [
+       "Kevin",
+       "",
+       "gets / has / goes / does"
+      ],
+      [
+       "My brother and I",
+       "我和哥哥",
+       "get / have / go / do"
+      ],
+      [
+       "My mom",
+       "我媽媽",
+       "gets / has / goes / does"
+      ],
+      [
+       "They",
+       "他們",
+       "get / have / go / do"
+      ],
+      [
+       "She",
+       "她",
+       "gets / has / goes / does"
+      ]
+     ]
+    },
+    {
+     "type": "lines",
+     "title": "你、他：簡答和詳答（課本 p.67，講解 p.7）",
+     "note": "問「你」用 I 回答；問 Kevin 用 he 回答。No 的話，下一行寫真正的時間。",
+     "items": [
+      {
+       "em": "🍱 我 12:30",
+       "text": "Do you have lunch at twelve?　{{No, I don't.}}"
+      },
+      {
+       "text": "　　　{{I have lunch at twelve thirty.}}"
+      },
+      {
+       "em": "🍱 Kevin 12:30",
+       "text": "Does Kevin have lunch at twelve?　{{No, he doesn't.}}"
+      },
+      {
+       "text": "　　　{{He has lunch at twelve thirty.}}"
+      }
+     ]
+    },
+    {
+     "type": "lines",
+     "title": "看答句寫問句（講解 p.7 四步）",
+     "note": "看答句，想想要問什麼；問號要寫。",
+     "items": [
+      {
+       "text": "A: {{What time does she go home?}}（問「她幾點回家？」）"
+      },
+      {
+       "text": "B: She goes home at four."
+      },
+      {
+       "text": "A: {{Do you get up at six?}}（問「你六點起床嗎？」）"
+      },
+      {
+       "text": "B: Yes, I do."
+      }
+     ]
+    },
+    {
+     "type": "lines",
+     "title": "錯字複習：句子",
+     "review": true,
+     "note": "第 2 題寫整句的意思。",
+     "items": [
+      {
+       "text": "問人家想吃什麼（用 would like）：{{What would you like to eat?}}"
+      },
+      {
+       "text": "No, thank you. My plate is full. → {{不用了，謝謝。我的盤子已經滿了。}}"
+      },
+      {
+       "text": "Kevin can ( go / goes ) swimming. → {{go}}"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "label": "星期三",
+   "sections": [
+    {
+     "type": "lines",
+     "title": "Kevin 的作息表（課本 p.70，講解 p.8）",
+     "note": "回答寫完整句，時間寫英文字。第 3 題把 Kevin 說的話改成用 he 回答。",
+     "head": "Kevin：6:30 get up｜6:45 have breakfast｜7:00 go to school｜8:30 do my homework｜11:30 go to bed",
+     "items": [
+      {
+       "text": "What time does Kevin go to bed?　{{He goes to bed at eleven thirty.}}"
+      },
+      {
+       "text": "Does Kevin do his homework at eight thirty?　{{Yes, he does.}}"
+      },
+      {
+       "text": "Kevin: \"Sometimes, I don't have breakfast because I get up late.\" Why?　{{Because he gets up late.}}"
+      }
+     ]
+    },
+    {
+     "type": "lines",
+     "title": "問題和解決方法（課本 p.71）",
+     "note": "照課本 Kevin 的計畫填；can 後面用原來的字，不加 s。",
+     "items": [
+      {
+       "text": "Kevin doesn't have enough sleep. → He can {{go to bed}} at 10:30."
+      },
+      {
+       "text": "Sometimes, Kevin doesn't have breakfast. → He can go to bed early and {{get up}} early."
+      },
+      {
+       "text": "Kevin doesn't exercise. → He can {{go swimming}} once a week."
+      }
+     ]
+    },
+    {
+     "type": "recall",
+     "title": "Reading 生字（只看中文）",
+     "items": [
+      {
+       "zh": "習慣",
+       "en": "habit"
+      },
+      {
+       "zh": "目標",
+       "en": "goal"
+      },
+      {
+       "zh": "建立（好習慣）",
+       "en": "build"
+      },
+      {
+       "zh": "改掉（壞習慣）",
+       "en": "break"
+      },
+      {
+       "zh": "解決方法",
+       "en": "solution"
+      },
+      {
+       "zh": "年底（the ___ of the year）",
+       "en": "end"
+      }
+     ],
+     "cols": 2
+    },
+    {
+     "type": "reorder",
+     "title": "把句子排好（講解 p.7 順序表）",
+     "note": "句首大寫，問號、句點都要寫。第 1 題用 Kevin 開頭。",
+     "items": [
+      {
+       "chunks": [
+        "his homework",
+        "does",
+        "Kevin",
+        "at eight thirty",
+        "."
+       ],
+       "ans": "Kevin does his homework at eight thirty."
+      },
+      {
+       "chunks": [
+        "does",
+        "What time",
+        "Kevin",
+        "have dinner",
+        "?"
+       ],
+       "ans": "What time does Kevin have dinner?"
+      }
+     ]
+    },
+    {
+     "type": "recall",
+     "title": "錯字複習（只看中文）",
+     "items": [
+      {
+       "zh": "房子",
+       "en": "house"
+      },
+      {
+       "zh": "早起（Early to bed and early to ___.）",
+       "en": "rise"
+      },
+      {
+       "zh": "抹、塗",
+       "en": "spread"
+      },
+      {
+       "zh": "番茄（很多個）",
+       "en": "tomatoes"
+      }
+     ],
+     "cols": 2,
+     "review": true
+    }
+   ]
+  },
+  {
+   "date": "2026-12-24",
+   "label": "星期四",
+   "sections": [
+    {
+     "type": "lines",
+     "title": "Review 2 對話（課本 p.76–77，講解 p.8）",
+     "note": "照課本原句，從框裡選，每個只用一次，有一個用不到。",
+     "box": [
+      "take a nap",
+      "rise",
+      "starts",
+      "get up",
+      "Time for",
+      "have to",
+      "usually"
+     ],
+     "items": [
+      {
+       "text": "It's good! But I {{have to}} get up very early."
+      },
+      {
+       "text": "School {{starts}} at seven fifty."
+      },
+      {
+       "text": "Great! Early to bed and early to {{rise}}."
+      },
+      {
+       "text": "I {{usually}} have a sandwich and some milk."
+      },
+      {
+       "text": "After lunch, we {{take a nap}} at twelve forty."
+      },
+      {
+       "text": "Oh! It's six thirty now. {{Time for}} dinner."
+      }
+     ]
+    },
+    {
+     "type": "lines",
+     "title": "她的一天（Review 2 時間軸，p.77）",
+     "note": "主角是她，動詞要變；時間寫英文字。",
+     "items": [
+      {
+       "em": "⏰ 6:45",
+       "text": "She {{gets up}} at {{six forty-five}}."
+      },
+      {
+       "em": "🏫 7:30",
+       "text": "She {{goes to school}} at {{seven thirty}}."
+      },
+      {
+       "em": "🛏️ 9:30",
+       "text": "She {{goes to bed}} at {{nine thirty}}."
+      }
+     ]
+    },
+    {
+     "type": "vowel",
+     "title": "填 ou 或 ow（課本 p.72）",
+     "opts": [
+      "ou",
+      "ow"
+     ],
+     "items": [
+      {
+       "em": "🐭",
+       "zh": "老鼠",
+       "pre": "m",
+       "ans": "ou",
+       "post": "se"
+      },
+      {
+       "em": "🤡",
+       "zh": "小丑",
+       "pre": "cl",
+       "ans": "ow",
+       "post": "n"
+      },
+      {
+       "em": "🚿",
+       "zh": "淋浴",
+       "pre": "sh",
+       "ans": "ow",
+       "post": "er"
+      }
+     ]
+    },
+    {
+     "type": "circle",
+     "title": "圈出正確的字（易混字，課本 p.73）",
+     "cols": 2,
+     "items": [
+      {
+       "text": "沙發：( couch / coach )",
+       "ans": "couch"
+      },
+      {
+       "text": "油：( owl / oil )",
+       "ans": "oil"
+      },
+      {
+       "text": "城鎮：( tone / town )",
+       "ans": "town"
+      },
+      {
+       "text": "大聲的：( load / loud )",
+       "ans": "loud"
+      }
+     ]
+    },
+    {
+     "type": "recall",
+     "title": "錯字複習（看中文和第一個字母）",
+     "items": [
+      {
+       "zh": "運動",
+       "en": "exercise",
+       "first": true
+      },
+      {
+       "zh": "房子",
+       "en": "house",
+       "first": true
+      },
+      {
+       "zh": "因為",
+       "en": "because",
+       "first": true
+      },
+      {
+       "zh": "三明治（很多個）",
+       "en": "sandwiches",
+       "first": true
+      }
+     ],
+     "cols": 2,
+     "review": true
+    }
+   ]
+  },
+  {
+   "date": "2026-12-25",
+   "label": "星期五",
+   "test": true,
+   "footer": "對完答案，把錯的字寫在最後一欄。",
+   "sections": [
+    {
+     "type": "recall",
+     "title": "本週小考：看中文寫英文",
+     "items": [
+      {
+       "zh": "平日（一天）",
+       "en": "weekday"
+      },
+      {
+       "zh": "早起的人",
+       "en": "early bird"
+      },
+      {
+       "zh": "早起（early to ___）",
+       "en": "rise"
+      },
+      {
+       "zh": "貓頭鷹",
+       "en": "owl"
+      },
+      {
+       "zh": "目標",
+       "en": "goal"
+      },
+      {
+       "zh": "午睡",
+       "en": "take a nap"
+      }
+     ],
+     "cols": 3
+    },
+    {
+     "type": "lines",
+     "title": "Ben 的一天（考卷題型）",
+     "note": "括號是原來的字，主角是 Ben，要變；回答寫完整句，時間寫英文字。",
+     "items": [
+      {
+       "text": "Ben {{gets}} (get) up at 6:50. He {{has}} (have) breakfast at 7:10."
+      },
+      {
+       "text": "He {{goes}} (go) to school at 7:30. After school, he {{does}} (do) his homework."
+      },
+      {
+       "text": "He {{goes}} (go) to bed at 10:15."
+      },
+      {
+       "text": "What time does Ben go to bed?　{{He goes to bed at ten fifteen.}}"
+      },
+      {
+       "text": "Does Ben get up at seven?　{{No, he doesn't.}}"
+      }
+     ]
+    },
+    {
+     "type": "lines",
+     "title": "找錯（考卷題型）",
+     "note": "每句有一個字寫錯了。在箭頭後面寫正確的字。",
+     "items": [
+      {
+       "text": "Amy get up at seven. → {{gets}}"
+      },
+      {
+       "text": "My brother and I has dinner at six. → {{have}}"
+      },
+      {
+       "text": "Do Kevin have lunch at twelve? → {{Does}}"
+      }
+     ]
+    },
+    {
+     "type": "recall",
+     "title": "錯字複習（只看中文）",
+     "items": [
+      {
+       "zh": "四十",
+       "en": "forty"
+      },
+      {
+       "zh": "房子",
+       "en": "house"
+      },
+      {
+       "zh": "因為",
+       "en": "because"
+      },
+      {
+       "zh": "番茄（很多個）",
+       "en": "tomatoes"
+      },
+      {
+       "zh": "運動",
+       "en": "exercise"
+      },
+      {
+       "zh": "抹、塗",
+       "en": "spread"
+      }
+     ],
+     "cols": 3,
+     "review": true
+    },
+    {
+     "type": "retry",
+     "title": "對完答案：挑最多 2 個錯字，各蓋住重寫一次",
+     "note": "先照解答一個字母一個字母對好，再寫。",
+     "rows": 2
+    }
+   ]
+  }
+ ]
+}

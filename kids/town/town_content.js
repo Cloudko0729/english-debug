@@ -1399,6 +1399,41 @@
           answer: "a", why: "Mia 說毛衣太小，回答要幫她解決：拿一件特大號（extra large）的給她試。b 聽起來像在高興她穿不下；No, thank you. 是拒絕別人給你的東西。" },
       ],
     },
+    "2026-12-20": {
+      theme: "聖誕與禮物",
+      items: [
+        { id: "c1220-nora", speaker: "Nora", en: "Merry Christmas! This gift is for you.", zh: "聖誕快樂！這份禮物是給你的。",
+          choices: [
+            { id: "a", en: "Thank you! It's so special.", zh: "謝謝！這好特別。" },
+            { id: "b", en: "Yes, she does.", zh: "是的，她會。" },
+            { id: "c", en: "At seven thirty.", zh: "七點半。" } ],
+          answer: "a", why: "別人送你禮物，要先說謝謝：Thank you!。Yes, she does. 是回答 Does she…? 的問句；At seven thirty. 是回答 What time（幾點）。" },
+        { id: "c1220-tom", speaker: "Tom", en: "Does your brother go to bed late on Christmas Eve?", zh: "你哥哥（弟弟）聖誕夜很晚才睡嗎？",
+          choices: [
+            { id: "a", en: "Yes, he do. He go to bed at eleven.", zh: "是的，他十一點睡。" },
+            { id: "b", en: "Yes, he does. He goes to bed at eleven.", zh: "是的，他十一點睡。" },
+            { id: "c", en: "Yes, I am.", zh: "是的，我是。" } ],
+          answer: "b", why: "問的是哥哥（he），用 does 問就用 does 答：Yes, he does.；後面說他幾點睡，go 要變 goes。a 的 do 和 go 都沒有變；Yes, I am. 回答的是「你是不是……」。" },
+        { id: "c1220-rosa", speaker: "Rosa", en: "What time do you and your sister get up on weekends?", zh: "你和你姊姊（妹妹）週末幾點起床？",
+          choices: [
+            { id: "a", en: "We gets up at eight.", zh: "我們八點起床。" },
+            { id: "b", en: "She gets up at eight.", zh: "她八點起床。" },
+            { id: "c", en: "We get up at eight.", zh: "我們八點起床。" } ],
+          answer: "c", why: "「你和你姊姊」是兩個人，回答用 We，動詞不加 s：We get up at eight.。a 的 We 配 gets 錯了；b 只回答姊姊，沒有說到你自己。" },
+        { id: "c1220-max", speaker: "Max", en: "It's snowing! Would you like some hot chocolate?", zh: "下雪了！你要不要喝一些熱可可？",
+          choices: [
+            { id: "a", en: "It's on your left.", zh: "在你的左邊。" },
+            { id: "b", en: "Yes, please. With some cream, please.", zh: "好，麻煩了。請加一些鮮奶油。" },
+            { id: "c", en: "No, he doesn't.", zh: "不，他沒有。" } ],
+          answer: "b", why: "Would you like some…? 問你要不要，要就說 Yes, please.，還可以說要加什麼。It's on your left. 是回答「在哪裡」；No, he doesn't. 是回答 Does he…? 的問句。" },
+        { id: "c1220-mia", speaker: "Mia", en: "I'm so sorry. I broke your candle.", zh: "真的很抱歉，我把你的蠟燭弄壞了。",
+          choices: [
+            { id: "a", en: "You're an early bird.", zh: "你真是早起的人。" },
+            { id: "b", en: "Merry Christmas! Here you are.", zh: "聖誕快樂！給你。" },
+            { id: "c", en: "It's OK. I forgive you.", zh: "沒關係，我原諒你。" } ],
+          answer: "c", why: "別人跟你道歉，可以說 It's OK. I forgive you.（沒關係，我原諒你）。You're an early bird. 是說人家很早起；Here you are. 是把東西遞給別人時說的。" },
+      ],
+    },
   };
   Object.keys(CHATS).forEach(function (wk) { CHATS[wk].items.forEach(function (q, i) { q.week = wk; q.idx = i; }); });
 
@@ -1417,6 +1452,7 @@
       { id: "final-w5", on: "2026-12-13", ap: 30, note: "期末考練習第 5 週：五天寫完了" },
       { id: "final-w5-weekend", on: "2026-12-14", ap: 20, note: "第 5 週六日複習寫完了" },
       { id: "final-w6", on: "2026-12-18", ap: 30, note: "期末考練習第 6 週：五天寫完了" },
+      { id: "final-w6-weekend", on: "2026-12-19", ap: 20, note: "第 6 週六日複習寫完了，Ben does his homework 自己寫出來" },
     ],
     jonathan: [
       { id: "final-w1", on: "2026-11-09", ap: 30, note: "期末考練習第 1 週：五天提早寫完，也訂正了" },
@@ -1429,6 +1465,7 @@
       { id: "final-w4-weekend", on: "2026-12-06", ap: 10, note: "第 4 週週日複習寫完了，幾乎全對" },
       { id: "final-w5", on: "2026-12-13", ap: 30, note: "期末考練習第 5 週：五天寫完了" },
       { id: "final-w6", on: "2026-12-18", ap: 30, note: "期末考練習第 6 週：五天寫完了，ou / ow 全對" },
+      { id: "final-w6-weekend", on: "2026-12-19", ap: 20, note: "第 6 週六日複習寫完了，I could eat a horse 答對了" },
     ],
   };
 
