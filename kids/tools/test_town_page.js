@@ -250,7 +250,9 @@ console.log("\n── 野外：釣魚、礦坑、送禮 ──");
   ok("選第 1 層：標題換了、狀態記住", el("wildBody").innerHTML.includes("⛏️ 礦坑・第 1 層") && run("st.mine.floor") === 0);
   run("pickFloor(2)");
   ok("選回最深那層", run("st.mine.floor") === null && el("wildBody").innerHTML.includes("⛏️ 礦坑・第 3 層"));
-  ok("背包可以全部賣", /act\(T\.sell\(st,'[a-z]+',\d+,C\)\)/.test(el("wildBody").innerHTML));
+  ok("背包一次只賣 1 個", /act\(T\.sell\(st,'[a-z]+',1,C\)\)/.test(el("wildBody").innerHTML) && !/全部賣/.test(el("wildBody").innerHTML));
+  run("st.inv.carrot = 3; renderShop()");
+  ok("商店一次只賣 1 個、沒有全部賣", el("p-shop").innerHTML.includes("T.sell(st,'carrot',1,C)") && !/全部賣/.test(el("p-shop").innerHTML));
   // 送禮
   run("st.inv.iron = 1; openFolk('Leo')");
   ok("人物卡有送禮、列出鐵礦", el("folkBox").innerHTML.includes("送禮") && el("folkBox").innerHTML.includes("giveGift('Leo','iron')"));

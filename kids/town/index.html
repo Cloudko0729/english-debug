@@ -548,7 +548,7 @@ function renderWild(d) {
     <p class="muted">${next ? `再挖 ${next.at - st.mine.digs} 次可以往下開到${next.zh}。` : "最深的一層已經開了。"}</p>
     <div class="actions"><button class="btn go" ${ap >= C.COST.dig ? "" : "disabled"} onclick="doDig()">⛏️ 挖一下 <span class="cost">${C.COST.dig}⚡</span></button></div>`;
   h += `<h2 style="margin-top:16px">🎒 背包</h2>` + (bag.length
-    ? `<div class="actions">${bag.map(k => `<button class="btn" onclick="act(T.sell(st,'${k}',${st.inv[k]},C))">${itemIcon(k)} ${esc(thing(k).en)} ×${st.inv[k]}・全部賣 ${earn(C.SELL[k] * st.inv[k])}</button>`).join("")}</div>
+    ? `<div class="actions">${bag.map(k => `<button class="btn" onclick="act(T.sell(st,'${k}',1,C))">${itemIcon(k)} ${esc(thing(k).en)} ×${st.inv[k]}・賣 1 個 ${earn(C.SELL[k])}</button>`).join("")}</div>
        <p class="muted">也可以留著送給喜歡的村民（村民分頁點頭像），好感 +1。</p>`
     : `<p class="muted">釣到的魚、挖到的礦會放在這裡。</p>`)
     + `<p>${itemIcon("stone")} 石頭 ×${st.inv.stone || 0}　<span class="muted">建設材料，不能賣${stoneNeed ? `；這一階任務還要 ${stoneNeed} 顆` : ""}</span></p>`;
@@ -843,8 +843,7 @@ function renderShop() {
   const sellRows = Object.keys(C.SELL).filter(k => C.CROPS[k] ? (T.unlocked(st, C.CROPS[k]) || st.inv[k]) : st.inv[k]).map(k => {
     const c = thing(k), n = st.inv[k] || 0;
     return `<div class="item"><div class="top"><span class="em">${itemIcon(k)}</span><div><div class="en">${c.en}</div><div class="zh">${c.zh}　有 <span class="n">${n}</span></div></div></div>
-      <button class="btn" ${n ? "" : "disabled"} onclick="act(T.sell(st,'${k}',1,C))">賣 1 個 ${earn(C.SELL[k])}</button>
-      <button class="btn" ${n > 1 ? "" : "disabled"} onclick="act(T.sell(st,'${k}',${n},C))">全部賣${n > 1 ? " " + earn(C.SELL[k] * n) : ""}</button></div>`;
+      <button class="btn" ${n ? "" : "disabled"} onclick="act(T.sell(st,'${k}',1,C))">賣 1 個 ${earn(C.SELL[k])}</button></div>`;
   }).join("");
   // 還沒開賣的東西也列出來，寫清楚修到哪裡才會賣
   const lockNote = thing => Object.keys(thing.unlock || {}).map(k => `${C.LANDMARKS[k].zh}第 ${thing.unlock[k]} 階修好後開賣`).join("、");
