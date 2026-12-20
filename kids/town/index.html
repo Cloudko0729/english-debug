@@ -544,7 +544,7 @@ function renderWild(d) {
       : `<button class="btn go" ${ap >= C.COST.fish ? "" : "disabled"} onclick="startFish()">🎣 甩竿 <span class="cost">${C.COST.fish}⚡</span></button>`}</div>
     <h2 style="margin-top:16px">⛏️ 礦坑・${F[cur].zh}</h2>
     ${fl > 0 ? `<div class="actions floors">${F.slice(0, fl + 1).map((f, i) => `<button class="btn${i === cur ? " on" : ""}" onclick="pickFloor(${i})">${f.zh}<br><span class="fl-has">${has(i).map(itemIcon).join("")}</span></button>`).join("")}</div>
-    <p class="muted">選一層來挖。上面的層銅礦比較多，越深越容易挖到金礦和紫水晶。</p>` : ""}
+    <p class="muted">選一層來挖。第 1 層石英最多，第 2 層鐵礦最多，第 3 層才挖得到金礦。</p>` : ""}
     <p class="muted">${next ? `再挖 ${next.at - st.mine.digs} 次可以往下開到${next.zh}。` : "最深的一層已經開了。"}</p>
     <div class="actions"><button class="btn go" ${ap >= C.COST.dig ? "" : "disabled"} onclick="doDig()">⛏️ 挖一下 <span class="cost">${C.COST.dig}⚡</span></button></div>`;
   h += `<h2 style="margin-top:16px">🎒 背包</h2>` + (bag.length

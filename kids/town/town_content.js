@@ -42,7 +42,8 @@
 
   // ── 礦坑 ──
   // 每次 2 體力。挖滿 10 次到第 2 層、25 次到第 3 層，越深越值錢。
-  // 每層期望值（石頭不算錢）：第 1 層約 2 幣、第 2 層約 3 幣、第 3 層約 4 幣 → 最多每體力 2 幣。
+  // 每層期望值（石頭不算錢）：第 1 層約 2.3 幣、第 2 層約 3.5 幣、第 3 層約 4 幣 → 最多每體力 2 幣。
+  // 石英任務＋送禮要好幾塊：第 1 層石英最多（20%），第 2、3 層也有 10%，不用一直切回第 1 層。
   var MINERALS = {
     copper:   { en: "copper ore", zh: "銅礦",   emoji: "🟠", say: "You found some copper ore!" },
     iron:     { en: "iron ore",   zh: "鐵礦",   emoji: "⚙️", say: "You found some iron ore!" },
@@ -52,9 +53,9 @@
   };
   var MINE_STONE_SAY = "You found a stone.";
   var MINE_FLOORS = [
-    { at: 0,  zh: "第 1 層", table: { stone: 50, copper: 35, quartz: 15 } },
-    { at: 10, zh: "第 2 層", table: { stone: 25, copper: 30, iron: 30, amethyst: 10, quartz: 5 } },
-    { at: 25, zh: "第 3 層", table: { stone: 25, copper: 10, iron: 30, gold: 20, amethyst: 10, quartz: 5 } },
+    { at: 0,  zh: "第 1 層", table: { stone: 45, copper: 35, quartz: 20 } },
+    { at: 10, zh: "第 2 層", table: { stone: 25, copper: 25, iron: 30, amethyst: 10, quartz: 10 } },
+    { at: 25, zh: "第 3 層", table: { stone: 25, copper: 20, iron: 15, gold: 20, amethyst: 10, quartz: 10 } },
   ];
   // ── 好感任務與紀念照 ──
   // 每位村民好感 5、10、15、20 顆心各開一個任務：聽一小段對話、交一樣東西（ap＝出力幫忙）、自己念最後一句，
