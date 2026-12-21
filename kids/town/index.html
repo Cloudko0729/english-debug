@@ -857,10 +857,14 @@ function renderShop() {
     return `<div class="item"><div class="top"><span class="em">${got ? decorIcon(k) : "❔"}</span><div><div class="en">${got ? dd.en : "???"}</div><div class="zh">${got ? dd.zh + "　背包 <span class=\"n\">" + (st.decorOwned[k] || 0) + "</span>" : whereToGet(k)}</div></div></div>
       ${got ? `<button class="btn" onclick="play(wordAudio('${dd.en}'))">🔊</button>` : `<span class="muted">🔒 商店沒有賣</span>`}</div>`;
   }).join("");
-  const decor = Object.keys(C.DECOR).filter(k => C.BUY[k]).map(k => {
+  // 商店裝飾：有價錢的可以買；有 make 的可以用材料（石頭等）自己做，兩種都有就兩顆按鈕
+  const makeCost = dd => dd.make.map(nd => `${itemIcon(nd.item)}×${nd.n}`).join(" ");
+  const decor = Object.keys(C.DECOR).filter(k => !C.DECOR[k].indoor && (C.BUY[k] || C.DECOR[k].make)).map(k => {
     const dd = C.DECOR[k], open = T.unlocked(st, dd);
-    return `<div class="item"><div class="top"><span class="em">${dd.emoji}</span><div><div class="en">${dd.en}</div><div class="zh">${dd.zh}　背包 <span class="n">${st.decorOwned[k] || 0}</span></div></div></div>
-      ${open ? `<button class="btn" onclick="act(T.buy(st,'${k}',1,C))">買 ${spend(C.BUY[k])}</button>` : `<span class="muted">🔒 ${lockNote(dd)}</span>`}</div>`;
+    const btns = (C.BUY[k] ? `<button class="btn" onclick="act(T.buy(st,'${k}',1,C))">買 ${spend(C.BUY[k])}</button>` : "")
+               + (dd.make ? `<button class="btn" onclick="act(T.makeDecor(st,'${k}',C))">用 ${makeCost(dd)} 做</button>` : "");
+    return `<div class="item"><div class="top"><span class="em">${decorIcon(k)}</span><div><div class="en">${dd.en}</div><div class="zh">${dd.zh}　背包 <span class="n">${st.decorOwned[k] || 0}</span></div></div></div>
+      ${open ? btns : `<span class="muted">🔒 ${lockNote(dd)}</span>`}</div>`;
   }).join("");
   const machines = Object.keys(C.MACHINES).map(k => {
     const M = C.MACHINES[k], open = T.unlocked(st, M), n = T.machineCount(st, k), full = n >= C.MACHINE_MAX;
@@ -871,7 +875,7 @@ function renderShop() {
   document.getElementById("p-shop").innerHTML = `
     <h2>📦 出貨</h2><p class="muted">作物賣掉換小鎮幣。稻米種子永遠免費，錢花光也能重新開始。</p><div class="grid2">${sellRows}</div>
     <h2 style="margin-top:16px">🌱 種子</h2><div class="grid2">${seeds}</div>
-    <h2 style="margin-top:16px">🌼 裝飾</h2><p class="muted">擺在農莊裡不會賺錢，但每件會讓繁榮度 +${C.PROSPERITY.decor}（最多算 ${C.PROSPERITY.decorMax} 件），有些村民的任務也要用到。買了可以隨時免費搬家或收回。</p><div class="grid2">${decor}</div>
+    <h2 style="margin-top:16px">🌼 裝飾</h2><p class="muted">擺在農莊裡不會賺錢，但每件會讓繁榮度 +${C.PROSPERITY.decor}（最多算 ${C.PROSPERITY.decorMax} 件），有些村民的任務也要用到。買了可以隨時免費搬家或收回。標「用 🪨 做」的不用花錢，用挖礦、採集拿到的石頭就能做。</p><div class="grid2">${decor}</div>
     <h2 style="margin-top:16px">🍳 加工機</h2><p class="muted">擺在農莊，把作物或魚做成料理、把礦石熔成金屬條：放材料 ${C.COST.cook}⚡，明天收。每種最多 ${C.MACHINE_MAX} 台。</p><div class="grid2">${machines}</div>
     <h2 style="margin-top:16px">📖 加工圖鑑 <span class="muted" style="font-size:.85rem">${Object.keys(C.RECIPES).filter(k => st.cooked[k]).length}/${Object.keys(C.RECIPES).length}</span></h2>
     <p class="muted">做過的料理和金屬條會記在這裡。點一個可以聽名字。</p>${dishDex()}
@@ -1181,7 +1185,7 @@ function prosperHtml() {
     <div class="residents">${residents().map(n => `<span onclick="openFolk('${n}')">${pic(n)}</span>`).join("")}${soonHtml()}</div>
     <div class="muted" style="font-size:.78rem">繁榮度怎麼來：完成任務 +${P.task}、修好一階 +${P.stage}、村民每顆 ❤️ +${P.heart}、農莊擺裝飾每件 +${P.decor}（最多算 ${P.decorMax} 件）</div></div>`;
 }
-const LM_ICON = { plaza: "🏛️", market: "🧺", harbor: "⚓", restaurant: "🍳", forge: "⚒️" };
+const LM_ICON = { plaza: "🏛️", market: "🧺", harbor: "⚓", restaurant: "🍳", forge: "⚒️", bridge: "🌉" };
 // 作物不夠時：用小鎮幣補齊再交（每個＝賣價＋1）。夠了或不是作物就不顯示
 function fillBtn(item, n, onclick) {
   const f = T.fillCost(st, item, n, C);

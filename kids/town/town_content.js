@@ -315,10 +315,16 @@
     lantern: { en: "lantern",  zh: "燈籠",   emoji: "🏮" },
     bench:   { en: "bench",    zh: "長椅",   emoji: "🪑" },
     mailbox: { en: "mailbox",  zh: "信箱",   emoji: "📮" },
-    rock:    { en: "rock",     zh: "石頭堆", emoji: "🪨" },
+    rock:    { en: "rock",     zh: "石頭堆", emoji: "🪨", make: [{ item: "stone", n: 3 }] },
     fountain: { en: "fountain", zh: "噴水池", emoji: "⛲", unlock: { market: 2 } },
     parasol:  { en: "beach umbrella", zh: "海灘傘", emoji: "⛱️", unlock: { harbor: 1 } },
     boat:     { en: "sailboat", zh: "小帆船", emoji: "⛵", unlock: { harbor: 2 } },
+    // 石頭做的裝飾：make＝用背包的材料做（不花小鎮幣）。石頭賣不掉、地標任務做完就用不到，這裡給它一個去處。
+    // 繁榮度照一般裝飾算（有上限），所以不會變成洗分或賺錢的捷徑。
+    stonepath:    { en: "stone path",    zh: "石板路", emoji: "🪨", img: "img/decor/stonepath.png",    make: [{ item: "stone", n: 3 }] },
+    stonelantern: { en: "stone lantern", zh: "石燈籠", emoji: "🏮", img: "img/decor/stonelantern.png", make: [{ item: "stone", n: 5 }] },
+    well:         { en: "stone well",          zh: "石井",   emoji: "🪣", img: "img/decor/well.png",         make: [{ item: "stone", n: 8 }] },
+    statue:       { en: "stone statue",        zh: "石雕像", emoji: "🗿", img: "img/decor/statue.png",       make: [{ item: "stone", n: 10 }, { item: "copper_bar", n: 1 }] },
     // 限定裝飾：不在商店賣（BUY 沒有價錢），地標番外階段修好才拿到，每種只有一個。img＝img/decor/<id>.png，emoji 是圖載不到時的後備
     clocktower: { en: "clock tower", zh: "小鐘塔",   emoji: "🕰️", img: "img/decor/clocktower.png", reward: "plaza" },
     tent:       { en: "striped tent", zh: "條紋帳篷", emoji: "🎪", img: "img/decor/tent.png", reward: "market" },
@@ -506,7 +512,7 @@
                corn_seed: "玉米種子", pumpkin_seed: "南瓜種子", tomato_seed: "番茄種子",
                rice: "稻米", carrot: "紅蘿蔔", potato: "馬鈴薯", corn: "玉米", pumpkin: "南瓜", tomato: "番茄", ap: "體力", money: "小鎮幣",
                flowers: "花圃", tree: "小樹", lantern: "燈籠", bench: "長椅", mailbox: "信箱", rock: "石頭堆", fountain: "噴水池",
-               parasol: "海灘傘", boat: "小帆船", clocktower: "小鐘塔", tent: "條紋帳篷", anchor: "老船錨", oven: "披薩石窯",
+               parasol: "海灘傘", boat: "小帆船", stonepath: "石板路", stonelantern: "石燈籠", well: "石井", statue: "石雕像", clocktower: "小鐘塔", tent: "條紋帳篷", anchor: "老船錨", oven: "披薩石窯",
                fish: "魚（任何一種）" };
   // 魚和礦的中文名也放進 NAME（任務、送禮、背包都用得到）
   Object.keys(FISH).forEach(function (k) { NAME[k] = FISH[k].zh; });
@@ -810,6 +816,49 @@
         ] },
       ],
     },
+    // 河上石橋：鐵匠舖主線修完才開。石頭用最多的地標（直接交 22 顆，另外要做 2 條石板路、2 座石燈籠），給挖礦挖出來的石頭一個去處。
+    bridge: {
+      zh: "河上石橋", en: "the stone bridge", after: "forge",
+      look: ["🌊 河上只剩一座快壞掉的舊木橋", "🪨 河裡堆起兩座石頭橋墩", "🌉 橋身接起來了，可以走到對岸", "🏮 石橋點上石燈籠，大家每天都從這裡走過"],
+      stages: [
+        { title: "石頭橋墩", photo: { caption: "Big stones in the river", captionZh: "河裡的大石頭" }, done: "兩座石頭橋墩在河裡站穩了", tasks: [
+          { id: "b1-stone", by: "Leo", need: { item: "stone", n: 10 },
+            en: "The old wooden bridge is going to break. Let's build a stone bridge! First, we need to put big stones in the river. Please bring ten stones.", zh: "舊木橋快要壞了。我們來蓋一座石橋吧！首先，我們要把大石頭放進河裡。請帶十顆石頭來。" },
+          { id: "b1-carry", by: "Max", need: { item: "ap", n: 8 },
+            en: "I swim in this river every morning, so I know it well. Let's put the stones in the water together!", zh: "我每天早上都在這條河游泳，所以我很熟。我們一起把石頭放進水裡吧！" },
+          { id: "b1-wood", by: "Jack", need: { item: "wood", n: 5 },
+            en: "The water moves fast on the left side. Let's make a wooden wall to slow it down. Please bring five pieces of wood.", zh: "左邊的水流很急。我們做一道木牆讓水流慢一點吧。請帶五塊木材來。" },
+          { id: "b1-rice", by: "Nora", need: { item: "rice", n: 3 },
+            en: "Everyone works so hard! They have lunch at twelve. I'll make rice balls for them. Please bring three bags of rice.", zh: "大家都好認真！他們十二點吃午餐。我來幫他們做飯糰。請帶三袋稻米來。" },
+          { id: "b1-lantern", by: "Tom", need: { item: "lantern", n: 1 },
+            en: "I get up at five every morning and walk across the old wooden bridge. It's still very dark then! Can we hang a lantern by the river?", zh: "我每天早上五點起床，然後走過舊木橋。那時天還很暗！我們可以在河邊掛一個燈籠嗎？" },
+        ] },
+        { title: "橋身", photo: { caption: "Building the stone bridge", captionZh: "搭建石橋" }, done: "橋身接起來了，大家可以慢慢走到對岸", tasks: [
+          { id: "b2-stone", by: "Leo", need: { item: "stone", n: 12 },
+            en: "Now let's build the middle part of the bridge. Please bring twelve stones.", zh: "現在來蓋橋的中間部分吧。請帶十二顆石頭來。" },
+          { id: "b2-iron", by: "Jack", need: { item: "iron_bar", n: 2 },
+            en: "Iron bars will hold the stones together. Can you make two iron bars in your furnace?", zh: "鐵條可以把石頭固定在一起。你可以用熔爐做兩條鐵條嗎？" },
+          { id: "b2-rope", by: "Sam", need: { item: "money", n: 10 },
+            en: "We need a long, strong rope. I can buy one in the next town. Can you give me ten coins?", zh: "我們需要一條又長又堅固的繩子。我可以去隔壁小鎮買。你可以給我十枚小鎮幣嗎？" },
+          { id: "b2-soup", by: "Rosa", need: { item: "carrot_soup", n: 1 },
+            en: "It's cold by the river today. The workers need something hot. Can you make some carrot soup?", zh: "今天河邊好冷，工人需要喝點熱的。你可以做一些紅蘿蔔湯嗎？" },
+          { id: "b2-help", by: "Ben", need: { item: "ap", n: 6 },
+            en: "I finish school at four. Then I can help! Let's carry the small stones together.", zh: "我四點放學，放學後就可以幫忙！我們一起搬小石頭吧。" },
+        ] },
+        { title: "石橋開通", photo: { caption: "The bridge is open!", captionZh: "石橋開通了！" }, done: "石橋開通了！大家天天從橋上走過，晚上石燈籠亮亮的", tasks: [
+          { id: "b3-path", by: "Leo", need: { item: "stonepath", n: 2 },
+            en: "Let's put a stone path at each end of the bridge. Can you make two stone paths?", zh: "我們在橋的兩頭各鋪一條石板路吧。你可以做兩條石板路嗎？" },
+          { id: "b3-lantern", by: "Mia", need: { item: "stonelantern", n: 2 },
+            en: "People will walk home across the bridge after dark. Let's put two stone lanterns on the bridge.", zh: "天黑以後大家會走過這座橋回家。我們在橋上放兩座石燈籠吧。" },
+          { id: "b3-sign", by: "Sam", need: { item: "copper_bar", n: 2 },
+            en: "Every bridge needs a name. Let's make a copper sign for it. Please bring two copper bars.", zh: "每座橋都要有個名字。我們幫它做一塊銅牌吧。請帶兩條銅條來。" },
+          { id: "b3-flowers", by: "Lily", need: { item: "flowers", n: 2 },
+            en: "The river is so peaceful here. Let's put flowers on both sides of the bridge!", zh: "這裡的河好寧靜。我們在橋的兩邊放花吧！" },
+          { id: "b3-party", by: "Nora", need: { item: "ap", n: 6 },
+            en: "Everyone will get up early tomorrow for the bridge party! Can you help me bake bread tonight?", zh: "明天大家都會早起參加石橋派對！你今晚可以幫我烤麵包嗎？" },
+        ] },
+      ],
+    },
   };
 
   // 繁榮度：不存檔，每次從進度算出來（任務、修好的階段、好感、擺出來的裝飾）。
@@ -838,6 +887,9 @@
       { at: 1190, zh: "生起爐火的小鎮",     emoji: "🧱" },
       { at: 1260, zh: "叮叮噹噹的小鎮",     emoji: "🔨" },
       { at: 1330, zh: "什麼都做得出來的小鎮", emoji: "⚒️" },
+      { at: 1400, zh: "河邊堆起石頭的小鎮", emoji: "🪨" },
+      { at: 1470, zh: "橋快蓋好的小鎮",     emoji: "🌉" },
+      { at: 1540, zh: "走得到對岸的小鎮",   emoji: "🏮" },
     ],
   };
 

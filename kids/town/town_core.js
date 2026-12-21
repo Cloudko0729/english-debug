@@ -336,6 +336,17 @@
     else st.inv[item] = (st.inv[item] || 0) + n;
     return done(st, "買好了，花 " + price * n + " 小鎮幣");
   }
+  // 用材料做裝飾（DECOR 有 make 的，例如石板路）：一次做一個，材料從背包扣，不花小鎮幣
+  function makeDecor(st, type, C) {
+    var dd = C.DECOR[type];
+    if (!dd || !dd.make) return fail("這個不能自己做");
+    if (!unlocked(st, dd)) return fail("還不能做");
+    var short = dd.make.filter(function (nd) { return haveOf(st, nd.item, C) < nd.n; })[0];
+    if (short) return fail("還差 " + (short.n - haveOf(st, short.item, C)) + " 個" + (C.NAME[short.item] || short.item));
+    dd.make.forEach(function (nd) { take(st, nd.item, nd.n, C); });
+    st.decorOwned[type] = (st.decorOwned[type] || 0) + 1;
+    return done(st, "做好了" + dd.zh + "，在背包裡，可以擺在農莊");
+  }
 
   // ── 加工機與料理 ────────────────────────────────────────────────────────
   // 加工機：商店買 → 背包（machinesOwned）→ 擺到農莊空地。每種最多 MACHINE_MAX 台（背包＋農莊）。
@@ -1189,7 +1200,7 @@
     questOf: questOf, questState: questState, doQuest: doQuest,
     houseLevel: houseLevel, nextHouse: nextHouse, expandHouse: expandHouse, homeAt: homeAt, homeFree: homeFree, placeHome: placeHome, moveHome: moveHome, storeHome: storeHome,
     craftOf: craftOf, craftState: craftState, craftFill: craftFill, doCraft: doCraft, stageShotId: stageShotId, stageShots: stageShots, stageShot: stageShot,
-    pickWeighted: pickWeighted, fishTable: fishTable, cast: cast, giveUp: giveUp, fish: fish, mineFloor: mineFloor, digFloor: digFloor, chooseFloor: chooseFloor, dig: dig, giftable: giftable, gift: gift,
+    makeDecor: makeDecor, pickWeighted: pickWeighted, fishTable: fishTable, cast: cast, giveUp: giveUp, fish: fish, mineFloor: mineFloor, digFloor: digFloor, chooseFloor: chooseFloor, dig: dig, giftable: giftable, gift: gift,
     ymd: ymd, addDays: addDays, apWeek: apWeek, contentWeek: contentWeek, season: season,
     terrainAt: terrainAt, occupied: occupied, areaFree: areaFree,
     coreStages: coreStages, newState: newState, apTotal: apTotal, grant: grant, spend: spend, syncFromProgress: syncFromProgress,

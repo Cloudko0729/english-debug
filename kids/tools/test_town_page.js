@@ -253,6 +253,8 @@ console.log("\n── 野外：釣魚、礦坑、送禮 ──");
   ok("背包一次只賣 1 個", /act\(T\.sell\(st,'[a-z]+',1,C\)\)/.test(el("wildBody").innerHTML) && !/全部賣/.test(el("wildBody").innerHTML));
   run("st.inv.carrot = 3; renderShop()");
   ok("商店一次只賣 1 個、沒有全部賣", el("p-shop").innerHTML.includes("T.sell(st,'carrot',1,C)") && !/全部賣/.test(el("p-shop").innerHTML));
+run("st.inv.stone = 3; renderShop()");
+ok("商店有用石頭做的裝飾按鈕", el("p-shop").innerHTML.includes("T.makeDecor(st,'stonepath',C)") && el("p-shop").innerHTML.includes("T.makeDecor(st,'statue',C)"));
   // 送禮
   run("st.inv.iron = 1; openFolk('Leo')");
   ok("人物卡有送禮、列出鐵礦", el("folkBox").innerHTML.includes("送禮") && el("folkBox").innerHTML.includes("giveGift('Leo','iron')"));

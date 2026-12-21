@@ -357,7 +357,7 @@ console.log("\n── 廣場任務：每階 5 個、同時開放 ──");
   st.town.restaurant = 1;
   ok("餐廳第 1 階修好開賣番茄種子", T.buy(st, "tomato_seed", 1, C).ok);
   ok("餐廳第 2 階的需求有番茄", T.stageView(st, "restaurant", C).parts.some(x => x.k === "tomato" && x.need === 3));
-  st.town.restaurant = 3; st.town.forge = 3;
+  st.town.restaurant = 3; st.town.forge = 3; st.town.bridge = 3;
   ok("主線都修好：下一個目標是番外（從廣場開始）", T.nextGoal(st, C).key === "plaza" && T.nextGoal(st, C).extra);
   Object.keys(C.LANDMARKS).forEach(k => st.town[k] = C.LANDMARKS[k].stages.length);
   ok("番外也都做完就沒有下一個目標", T.nextGoal(st, C) === null);
@@ -368,7 +368,7 @@ console.log("\n── 番外階段：不擋主線、任何魚、照順序、限�
   const day = "2026-11-13";
   const all = () => { const s = fresh(); Object.keys(C.VILLAGERS).forEach(v => { if (C.VILLAGERS[v].arrive) s.residents[v] = day; }); return s; };
   ok("鐵匠舖只有 3 階主線、沒有番外", C.LANDMARKS.forge.stages.length === 3 && T.coreStages(C.LANDMARKS.forge) === 3);
-  Object.keys(C.LANDMARKS).filter(k => k !== "forge").forEach(k => {
+  Object.keys(C.LANDMARKS).filter(k => k !== "forge" && k !== "bridge").forEach(k => {
     const L = C.LANDMARKS[k], ex = L.stages.filter(sg => sg.extra);
     ok(k + "：剛好一個番外、排在最後、有獎勵裝飾和故事", ex.length === 1 && L.stages[L.stages.length - 1].extra && !!C.DECOR[ex[0].reward] && C.DECOR[ex[0].reward].reward === k && !!ex[0].story);
     ok(k + "：限定裝飾商店不賣", !C.BUY[ex[0].reward] && !T.buy(Object.assign(all(), { money: 999 }), ex[0].reward, 1, C).ok);
@@ -1112,6 +1112,49 @@ console.log("\n── 鐵匠舖與熔爐 ──");
   ok("隔天收到銅條", r.ok && st.inv.copper_bar === 1 && r.msg.includes("金屬條"), r.msg);
   ok("送 Sam 銅條 ❤️ +1", T.gift(st, "Sam", "copper_bar", next, C).ok && st.inv.copper_bar === 0);
   ok("金屬條可以賣", (st.inv.iron_bar = 1, T.sell(st, "iron_bar", 1, C).ok));
+}
+
+console.log("\n── 石頭做的裝飾 ──");
+{
+  const makes = Object.keys(C.DECOR).filter(k => C.DECOR[k].make);
+  ok("石頭做的裝飾：至少 5 種、都是戶外、都要石頭", makes.length >= 5 && makes.every(k => !C.DECOR[k].indoor && !C.DECOR[k].reward && C.DECOR[k].make.some(nd => nd.item === "stone")));
+  ok("材料都認得、名字有中文", makes.every(k => C.NAME[k] && C.DECOR[k].make.every(nd => nd.n > 0 && nd.item in fresh().inv)));
+  const st = fresh(); st.inv.stone = 4;
+  eq("石頭不夠做石燈籠", T.makeDecor(st, "stonelantern", C).ok, false);
+  eq("沒做成不扣石頭", st.inv.stone, 4);
+  ok("3 顆石頭做石板路", T.makeDecor(st, "stonepath", C).ok && st.inv.stone === 1 && st.decorOwned.stonepath === 1);
+  ok("做好的可以擺在農莊", T.placeDecor(st, "stonepath", 12, 2, "2026-10-05", C).ok && st.farm.decor.some(d => d.type === "stonepath"));
+  st.inv.stone = 10; st.inv.copper_bar = 0;
+  ok("石雕像還要銅條：沒有就做不成、石頭不動", !T.makeDecor(st, "statue", C).ok && st.inv.stone === 10);
+  st.inv.copper_bar = 1;
+  ok("有銅條就做得成", T.makeDecor(st, "statue", C).ok && st.inv.stone === 0 && st.inv.copper_bar === 0 && st.decorOwned.statue === 1);
+  const money = st.money; st.inv.stone = 3;
+  ok("做裝飾不花小鎮幣", T.makeDecor(st, "rock", C).ok && st.money === money);
+  eq("商店買的裝飾不能自己做", T.makeDecor(st, "bench", C).ok, false);
+  eq("家具不能用這個做", T.makeDecor(st, "bed", C).ok, false);
+}
+
+console.log("\n── 河上石橋 ──");
+{
+  const day = "2026-12-21";
+  const st = fresh(); Object.keys(C.VILLAGERS).forEach(v => { if (C.VILLAGERS[v].arrive) st.residents[v] = day; });
+  st.town.plaza = 4; st.town.market = 4; st.town.harbor = 4; st.town.restaurant = 4; st.town.forge = 2;
+  ok("鐵匠舖沒修完，石橋還沒開", !T.landmarkOpen(st, "bridge", C));
+  st.town.forge = 3;
+  ok("鐵匠舖修完石橋就開、變成下一個目標", T.landmarkOpen(st, "bridge", C) && T.nextGoal(st, C).key === "bridge");
+  ok("石橋只有 3 階、沒有番外", C.LANDMARKS.bridge.stages.length === 3 && T.coreStages(C.LANDMARKS.bridge) === 3);
+  const stones = C.LANDMARKS.bridge.stages.flatMap(sg => sg.tasks).reduce((n, t) => n + (t.need.item === "stone" ? t.need.n : 0)
+    + (C.DECOR[t.need.item] && C.DECOR[t.need.item].make ? t.need.n * C.DECOR[t.need.item].make.find(nd => nd.item === "stone").n : 0), 0);
+  ok("石橋總共用掉 30 顆以上石頭（含石板路、石燈籠）：" + stones, stones >= 30);
+  st.inv.stone = 22 + 16; st.inv.wood = 5; st.inv.rice = 3; st.inv.iron_bar = 2; st.inv.copper_bar = 2; st.inv.carrot_soup = 1;
+  st.decorOwned.lantern = 1; st.decorOwned.flowers = 2; st.money = 10; give(st, 30, day);
+  let r, bad = [];
+  C.LANDMARKS.bridge.stages.forEach((sg, i) => {
+    if (i === 2) { T.makeDecor(st, "stonepath", C); T.makeDecor(st, "stonepath", C); T.makeDecor(st, "stonelantern", C); T.makeDecor(st, "stonelantern", C); }
+    sg.tasks.forEach(t => { r = T.doTask(st, "bridge", t.id, day, C); if (!r.ok) bad.push(t.id + " " + r.msg); });
+  });
+  ok("石橋三階照順序交完", st.town.bridge === 3 && !bad.length, bad);
+  ok("石頭剛好用完", st.inv.stone === 0);
 }
 
 console.log(`\n${fail === 0 ? "✅" : "❌"} pass ${pass} / fail ${fail}\n`);
