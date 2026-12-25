@@ -1506,6 +1506,7 @@
       { id: "final-w5-weekend", on: "2026-12-14", ap: 20, note: "第 5 週六日複習寫完了" },
       { id: "final-w6", on: "2026-12-18", ap: 30, note: "期末考練習第 6 週：五天寫完了" },
       { id: "final-w6-weekend", on: "2026-12-19", ap: 20, note: "第 6 週六日複習寫完了，Ben does his homework 自己寫出來" },
+      { id: "final-w7", on: "2026-12-25", ap: 30, note: "期末考練習第 7 週：五天寫完了，時間英文字和 ou / ow 全對" },
     ],
     jonathan: [
       { id: "final-w1", on: "2026-11-09", ap: 30, note: "期末考練習第 1 週：五天提早寫完，也訂正了" },
@@ -1519,6 +1520,7 @@
       { id: "final-w5", on: "2026-12-13", ap: 30, note: "期末考練習第 5 週：五天寫完了" },
       { id: "final-w6", on: "2026-12-18", ap: 30, note: "期末考練習第 6 週：五天寫完了，ou / ow 全對" },
       { id: "final-w6-weekend", on: "2026-12-19", ap: 20, note: "第 6 週六日複習寫完了，I could eat a horse 答對了" },
+      { id: "final-w7", on: "2026-12-25", ap: 30, note: "期末考練習第 7 週：五天寫完了，Ben 的一天和找錯全對" },
     ],
   };
 
