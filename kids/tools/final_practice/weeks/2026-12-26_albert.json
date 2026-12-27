@@ -1,0 +1,267 @@
+{
+ "week": "2026-12-26",
+ "file": "albert-2026-12-26_期末考練習_第7週_六日複習",
+ "title": "期末考・第 7 週六日複習",
+ "focus": "看作息表回答、Reading 生字、動詞變化、Review 2 原句",
+ "days": [
+  {
+   "date": "2026-12-26",
+   "label": "星期六",
+   "tag": "週六",
+   "sections": [
+    {
+     "type": "lines",
+     "title": "看作息表回答（考卷題型）",
+     "note": "先圈出問句問的是哪個動作，再到表上找那一格。時間寫英文字；No 的話，下一行寫真正的時間。",
+     "head": "Amy：6:50 get up｜7:15 have breakfast｜7:40 go to school｜4:20 go home｜10:15 go to bed",
+     "items": [
+      {
+       "text": "What time does Amy go to school?　{{She goes to school at seven forty.}}"
+      },
+      {
+       "text": "What time does Amy go to bed?　{{She goes to bed at ten fifteen.}}"
+      },
+      {
+       "text": "Does Amy get up at seven?　{{No, she doesn't.}}"
+      },
+      {
+       "text": "　　　She {{gets up}} at {{six fifty}}."
+      },
+      {
+       "text": "Does Amy go home at four twenty?　{{Yes, she does.}}"
+      }
+     ]
+    },
+    {
+     "type": "circle",
+     "title": "圈出正確的",
+     "cols": 2,
+     "note": "先看前面有沒有 does、can，再看主角是誰。",
+     "items": [
+      {
+       "text": "( Do / Does ) Amy and Ben have lunch at twelve?",
+       "ans": "Do"
+      },
+      {
+       "text": "He can ( go / goes ) to bed at ten.",
+       "ans": "go"
+      },
+      {
+       "text": "What time does Ben ( get / gets ) up?",
+       "ans": "get"
+      },
+      {
+       "text": "Early to bed and early to ( get up / rise ).（課本諺語原句）",
+       "ans": "rise"
+      },
+      {
+       "text": "Mom ( have / has ) breakfast at seven.",
+       "ans": "has"
+      },
+      {
+       "text": "Kevin and I ( go / goes ) to school at seven.",
+       "ans": "go"
+      }
+     ]
+    },
+    {
+     "type": "spell",
+     "title": "Reading 生字（課本 p.71）",
+     "note": "看一次、蓋起來、寫兩次。",
+     "items": [
+      {
+       "em": "🔁",
+       "zh": "習慣",
+       "en": "habit",
+       "tip": "h + a + b + i + t"
+      },
+      {
+       "em": "💡",
+       "zh": "解決方法",
+       "en": "solution",
+       "tip": "so + lu + tion"
+      },
+      {
+       "em": "📅",
+       "zh": "平日（一天）",
+       "en": "weekday",
+       "tip": "week + day"
+      }
+     ]
+    },
+    {
+     "type": "spell",
+     "title": "錯字複習",
+     "review": true,
+     "note": "這週寫錯的字。看一次、蓋起來、寫兩次。",
+     "items": [
+      {
+       "em": "❓",
+       "zh": "因為",
+       "en": "because",
+       "tip": "be + cause"
+      },
+      {
+       "em": "🏃",
+       "zh": "運動",
+       "en": "exercise",
+       "tip": "ex + er + cise"
+      },
+      {
+       "em": "🍽️",
+       "zh": "would like 的 would（整組＝想要）",
+       "en": "would",
+       "tip": "w + ou + ld"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "label": "星期日",
+   "tag": "週日",
+   "test": true,
+   "footer": "對完答案，錯的字寫在最後一欄。",
+   "sections": [
+    {
+     "type": "recall",
+     "title": "本週生字（只看中文）",
+     "cols": 3,
+     "items": [
+      {
+       "zh": "習慣",
+       "en": "habit"
+      },
+      {
+       "zh": "建立（好習慣）",
+       "en": "build"
+      },
+      {
+       "zh": "改掉（壞習慣）",
+       "en": "break"
+      },
+      {
+       "zh": "解決方法",
+       "en": "solution"
+      },
+      {
+       "zh": "目標",
+       "en": "goal"
+      },
+      {
+       "zh": "年底（the ___ of the year）",
+       "en": "end"
+      },
+      {
+       "zh": "平日（一天）",
+       "en": "weekday"
+      },
+      {
+       "zh": "貓頭鷹",
+       "en": "owl"
+      },
+      {
+       "zh": "午睡",
+       "en": "take a nap"
+      }
+     ]
+    },
+    {
+     "type": "lines",
+     "title": "Review 2 對話（課本 p.76–77）",
+     "note": "照課本原句，從框裡選，每個只用一次，有一個用不到。",
+     "box": [
+      "Time for",
+      "rise",
+      "get up",
+      "usually",
+      "have to"
+     ],
+     "items": [
+      {
+       "text": "I {{have to}} get up very early.（必須）"
+      },
+      {
+       "text": "Early to bed and early to {{rise}}.（早睡早起）"
+      },
+      {
+       "text": "I {{usually}} have a sandwich and some milk.（通常）"
+      },
+      {
+       "text": "Oh! It's six thirty now. {{Time for}} dinner.（該……了）"
+      }
+     ]
+    },
+    {
+     "type": "lines",
+     "title": "找錯（考卷題型）",
+     "note": "每句有一個字寫錯了。在箭頭後面寫正確的字。",
+     "items": [
+      {
+       "text": "Kevin can goes to bed at ten. → {{go}}"
+      },
+      {
+       "text": "Dose Ben get up at seven? → {{Does}}"
+      },
+      {
+       "text": "Amy and I has lunch at twelve. → {{have}}"
+      }
+     ]
+    },
+    {
+     "type": "lines",
+     "title": "看中文寫句子（整句自己寫）",
+     "review": true,
+     "note": "句首大寫，句尾要有句點或問號。can 後面用原來的字。",
+     "items": [
+      {
+       "text": "你想要吃什麼？（用 would like）　{{What would you like to eat?}}"
+      },
+      {
+       "text": "他可以一週去游泳一次。　{{He can go swimming once a week.}}"
+      }
+     ]
+    },
+    {
+     "type": "recall",
+     "title": "錯字複習（只看中文）",
+     "review": true,
+     "cols": 3,
+     "items": [
+      {
+       "zh": "因為",
+       "en": "because"
+      },
+      {
+       "zh": "運動",
+       "en": "exercise"
+      },
+      {
+       "zh": "十五",
+       "en": "fifteen"
+      },
+      {
+       "zh": "五十",
+       "en": "fifty"
+      },
+      {
+       "zh": "上學",
+       "en": "go to school"
+      },
+      {
+       "zh": "番茄（很多個）",
+       "en": "tomatoes"
+      }
+     ]
+    },
+    {
+     "type": "retry",
+     "title": "對完答案：最多挑 2 個錯字，各蓋住重寫一次",
+     "note": "先照解答一個字母一個字母對好，再寫。",
+     "rows": 2
+    }
+   ]
+  }
+ ]
+}

@@ -54,11 +54,13 @@ function main() {
     d.listenBlank.forEach((q, i) => {
       const at = `lb${i}`;
       if (!q.full || !q.display || !q.answer) return bad(wid, `${at} 少了 full/display/answer`);
-      if (q.full.indexOf(q.answer) < 0) return bad(wid, `${at} 答案「${q.answer}」不在句子裡：${q.full}`);
-      const expect = q.full.replace(q.answer, "___");
-      if (expect !== q.display) bad(wid, `${at} display 對不上 full\n       應為 ${expect}\n       實為 ${q.display}`);
+      // 把答案填回空格要等於原句（不分大小寫：句首的 Besides 選項寫 besides）。
+      // 不能反過來從 full 挖：each 會先挖到 teacher 裡面的 each。
+      const back = q.display.replace("___", q.answer);
+      if (back.toLowerCase() !== q.full.toLowerCase()) bad(wid, `${at} display 填回答案後對不上 full\n       原句 ${q.full}\n       填回 ${back}`);
       if ((q.display.match(/___/g) || []).length !== 1) bad(wid, `${at} 空格不是剛好一個：${q.display}`);
-      if (q.exclude && q.exclude.map(x => String(x).toLowerCase()).includes(String(q.answer).toLowerCase())) bad(wid, `${at} 排除清單裡有答案本身：${q.answer}`);
+      // 答案有大寫（Christmas）時，排除清單本來就要放小寫的同一個字（單字表是小寫），不然兩個會一起出現
+      if (q.answer === q.answer.toLowerCase() && q.exclude && q.exclude.map(x => String(x).toLowerCase()).includes(String(q.answer).toLowerCase())) bad(wid, `${at} 排除清單裡有答案本身：${q.answer}`);
     });
 
     // ── 句子重組：詞塊拼回去要一字不差

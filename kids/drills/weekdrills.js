@@ -2529,6 +2529,109 @@ const WEEK_DRILLS = {
       },
     ]
   },
+  "2026-12-4": {            // 12 月第4週 跨年與願望 · 學校模擬卷（一）：does / can 後面用原形、What would you like to eat?、go swimming once a week、build / break / end
+    listenBlank: [
+      { full: "What time does the party begin?", display: "What time does the party ___?", answer: "begin", exclude: ["end"] },
+      { full: "It's the end of the year. Let's make a plan!", display: "It's the ___ of the year. Let's make a plan!", answer: "end", exclude: ["eve","event","flag","country","dream","desire"] },
+      { full: "We watch the fireworks on New Year's Eve.", display: "We watch the fireworks on New Year's ___.", answer: "Eve", exclude: ["eve","flag","event","dream","wish"] },
+      { full: "There is a flag in front of our school.", display: "There is a ___ in front of our school.", answer: "flag", exclude: ["brick","bar","jam"] },
+      { full: "I can see a rainbow. It's my lucky day!", display: "I can see a rainbow. It's my ___ day!", answer: "lucky", exclude: ["dream"] },
+      { full: "On New Year's Eve, we go to bed at midnight.", display: "On New Year's Eve, we go to bed at ___.", answer: "midnight", exclude: ["Kaohsiung"] },
+      { full: "We don't go to school on New Year's Day.", display: "We don't go to school on ___.", answer: "New Year's Day", exclude: ["new year's day"] },
+      { full: "Close your eyes and make a wish.", display: "Close your eyes and make a ___.", answer: "wish", exclude: ["promise","dream","flag","brick","bar","event"] },
+      { full: "Happy New Year, everybody!", display: "Happy New Year, ___!", answer: "everybody", exclude: ["everyone","everything","everywhere","Kaohsiung","country","countryside"] },
+      { full: "I want to say thank you to everyone.", display: "I want to say thank you to ___.", answer: "everyone", exclude: ["everybody","everything","him","Kaohsiung"] },
+      { full: "Thank you for everything, Mom.", display: "Thank you for ___, Mom.", answer: "everything", exclude: ["him","everyone","everybody","jam","attention","ever"] },
+      { full: "The bird flies high in the sky.", display: "The bird flies ___ in the sky.", answer: "high", exclude: ["everywhere","next"] },
+      { full: "This is my brother. I play basketball with him.", display: "This is my brother. I play basketball with ___.", answer: "him", exclude: ["everyone","everybody","everything"] },
+      { full: "The cat is in back of the sofa.", display: "The cat is ___ the sofa.", answer: "in back of" },
+      { full: "I'd like some bread and jam, please.", display: "I'd like some bread and ___, please.", answer: "jam", exclude: ["everything"] },
+      { full: "My grandma lives in Kaohsiung.", display: "My grandma lives in ___.", answer: "Kaohsiung", exclude: ["kaohsiung"] },
+      { full: "Pay attention to the teacher, please.", display: "Pay ___ to the teacher, please.", answer: "attention", exclude: ["everything","everyone","everybody"] },
+      { full: "You win! Congratulations!", display: "You win! ___!", answer: "Congratulations", exclude: ["congratulation","lucky","everybody","everyone","everything","everywhere"] },
+      { full: "Japan is a beautiful country.", display: "Japan is a beautiful ___.", answer: "country", exclude: ["countryside","dream","flag","event","wish"] },
+      { full: "There are many farms in the countryside.", display: "There are many farms in the ___.", answer: "countryside", exclude: ["country","dream","event","flag"] },
+      { full: "My dream is to be a pilot.", display: "My ___ is to be a pilot.", answer: "dream", exclude: ["wish","desire","promise","everything"] },
+      { full: "The New Year party is a big event at our school.", display: "The New Year party is a big ___ at our school.", answer: "event", exclude: ["dream","promise","wish","flag","brick","bar","country"] },
+      { full: "Do you ever get up at five?", display: "Do you ___ get up at five?", answer: "ever" },
+      { full: "There are people everywhere in the park.", display: "There are people ___ in the park.", answer: "everywhere", exclude: ["high","ever","next"] },
+      { full: "See you next year!", display: "See you ___ year!", answer: "next", exclude: ["everybody","everyone"] },
+      { full: "A good friend always keeps a promise.", display: "A good friend always keeps a ___.", answer: "promise", exclude: ["dream","flag","wish","bar","brick"] },
+      { full: "Can I have a chocolate bar?", display: "Can I have a chocolate ___?", answer: "bar", exclude: ["brick","flag","event","dream","jam"] },
+      { full: "The third little pig lives in a brick house.", display: "The third little pig lives in a ___ house.", answer: "brick", exclude: ["high","lucky","country","countryside","dream","next"] },
+      { full: "Work hard, and you can achieve your goals.", display: "Work hard, and you can ___ your goals.", answer: "achieve", exclude: ["end","begin","wish","promise","desire","dream"] },
+      { full: "She has a strong desire to win.", display: "She has a strong ___ to win.", answer: "desire", exclude: ["wish","dream","promise"] },
+    ],
+    reorder: [
+      { sentence: "We make a wish at midnight.", chunks: ["We make","a wish","at midnight."] },
+      { sentence: "The show begins at eight.", chunks: ["The show","begins","at eight."] },
+      { sentence: "What time does it end?", chunks: ["What time","does it","end?"] },
+      { sentence: "Everyone is happy on New Year's Day.", chunks: ["Everyone","is happy","on New Year's Day."] },
+      { sentence: "He has some bread and jam.", chunks: ["He has","some bread","and jam."] },
+      { sentence: "My uncle goes to Kaohsiung on weekends.", chunks: ["My uncle","goes to Kaohsiung","on weekends."] },
+      { sentence: "Would you like a chocolate bar?", chunks: ["Would you like","a chocolate","bar?"] },
+      { sentence: "What would you like to eat?", chunks: ["What would","you like","to eat?"] },
+      { sentence: "He can go swimming once a week.", chunks: ["He can","go swimming","once a week."] },
+      { sentence: "My brother and I get up at seven.", chunks: ["My brother and I","get up","at seven."] },
+      { sentence: "Does your dad get up early?", chunks: ["Does your dad","get up","early?"] },
+      { sentence: "Please pay attention to him.", chunks: ["Please","pay attention","to him."] },
+      { sentence: "The flag is very high.", chunks: ["The flag","is very","high."] },
+      { sentence: "I have everything I need.", chunks: ["I have","everything","I need."] },
+      { sentence: "She can go to bed early.", chunks: ["She can","go to bed","early."] },
+      { sentence: "I want to build good habits.", chunks: ["I want to","build","good habits."] },
+      { sentence: "It's the end of the year.", chunks: ["It's","the end","of the year."] },
+      { sentence: "My dream is to be a singer.", chunks: ["My dream","is to be","a singer."] },
+      { sentence: "See you next year, everybody!", chunks: ["See you","next year,","everybody!"] },
+      { sentence: "They live in the countryside.", chunks: ["They live","in","the countryside."] },
+    ],
+    reading: [
+      {
+        passage: "It's the last day of winter in Stardew Valley. The farmer has big dreams for next year. First, he wants to grow blueberries and pumpkins. Next, he wants to make ten gold bars. Then, he wants to build a barn for his cows. \"I can't do everything in one day,\" he says, \"but I can do one thing every day.\" He feeds his cat and goes to bed at midnight.",
+        questions: [
+          { q: "What does the farmer want to grow?", choices: ["Blueberries and pumpkins","Corn and tomatoes","Potatoes and rice","Apples and grapes"], answer: "Blueberries and pumpkins" },
+          { q: "How many gold bars does he want to make?", choices: ["Ten","One","Two","Twelve"], answer: "Ten" },
+          { q: "Who is the barn for?", choices: ["His cows","His cat","His chickens","His friends"], answer: "His cows" },
+          { q: "What time does he go to bed?", choices: ["At midnight","At nine","At ten thirty","At noon"], answer: "At midnight" },
+        ]
+      },
+      {
+        passage: "On New Year's Eve, Kevin and his family go to Kaohsiung. The show begins at eight. There are people everywhere! Kevin's sister is little and can't see, so Dad holds her up high. Everyone counts down, \"Three, two, one! Happy New Year!\" At midnight, there are fireworks in the sky. The event ends at twelve thirty. Kevin is tired, but he is very happy.",
+        questions: [
+          { q: "What time does the show begin?", choices: ["At eight","At nine","At midnight","At twelve thirty"], answer: "At eight" },
+          { q: "Does the event end at midnight?", choices: ["No, it doesn't. It ends at twelve thirty.","Yes, it does.","No, it doesn't. It ends at eight.","Yes, they do."], answer: "No, it doesn't. It ends at twelve thirty." },
+          { q: "Why does Dad hold Kevin's sister up?", choices: ["Because she can't see","Because she is tired","Because she is hungry","Because she is sick"], answer: "Because she can't see" },
+          { q: "What do people see at midnight?", choices: ["Fireworks","A flag","A rainbow","Snow"], answer: "Fireworks" },
+        ]
+      },
+      {
+        passage: "It's the end of the year. Amy watches TV every night and goes to bed at eleven thirty. She doesn't have enough sleep. \"I want to break this bad habit,\" she says. She has a goal: to go to bed at nine thirty every day. She makes a promise to her mom. Two weeks later, Amy gets up early and has breakfast every day. \"Congratulations!\" says Mom. \"You did it!\"",
+        questions: [
+          { q: "What is Amy's bad habit?", choices: ["She goes to bed late.","She gets up early.","She doesn't do her homework.","She eats too much candy."], answer: "She goes to bed late." },
+          { q: "What is Amy's goal?", choices: ["To go to bed at nine thirty","To go to bed at eleven thirty","To watch TV every night","To get up at nine thirty"], answer: "To go to bed at nine thirty" },
+          { q: "Who does Amy make a promise to?", choices: ["Her mom","Her dad","Her teacher","Her brother"], answer: "Her mom" },
+          { q: "Does Amy have breakfast every day now?", choices: ["Yes, she does.","No, she doesn't.","Yes, she is.","No, they don't."], answer: "Yes, she does." },
+        ]
+      },
+      {
+        passage: "Ben's grandpa lives in a brick house in the countryside. On New Year's Day, Ben visits him. Grandpa is an early bird. He gets up at five every day! In back of the house, there is a big garden. Ben and Grandpa pick some strawberries and make jam. Then they have bread and jam for lunch. \"Do you ever get tired, Grandpa?\" asks Ben. \"Sometimes,\" says Grandpa, \"but I take a nap after lunch.\"",
+        questions: [
+          { q: "Where does Grandpa live?", choices: ["In the countryside","In Kaohsiung","In Japan","Near Ben's school"], answer: "In the countryside" },
+          { q: "What time does Grandpa get up?", choices: ["At five","At six","At seven","At eight"], answer: "At five" },
+          { q: "What do they make?", choices: ["Jam","Pizza","Soup","Dumplings"], answer: "Jam" },
+          { q: "What does Grandpa do after lunch?", choices: ["He takes a nap.","He goes swimming.","He goes to bed at nine.","He picks strawberries."], answer: "He takes a nap." },
+        ]
+      },
+      {
+        passage: "\"Attention, please!\" says Ms. Lin. \"Our New Year party begins now!\" Everybody brings some food. Tom brings sandwiches, and Lily brings dumplings. \"What would you like to eat?\" asks Lily. \"I'd like some dumplings, please,\" says Tom. After they eat, each student writes a wish on a card. Tom wants to see lions in a faraway country. Lily wants to be a lucky girl and find a box of chocolate bars. Everyone laughs.",
+        questions: [
+          { q: "What does Lily bring to the party?", choices: ["Dumplings","Sandwiches","Noodles","Chocolate bars"], answer: "Dumplings" },
+          { q: "What would Tom like to eat?", choices: ["Some dumplings","Some sandwiches","Some pizza","Some soup"], answer: "Some dumplings" },
+          { q: "What do the students write on the cards?", choices: ["A wish","A story","A name","A number"], answer: "A wish" },
+          { q: "What does Tom want to see?", choices: ["Lions","Fireworks","Flags","Farms"], answer: "Lions" },
+        ]
+      },
+    ]
+  },
 };
 // 每篇短文的「沒教過的生字」中文解釋（index 對應該週 reading[]）
 const PASSAGE_GLOSSARY = {
@@ -2714,6 +2817,13 @@ const PASSAGE_GLOSSARY = {
     [{"en":"sweets","zh":"甜食、糖果"},{"en":"a box of","zh":"一盒"},{"en":"scarf","zh":"圍巾"},{"en":"thinks","zh":"心想"},{"en":"card","zh":"卡片"},{"en":"draws","zh":"畫"},{"en":"smiles","zh":"微笑"}],
     [{"en":"pieces of cake","zh":"幾塊蛋糕"},{"en":"both","zh":"兩個都"},{"en":"It's mine!","zh":"是我的！"},{"en":"shouts","zh":"大叫"},{"en":"starts to cry","zh":"開始哭"},{"en":"feels bad","zh":"覺得難過、過意不去"},{"en":"takes","zh":"拿"},{"en":"again","zh":"再次"}],
     [{"en":"New York","zh":"紐約"},{"en":"November","zh":"十一月"},{"en":"turkey","zh":"火雞"},{"en":"all the good things","zh":"所有美好的事"},{"en":"get ready for","zh":"準備迎接"},{"en":"December","zh":"十二月"},{"en":"cookies","zh":"餅乾"},{"en":"open her gifts","zh":"拆禮物"},{"en":"laughs","zh":"笑"},{"en":"early bird","zh":"早起的人"}],
+  ],
+  "2026-12-4": [
+    [{"en":"Stardew Valley","zh":"《星露谷物語》（遊戲名稱）"},{"en":"farmer","zh":"農夫"},{"en":"grow","zh":"種植"},{"en":"blueberries","zh":"藍莓"},{"en":"pumpkins","zh":"南瓜"},{"en":"gold bars","zh":"金條"},{"en":"build","zh":"建造"},{"en":"barn","zh":"穀倉、牛棚"},{"en":"feeds","zh":"餵"}],
+    [{"en":"family","zh":"家人"},{"en":"show","zh":"表演"},{"en":"little","zh":"小的、年紀小的"},{"en":"holds her up high","zh":"把她高高抱起來"},{"en":"counts down","zh":"倒數"},{"en":"fireworks","zh":"煙火"},{"en":"sky","zh":"天空"},{"en":"tired","zh":"累的"}],
+    [{"en":"watches TV","zh":"看電視"},{"en":"enough sleep","zh":"足夠的睡眠"},{"en":"break","zh":"改掉（壞習慣）"},{"en":"bad habit","zh":"壞習慣"},{"en":"goal","zh":"目標"},{"en":"Two weeks later","zh":"兩個星期後"},{"en":"You did it!","zh":"你做到了！"}],
+    [{"en":"visits","zh":"拜訪"},{"en":"early bird","zh":"早起的人"},{"en":"garden","zh":"花園、菜園"},{"en":"pick","zh":"採、摘"},{"en":"strawberries","zh":"草莓"},{"en":"bread","zh":"麵包"},{"en":"tired","zh":"累的"},{"en":"take a nap","zh":"睡午覺"}],
+    [{"en":"Attention, please!","zh":"請注意！"},{"en":"brings","zh":"帶來"},{"en":"each student","zh":"每個學生"},{"en":"card","zh":"卡片"},{"en":"lions","zh":"獅子"},{"en":"faraway","zh":"遙遠的"},{"en":"find","zh":"找到"},{"en":"a box of","zh":"一盒"},{"en":"laughs","zh":"笑"}],
   ],
 };
 function weekDrillFor(monthStr, weekN) { return WEEK_DRILLS[monthStr + "-" + weekN] || null; }

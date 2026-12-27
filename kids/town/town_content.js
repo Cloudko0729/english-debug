@@ -1487,6 +1487,41 @@
           answer: "c", why: "別人跟你道歉，可以說 It's OK. I forgive you.（沒關係，我原諒你）。You're an early bird. 是說人家很早起；Here you are. 是把東西遞給別人時說的。" },
       ],
     },
+    "2026-12-27": {
+      theme: "跨年與願望",
+      items: [
+        { id: "c1227-nora", speaker: "Nora", en: "Happy New Year! What is your wish for next year?", zh: "新年快樂！你明年的願望是什麼？",
+          choices: [
+            { id: "a", en: "At midnight.", zh: "半夜十二點。" },
+            { id: "b", en: "I want to build good habits.", zh: "我想要養成好習慣。" },
+            { id: "c", en: "Yes, please.", zh: "好，麻煩了。" } ],
+          answer: "b", why: "問你的願望是什麼，要說你想做的事：I want to…。At midnight. 是回答 What time（幾點）；Yes, please. 是回答 Would you like some…?。" },
+        { id: "c1227-tom", speaker: "Tom", en: "What time does the New Year show end?", zh: "跨年表演幾點結束？",
+          choices: [
+            { id: "a", en: "It ends at twelve thirty.", zh: "十二點半結束。" },
+            { id: "b", en: "It end at twelve thirty.", zh: "十二點半結束。" },
+            { id: "c", en: "Yes, it does.", zh: "是的，會結束。" } ],
+          answer: "a", why: "問句有 does，所以問句裡的 end 不加 s；回答沒有 does 了，主角是表演（it），end 要加 s：It ends at…。c 是回答 Does it…? 的問句。" },
+        { id: "c1227-rosa", speaker: "Rosa", en: "My son doesn't exercise. What can he do?", zh: "我兒子不運動。他可以怎麼做？",
+          choices: [
+            { id: "a", en: "He can goes swimming once a week.", zh: "他可以一週去游泳一次。" },
+            { id: "b", en: "He goes to bed at ten.", zh: "他十點睡覺。" },
+            { id: "c", en: "He can go swimming once a week.", zh: "他可以一週去游泳一次。" } ],
+          answer: "c", why: "can 後面用原來的字，主角是 he 也一樣：He can go swimming.。a 的 goes 多了 es；b 說的是睡覺，沒有幫忙解決不運動的問題。" },
+        { id: "c1227-max", speaker: "Max", en: "The party begins now! What would you like to eat?", zh: "派對開始了！你想要吃什麼？",
+          choices: [
+            { id: "a", en: "Yes, I would.", zh: "是的，我想要。" },
+            { id: "b", en: "I'd like some dumplings, please.", zh: "我想要一些餃子，麻煩了。" },
+            { id: "c", en: "I'm an early bird.", zh: "我是早起的人。" } ],
+          answer: "b", why: "What would you like to eat? 問想吃什麼，要說食物：I'd like some…, please.。Yes, I would. 是回答 Would you like…? 的問句，沒有說出想吃什麼。" },
+        { id: "c1227-mia", speaker: "Mia", en: "Do you and your brother get up early on New Year's Day?", zh: "你和你哥哥（弟弟）元旦那天會早起嗎？",
+          choices: [
+            { id: "a", en: "No, he doesn't. He gets up at nine.", zh: "不，他不會。他九點起床。" },
+            { id: "b", en: "No, we doesn't. We get up at nine.", zh: "不，我們不會。我們九點起床。" },
+            { id: "c", en: "No, we don't. We get up at nine.", zh: "不，我們不會。我們九點起床。" } ],
+          answer: "c", why: "問「你和你哥哥」是兩個人，用 do 問就用 don't 答：No, we don't.。b 的 we 配 doesn't 錯了；a 只回答哥哥，沒有說到你自己。" },
+      ],
+    },
   };
   Object.keys(CHATS).forEach(function (wk) { CHATS[wk].items.forEach(function (q, i) { q.week = wk; q.idx = i; }); });
 
@@ -1507,6 +1542,7 @@
       { id: "final-w6", on: "2026-12-18", ap: 30, note: "期末考練習第 6 週：五天寫完了" },
       { id: "final-w6-weekend", on: "2026-12-19", ap: 20, note: "第 6 週六日複習寫完了，Ben does his homework 自己寫出來" },
       { id: "final-w7", on: "2026-12-25", ap: 30, note: "期末考練習第 7 週：五天寫完了，時間英文字和 ou / ow 全對" },
+      { id: "final-w7-weekend", on: "2026-12-27", ap: 20, note: "第 7 週六日複習寫完了，作息表問答和找錯全對" },
     ],
     jonathan: [
       { id: "final-w1", on: "2026-11-09", ap: 30, note: "期末考練習第 1 週：五天提早寫完，也訂正了" },
@@ -1521,6 +1557,7 @@
       { id: "final-w6", on: "2026-12-18", ap: 30, note: "期末考練習第 6 週：五天寫完了，ou / ow 全對" },
       { id: "final-w6-weekend", on: "2026-12-19", ap: 20, note: "第 6 週六日複習寫完了，I could eat a horse 答對了" },
       { id: "final-w7", on: "2026-12-25", ap: 30, note: "期末考練習第 7 週：五天寫完了，Ben 的一天和找錯全對" },
+      { id: "final-w7-weekend", on: "2026-12-27", ap: 20, note: "第 7 週六日複習寫完了，作息表問答全對，錯字也都修好了" },
     ],
   };
 

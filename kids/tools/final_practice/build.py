@@ -77,7 +77,9 @@ def sec_circle(s, show):
     for i, it in enumerate(s["items"], 1):
         def opt(m):
             parts = [p.strip() for p in m.group(1).split("/")]
-            return "( " + " / ".join(f'<span class="{"ring" if show and p == it["ans"] else ""}">{E(p)}</span>' for p in parts) + " )"
+            # 短選項整組不換行（以前 flex 會把右括號擠到下一行）
+            keep = ' class="opt"' if sum(map(len, parts)) < 40 else ""
+            return f"<span{keep}>( " + " / ".join(f'<span class="{"ring" if show and p == it["ans"] else ""}">{E(p)}</span>' for p in parts) + " )</span>"
         # 先切出括號裡的選項再各自跳脫（整句先跳脫的話，He'd 會變成 &#x27; 再被跳脫一次）
         text, body, last = it["text"], "", 0
         for m in re.finditer(r"\(\s*([^)]+?)\s*\)", text):
@@ -175,7 +177,7 @@ h2 b { background: #2f7d4f; color: #fff; border-radius: 50%; width: 6mm; height:
 .scol { border: .3mm solid #bbb; border-radius: 2mm; padding: 1mm 3mm 0 } .sh { min-width: 12mm; white-space: nowrap; flex: none; text-align: center; font-size: 15pt; color: #2f7d4f }
 .scol .fl { flex: none; width: 100%; margin-bottom: 1.5mm }
 .chunks { font-size: 13pt; margin: 1mm 0 }
-.circ .ln { font-size: 12pt }
+.circ .ln { font-size: 12pt; display: block } .opt { white-space: nowrap }
 section { display: flex; flex-direction: column }
 """
 
