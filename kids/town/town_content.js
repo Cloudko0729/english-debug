@@ -1554,6 +1554,7 @@
       { id: "final-w4", on: "2026-12-05", ap: 30, note: "期末考練習第 4 週：五天寫完了" },
       { id: "final-w4-weekend", on: "2026-12-06", ap: 10, note: "第 4 週週日複習寫完了，幾乎全對" },
       { id: "final-w5", on: "2026-12-13", ap: 30, note: "期末考練習第 5 週：五天寫完了" },
+      { id: "final-w5-weekend", on: "2026-12-28", ap: 20, note: "第 5 週六日複習寫完了（補發）" },
       { id: "final-w6", on: "2026-12-18", ap: 30, note: "期末考練習第 6 週：五天寫完了，ou / ow 全對" },
       { id: "final-w6-weekend", on: "2026-12-19", ap: 20, note: "第 6 週六日複習寫完了，I could eat a horse 答對了" },
       { id: "final-w7", on: "2026-12-25", ap: 30, note: "期末考練習第 7 週：五天寫完了，Ben 的一天和找錯全對" },
