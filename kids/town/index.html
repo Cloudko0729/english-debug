@@ -211,6 +211,10 @@ details.extra summary{font-weight:700;cursor:pointer}
 .task .nd.ok{color:var(--ok)}
 .task .where{font-size:.78rem;color:var(--muted)}
 .task .actions{margin-top:4px}
+.helpers{display:grid;grid-template-columns:repeat(5,minmax(0,64px));gap:6px;margin:4px 0 10px}
+.helpers span{cursor:pointer;text-align:center;line-height:1.25}
+.helpers small{display:block;font-size:.74rem;color:var(--muted)}
+.helpers .off .pic{filter:grayscale(1);opacity:.45}
 .later{margin:4px 0;padding:6px 10px;border:2px dashed var(--wood-l);border-radius:8px;color:var(--muted);font-size:.9rem}
 .cele{text-align:center}
 .cele .big{font-size:3.2rem;margin:6px 0}
@@ -1185,7 +1189,13 @@ function prosperHtml() {
     <div class="residents">${residents().map(n => `<span onclick="openFolk('${n}')">${pic(n)}</span>`).join("")}${soonHtml()}</div>
     <div class="muted" style="font-size:.78rem">繁榮度怎麼來：完成任務 +${P.task}、修好一階 +${P.stage}、村民每顆 ❤️ +${P.heart}、農莊擺裝飾每件 +${P.decor}（最多算 ${P.decorMax} 件）</div></div>`;
 }
-const LM_ICON = { plaza: "🏛️", market: "🧺", harbor: "⚓", restaurant: "🍳", forge: "⚒️", bridge: "🌉" };
+const LM_ICON = { plaza: "🏛️", market: "🧺", harbor: "⚓", restaurant: "🍳", forge: "⚒️", bridge: "🌉", hall: "🎊" };
+// 全村一起做的地標（everyone）：列出每位村民，幫過忙的亮起來
+function helpersHtml(key) {
+  const hs = T.helpers(st, key, C), joined = hs.filter(h => h.done).length;
+  return `<div class="lbl">🤝 已經參與的村民 ${joined}/${hs.length}</div><div class="helpers">${hs.map(h =>
+    `<span class="${h.done ? "" : "off"}" onclick="openFolk('${h.who}')" title="${h.who}">${pic(h.who, true)}<small>${h.who}<br>${h.done >= h.total ? "✅" : ""} ${h.done}/${h.total}</small></span>`).join("")}</div>`;
+}
 // 作物不夠時：用小鎮幣補齊再交（每個＝賣價＋1）。夠了或不是作物就不顯示
 function fillBtn(item, n, onclick) {
   const f = T.fillCost(st, item, n, C);
@@ -1213,7 +1223,7 @@ function taskHtml(x, key) {
 function landmarkHtml(key) {
   const L = C.LANDMARKS[key], stage = st.town[key] || 0, look = L.look[stage], icon = LM_ICON[key] || "🏠";
   const head = `<div class="landmark"><div class="look">${look.split(" ")[0]}</div><div><b>${look.split(" ").slice(1).join(" ")}</b>
-    <div class="muted">已修好 ${stage}/${L.stages.length} 階</div></div></div>`;
+    <div class="muted">已修好 ${stage}/${L.stages.length} 階</div></div></div>${L.everyone ? helpersHtml(key) : ""}`;
   if (!T.landmarkOpen(st, key, C)) return `<div class="later">🔒 ${icon} ${L.zh}：${C.LANDMARKS[L.after].zh}全部修好後開放</div>`;
   const g = T.stageView(st, key, C);
   if (!g) return `<h2>${icon} ${L.zh} ✅</h2>${head}`;

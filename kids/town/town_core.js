@@ -635,6 +635,18 @@
              left: tasks.filter(function (x) { return !x.done; }).length,
              ready: tasks.some(function (x) { return x.ready; }) };
   }
+  // 每位村民在這個地標出了幾個任務、幫完幾個（集會所卡片上的參與名單，照村民順序）
+  function helpers(st, key, C) {
+    var built = st.town[key] || 0, by = {};
+    C.LANDMARKS[key].stages.forEach(function (sg, i) {
+      sg.tasks.forEach(function (t) {
+        var h = by[t.by] = by[t.by] || { who: t.by, done: 0, total: 0 };
+        h.total++;
+        if (i < built || st.tasks[t.id]) h.done++;
+      });
+    });
+    return Object.keys(C.VILLAGERS).filter(function (v) { return by[v]; }).map(function (v) { return by[v]; });
+  }
   // 作物不夠時用小鎮幣補齊的價錢：只補差的數量，每個＝賣價＋FILL_EXTRA。不是作物、還沒開賣就不能補。
   function fillCost(st, item, n, C) {
     var crop = C.CROPS[item] || (C.FISH && C.FISH[item]);
@@ -1210,7 +1222,7 @@
     sell: sell, buy: buy, gather: gather, placeDecor: placeDecor, storeDecor: storeDecor,
     machineCount: machineCount, placeMachine: placeMachine, storeMachine: storeMachine, machineOf: machineOf, machineReady: machineReady,
     recipesFor: recipesFor, cook: cook, collect: collect, giftHearts: giftHearts, fishPlan: fishPlan,
-    materialNeed: materialNeed, nextGoal: nextGoal, stageView: stageView, doTask: doTask, haveOf: haveOf,
+    materialNeed: materialNeed, nextGoal: nextGoal, stageView: stageView, helpers: helpers, doTask: doTask, haveOf: haveOf,
     isResident: isResident, prosperity: prosperity, prosperityLevel: prosperityLevel, arrive: arrive,
     readCard: readCard, answer: answer, deliver: deliver, finishStory: finishStory,
     key: key, load: load, save: save, normalize: normalize, weekOpen: weekOpen,

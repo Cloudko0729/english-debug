@@ -859,6 +859,62 @@
         ] },
       ],
     },
+    // 集會所重建：石橋主線修完才開。4 階 × 5 任務，everyone＝十位村民每人剛好 2 個任務（前兩階、後兩階各一個），
+    // 卡片上會列出誰已經幫過忙（T.helpers）；測試會檢查一個都沒漏。句子用 Unit 3 的 I'd like 和 Unit 4／Review 2 的作息、have to。
+    hall: {
+      zh: "小鎮集會所", en: "the community center", after: "bridge", everyone: true,
+      look: ["🏚️ 關了好多年的舊集會所，屋頂破了、地板也有洞", "🧹 裡面打掃乾淨了，地板踩起來很穩", "🧱 有了厚厚的石牆和新屋頂", "📚 長桌、書角、健康小站，每個人都有喜歡的角落", "🎊 集會所重新開放，牆上畫著鎮上的每一個人"],
+      stages: [
+        { title: "整理舊房子", photo: { caption: "Our old community center", captionZh: "我們的舊集會所" }, done: "裡面打掃乾淨了，地板的大洞也補好了", tasks: [
+          { id: "c1-clean", by: "Mia", need: { item: "ap", n: 6 },
+            en: "Look at this old photo! This is our community center. Let's clean it up and open it again!", zh: "你看這張舊照片！這是我們的集會所。我們把它打掃乾淨，重新開放吧！" },
+          { id: "c1-floor", by: "Leo", need: { item: "wood", n: 8 },
+            en: "The floor has big holes. First, we have to fix it. Please bring eight pieces of wood.", zh: "地板上有好幾個大洞。首先，我們得把它修好。請帶八塊木材來。" },
+          { id: "c1-stamps", by: "Tom", need: { item: "money", n: 8 },
+            en: "We need everyone's help, so I have to send a letter to every house. Can you give me eight coins for stamps?", zh: "我們需要大家幫忙，所以我得寄信給每一家。你可以給我八枚小鎮幣買郵票嗎？" },
+          { id: "c1-salad", by: "Rosa", need: { item: "carrot", n: 3 },
+            en: "Everyone is working hard. They need healthy food! I'd like to make a big salad. Please bring three carrots.", zh: "大家都很努力工作，需要吃健康的食物！我想做一大盤沙拉。請帶三根紅蘿蔔來。" },
+          { id: "c1-soup", by: "Max", need: { item: "corn_soup", n: 1 },
+            en: "I carried old wood all morning, and now I'm so hungry! Can you make one bowl of corn soup for me?", zh: "我整個早上都在搬舊木頭，現在肚子好餓！你可以幫我煮一碗玉米湯嗎？" },
+        ] },
+        { title: "新牆壁和新屋頂", photo: { caption: "New walls and a new roof", captionZh: "新牆壁和新屋頂" }, done: "石牆又厚又穩，新屋頂也蓋好了；十位村民都幫過忙了", tasks: [
+          { id: "c2-walls", by: "Jack", need: { item: "stone", n: 12 },
+            en: "The wind from the sea is strong. We need thick walls. Please bring twelve stones.", zh: "海邊吹來的風很強，我們需要厚厚的牆壁。請帶十二顆石頭來。" },
+          { id: "c2-roof", by: "Sam", need: { item: "iron_bar", n: 2 },
+            en: "The new roof is heavy. Iron bars can hold it up. Can you make two iron bars in your furnace?", zh: "新屋頂很重，鐵條可以把它撐住。你可以用熔爐做兩條鐵條嗎？" },
+          { id: "c2-paint", by: "Ben", need: { item: "ap", n: 6 },
+            en: "School finishes at four, and then I'm free. Let's paint the walls together!", zh: "學校四點放學，放學後我就有空了。我們一起油漆牆壁吧！" },
+          { id: "c2-pancakes", by: "Nora", need: { item: "potato", n: 4 },
+            en: "The workers usually have lunch at twelve. I'd like to make potato pancakes for them. Please bring four potatoes.", zh: "工人們通常十二點吃午餐。我想做馬鈴薯煎餅給他們吃。請帶四顆馬鈴薯來。" },
+          { id: "c2-trees", by: "Lily", need: { item: "tree", n: 2 },
+            en: "The yard looks empty. Let's plant two trees by the front door!", zh: "院子看起來空空的。我們在大門旁邊種兩棵樹吧！" },
+        ] },
+        { title: "大家的角落", photo: { caption: "A place for everyone", captionZh: "每個人都有喜歡的角落" }, done: "長桌、書角、信箱、石燈籠和健康小站都準備好了", tasks: [
+          { id: "c3-table", by: "Leo", need: { item: "wood", n: 8 },
+            en: "We need a long table, so everyone can eat together. Please bring eight pieces of wood.", zh: "我們需要一張長桌，讓大家可以一起吃飯。請帶八塊木材來。" },
+          { id: "c3-books", by: "Mia", need: { item: "money", n: 10 },
+            en: "Let's make a book corner. Children can read there after school. Can you give me ten coins for new books?", zh: "我們來布置一個書角吧，孩子們放學後可以在那裡看書。你可以給我十枚小鎮幣買新書嗎？" },
+          { id: "c3-mailbox", by: "Tom", need: { item: "mailbox", n: 1 },
+            en: "Some people are too shy to talk, but they can write letters! Let's put a mailbox by the door.", zh: "有些人太害羞，不敢開口說話，但是他們可以寫信！我們在門邊放一個信箱吧。" },
+          { id: "c3-light", by: "Jack", need: { item: "stonelantern", n: 1 },
+            en: "I usually come home after dark. Let's put a stone lantern by the door. Then I can see it from my boat!", zh: "我通常天黑以後才回家。我們在門邊放一座石燈籠吧，這樣我在船上就看得到了！" },
+          { id: "c3-health", by: "Rosa", need: { item: "ap", n: 6 },
+            en: "I'd like to have a small health room here. People can see me every Monday. Can you help me get it ready?", zh: "我想在這裡設一個健康小站，大家每個星期一都可以來找我。你可以幫我一起準備嗎？" },
+        ] },
+        { title: "開幕派對", photo: { caption: "We did it together!", captionZh: "我們一起完成了！" }, done: "集會所重新開放了！十位村民和你一起拍了一張大合照", tasks: [
+          { id: "c4-bread", by: "Nora", need: { item: "corn_bread", n: 2 },
+            en: "The party starts at six, and I still have to bake a big cake! Can you make two loaves of cornbread for me?", zh: "派對六點開始，可是我還得烤一個大蛋糕！你可以幫我做兩條玉米麵包嗎？" },
+          { id: "c4-bench", by: "Ben", need: { item: "bench", n: 2 },
+            en: "I'm going to play the drums at seven. Let's put two benches in front of the stage!", zh: "我七點要上台打鼓。我們在舞台前面放兩張長椅吧！" },
+          { id: "c4-fish", by: "Sam", need: { item: "smoked_fish", n: 1 },
+            en: "I'd like to tell a story at the party. A good story needs good food! Can you make one plate of smoked fish?", zh: "我想在派對上說一個故事。好故事要配好吃的東西！你可以做一盤燻魚嗎？" },
+          { id: "c4-popcorn", by: "Max", need: { item: "corn", n: 4 },
+            en: "We're going to play games after dinner. Everyone gets popcorn! Please bring four ears of corn.", zh: "晚餐後我們要玩遊戲，每個人都有爆米花！請帶四根玉米來。" },
+          { id: "c4-wall", by: "Lily", need: { item: "ap", n: 6 },
+            en: "Everyone in town helped! Let's paint all of us on the big wall. Can you help me?", zh: "鎮上每個人都幫了忙！我們把大家都畫在大牆上吧。你可以幫我嗎？" },
+        ] },
+      ],
+    },
   };
 
   // 繁榮度：不存檔，每次從進度算出來（任務、修好的階段、好感、擺出來的裝飾）。
@@ -890,6 +946,10 @@
       { at: 1400, zh: "河邊堆起石頭的小鎮", emoji: "🪨" },
       { at: 1470, zh: "橋快蓋好的小鎮",     emoji: "🌉" },
       { at: 1540, zh: "走得到對岸的小鎮",   emoji: "🏮" },
+      { at: 1610, zh: "一起動手的小鎮",     emoji: "🧹" },
+      { at: 1680, zh: "大家都來幫忙的小鎮", emoji: "🤝" },
+      { at: 1750, zh: "誰都有位子的小鎮",   emoji: "📚" },
+      { at: 1820, zh: "像一個大家庭的小鎮", emoji: "🎊" },
     ],
   };
 

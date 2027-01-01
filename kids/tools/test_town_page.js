@@ -459,7 +459,20 @@ const rawOld = JSON.parse(JSON.stringify(G.st)); rawOld.town = { plaza: 2 }; raw
 run(`importSave({ files: [{ text: () => Promise.resolve(${JSON.stringify(JSON.stringify(rawOld))}) }], value: "" })`);
 setTimeout(() => {
   ok("匯入兩階制存檔：Nora、Ben 直接搬來", G.st.town.plaza === 2 && !!G.st.residents.Nora && !!G.st.residents.Ben, G.st.residents);
-  console.log(`\n${fail === 0 ? "✅" : "❌"} pass ${pass} / fail ${fail}\n`);
+  console.log("\n── 集會所：參與的村民名單 ──");
+{
+  run("Object.keys(C.VILLAGERS).forEach(v => { if (C.VILLAGERS[v].arrive) st.residents[v] = '2026-10-05'; }); ['plaza','market','harbor','restaurant','forge'].forEach(k => st.town[k] = 3); st.town.bridge = 2; tab('town')");
+  ok("石橋沒修完：集會所上鎖、不列名單", el("p-town").innerHTML.includes("小鎮集會所：河上石橋全部修好後開放") && !el("p-town").innerHTML.includes("已經參與的村民"));
+  run("st.town.bridge = 3; render()");
+  const cards = () => (el("p-town").innerHTML.split('class="helpers">')[1] || "").split("</div>")[0];
+  ok("開放後列出十位村民、都還沒參與", el("p-town").innerHTML.includes("已經參與的村民 0/10") && (cards().match(/class="off"/g) || []).length === 10);
+  run("testBoost(10); act(T.doTask(st, 'hall', 'c1-clean', today(), C)); render()");
+  ok("幫 Mia 做完，名單變 1/10、Mia 1/2", el("p-town").innerHTML.includes("已經參與的村民 1/10") && (cards().match(/class="off"/g) || []).length === 9 && cards().includes("Mia<br> 1/2"));
+  run("st.town.hall = 4; render()");
+  ok("全部修好後名單還在、10/10", el("p-town").innerHTML.includes("已經參與的村民 10/10") && el("p-town").innerHTML.includes("小鎮集會所 ✅"));
+}
+
+console.log(`\n${fail === 0 ? "✅" : "❌"} pass ${pass} / fail ${fail}\n`);
   process.exit(fail ? 1 : 0);
 }, 20);
 }, 50);

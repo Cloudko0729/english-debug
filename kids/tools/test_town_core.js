@@ -357,7 +357,7 @@ console.log("\n── 廣場任務：每階 5 個、同時開放 ──");
   st.town.restaurant = 1;
   ok("餐廳第 1 階修好開賣番茄種子", T.buy(st, "tomato_seed", 1, C).ok);
   ok("餐廳第 2 階的需求有番茄", T.stageView(st, "restaurant", C).parts.some(x => x.k === "tomato" && x.need === 3));
-  st.town.restaurant = 3; st.town.forge = 3; st.town.bridge = 3;
+  st.town.restaurant = 3; st.town.forge = 3; st.town.bridge = 3; st.town.hall = 4;
   ok("主線都修好：下一個目標是番外（從廣場開始）", T.nextGoal(st, C).key === "plaza" && T.nextGoal(st, C).extra);
   Object.keys(C.LANDMARKS).forEach(k => st.town[k] = C.LANDMARKS[k].stages.length);
   ok("番外也都做完就沒有下一個目標", T.nextGoal(st, C) === null);
@@ -368,7 +368,7 @@ console.log("\n── 番外階段：不擋主線、任何魚、照順序、限�
   const day = "2026-11-13";
   const all = () => { const s = fresh(); Object.keys(C.VILLAGERS).forEach(v => { if (C.VILLAGERS[v].arrive) s.residents[v] = day; }); return s; };
   ok("鐵匠舖只有 3 階主線、沒有番外", C.LANDMARKS.forge.stages.length === 3 && T.coreStages(C.LANDMARKS.forge) === 3);
-  Object.keys(C.LANDMARKS).filter(k => k !== "forge" && k !== "bridge").forEach(k => {
+  Object.keys(C.LANDMARKS).filter(k => k !== "forge" && k !== "bridge" && k !== "hall").forEach(k => {
     const L = C.LANDMARKS[k], ex = L.stages.filter(sg => sg.extra);
     ok(k + "：剛好一個番外、排在最後、有獎勵裝飾和故事", ex.length === 1 && L.stages[L.stages.length - 1].extra && !!C.DECOR[ex[0].reward] && C.DECOR[ex[0].reward].reward === k && !!ex[0].story);
     ok(k + "：限定裝飾商店不賣", !C.BUY[ex[0].reward] && !T.buy(Object.assign(all(), { money: 999 }), ex[0].reward, 1, C).ok);
@@ -417,7 +417,7 @@ console.log("\n── 番外階段：不擋主線、任何魚、照順序、限�
   // 番外任務的村民：做到那個地標主線修完時一定已經搬來（只靠任務和任務送的好感）
   const keys = Object.keys(C.LANDMARKS);
   keys.forEach((k, i) => {
-    if (!C.LANDMARKS[k].stages[3]) return;
+    if (!C.LANDMARKS[k].stages[3] || !C.LANDMARKS[k].stages[3].extra) return;
     const s2 = fresh();
     // 只算任務本身送的好感（每個任務給出題的村民 +1，封頂 20）
     keys.slice(0, i + 1).forEach(kk => { s2.town[kk] = 3;
@@ -1155,6 +1155,47 @@ console.log("\n── 河上石橋 ──");
   });
   ok("石橋三階照順序交完", st.town.bridge === 3 && !bad.length, bad);
   ok("石頭剛好用完", st.inv.stone === 0);
+}
+
+console.log("\n── 小鎮集會所：每個村民都參與 ──");
+{
+  const day = "2027-01-01", L = C.LANDMARKS.hall, tasks = L.stages.flatMap(sg => sg.tasks), folks = Object.keys(C.VILLAGERS);
+  const by = list => folks.map(v => list.filter(t => t.by === v).length);
+  ok("集會所 4 階、每階 5 個、都算主線", L.stages.length === 4 && T.coreStages(L) === 4 && L.stages.every(sg => sg.tasks.length === 5) && L.look.length === 5);
+  ok("十位村民每人剛好 2 個任務", folks.length === 10 && by(tasks).every(n => n === 2), by(tasks));
+  ok("前兩階每人 1 個，後兩階每人 1 個", by(L.stages.slice(0, 2).flatMap(sg => sg.tasks)).every(n => n === 1) && by(L.stages.slice(2).flatMap(sg => sg.tasks)).every(n => n === 1));
+  const allIds = Object.values(C.LANDMARKS).flatMap(q => q.stages.flatMap(sg => sg.tasks.map(t => t.id)));
+  ok("所有地標的任務 id 都不重複", new Set(allIds).size === allIds.length);
+  // 照順序做到這裡的存檔：要的東西都拿得到（開賣了、不需要番外）
+  const st = fresh(); folks.forEach(v => { if (C.VILLAGERS[v].arrive) st.residents[v] = day; });
+  ["plaza", "market", "harbor", "restaurant", "forge"].forEach(k => st.town[k] = 3); st.town.bridge = 2;
+  ok("石橋沒修完，集會所還沒開", !T.landmarkOpen(st, "hall", C));
+  st.town.bridge = 3;
+  ok("石橋修完（番外都沒做）集會所就開、變成下一個目標", T.landmarkOpen(st, "hall", C) && T.nextGoal(st, C).key === "hall");
+  const open = th => Object.keys((th && th.unlock) || {}).every(k => st.town[k] >= th.unlock[k]);
+  const locked = tasks.filter(t => { const k = t.need.item, rc = C.RECIPES[k], d = C.DECOR[k];
+    return rc ? !open(rc) || !open(C.MACHINES[rc.machine]) : d ? !!d.reward || !open(d) || !(C.BUY[k] || d.make) : C.CROPS[k] ? !open(C.CROPS[k]) : !["ap", "money", "wood", "stone"].includes(k); });
+  ok("任務要的東西不做番外也都拿得到", !locked.length, locked.map(t => t.id));
+  const h0 = T.helpers(st, "hall", C);
+  ok("參與名單一開始 10 位、都是 0/2", h0.length === 10 && h0.every(h => h.done === 0 && h.total === 2));
+  // 每一項剛好給需要的量，交完全部歸零
+  let apNeed = 0;
+  tasks.forEach(t => { const k = t.need.item, n = t.need.n;
+    if (k === "ap") apNeed += n; else if (k === "money") st.money += n; else if (C.DECOR[k]) st.decorOwned[k] = (st.decorOwned[k] || 0) + n; else st.inv[k] = (st.inv[k] || 0) + n; });
+  const m0 = st.money, before = T.prosperity(st, C), bad = []; give(st, apNeed, day);
+  const hearts0 = folks.map(v => st.hearts[v] || 0);
+  let r;
+  L.stages.forEach((sg, i) => { sg.tasks.forEach(t => { r = T.doTask(st, "hall", t.id, day, C); if (!r.ok) bad.push(t.id + " " + r.msg); });
+    if (i === 1) ok("前兩階做完，十位村民都已經參與", T.helpers(st, "hall", C).every(h => h.done === 1)); });
+  ok("四階照順序交完、拿到最後一張合照", st.town.hall === 4 && !bad.length && r.stagePhoto === "hall-4", bad);
+  ok("參與名單 10 位都是 2/2", T.helpers(st, "hall", C).every(h => h.done === 2));
+  ok("每位村民好感都 +2", folks.every((v, i) => st.hearts[v] === hearts0[i] + 2));
+  eq("小鎮幣只扣任務寫的量", m0 - st.money, tasks.filter(t => t.need.item === "money").reduce((n, t) => n + t.need.n, 0));
+  eq("繁榮度：任務 200＋階段 80＋好感 60", T.prosperity(st, C) - before, 340);
+  const n2 = T.normalize(JSON.parse(JSON.stringify(st)), "test", day, C);
+  ok("存檔重開：進度和參與名單不變", n2.town.hall === 4 && T.helpers(n2, "hall", C).every(h => h.done === 2));
+  const old = JSON.parse(JSON.stringify(st)); delete old.town.hall; tasks.forEach(t => delete old.tasks[t.id]);
+  ok("沒有集會所的舊存檔讀進來是 0 階、照樣開放", (o => o.town.hall === 0 && T.landmarkOpen(o, "hall", C))(T.normalize(old, "test", day, C)));
 }
 
 console.log(`\n${fail === 0 ? "✅" : "❌"} pass ${pass} / fail ${fail}\n`);
