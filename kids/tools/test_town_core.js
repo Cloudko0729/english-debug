@@ -357,7 +357,7 @@ console.log("\n── 廣場任務：每階 5 個、同時開放 ──");
   st.town.restaurant = 1;
   ok("餐廳第 1 階修好開賣番茄種子", T.buy(st, "tomato_seed", 1, C).ok);
   ok("餐廳第 2 階的需求有番茄", T.stageView(st, "restaurant", C).parts.some(x => x.k === "tomato" && x.need === 3));
-  st.town.restaurant = 3; st.town.forge = 3; st.town.bridge = 3; st.town.hall = 4;
+  st.town.restaurant = 3; st.town.forge = 3; st.town.bridge = 3; st.town.hall = 4; st.town.cabin = 4;
   ok("主線都修好：下一個目標是番外（從廣場開始）", T.nextGoal(st, C).key === "plaza" && T.nextGoal(st, C).extra);
   Object.keys(C.LANDMARKS).forEach(k => st.town[k] = C.LANDMARKS[k].stages.length);
   ok("番外也都做完就沒有下一個目標", T.nextGoal(st, C) === null);
@@ -368,7 +368,7 @@ console.log("\n── 番外階段：不擋主線、任何魚、照順序、限�
   const day = "2026-11-13";
   const all = () => { const s = fresh(); Object.keys(C.VILLAGERS).forEach(v => { if (C.VILLAGERS[v].arrive) s.residents[v] = day; }); return s; };
   ok("鐵匠舖只有 3 階主線、沒有番外", C.LANDMARKS.forge.stages.length === 3 && T.coreStages(C.LANDMARKS.forge) === 3);
-  Object.keys(C.LANDMARKS).filter(k => k !== "forge" && k !== "bridge" && k !== "hall").forEach(k => {
+  Object.keys(C.LANDMARKS).filter(k => k !== "forge" && k !== "bridge" && k !== "hall" && k !== "cabin").forEach(k => {
     const L = C.LANDMARKS[k], ex = L.stages.filter(sg => sg.extra);
     ok(k + "：剛好一個番外、排在最後、有獎勵裝飾和故事", ex.length === 1 && L.stages[L.stages.length - 1].extra && !!C.DECOR[ex[0].reward] && C.DECOR[ex[0].reward].reward === k && !!ex[0].story);
     ok(k + "：限定裝飾商店不賣", !C.BUY[ex[0].reward] && !T.buy(Object.assign(all(), { money: 999 }), ex[0].reward, 1, C).ok);
@@ -865,24 +865,14 @@ console.log("\n── 家長獎勵 ──");
   ok("別人的獎勵不會發給這個帳號", T.claimAwards(fresh(), { AWARDS: { albert: CC.AWARDS.test } }).ap === 0);
 }
 
-console.log("\n── 我的家（屋內）與擴建預留 ──");
+console.log("\n── 我的家（屋內） ──");
 {
   const day = "2026-11-18";
   const st = fresh();
   eq("新存檔：小木屋第 1 級、空的", [st.home.level, st.home.items.length], [1, 0]);
   const L = T.houseLevel(st, C);
   eq("小木屋 6×4", [L.w, L.h], [6, 4]);
-  ok("HOUSE 至少預留一級擴建", C.HOUSE.length >= 2 && C.HOUSE.every((h, i) => i === 0 || (h.w * h.h > C.HOUSE[i - 1].w * C.HOUSE[i - 1].h)));
-  ok("擴建還沒開放：下一級沒有 cost", !C.HOUSE[1].cost && !T.expandHouse(st, day, C).ok && st.home.level === 1);
-  ok("擴建失敗訊息寫準備中", /準備中/.test(T.expandHouse(st, day, C).msg));
-  // 之後補上 cost 就能擴建（用複製的內容表測，不改正式表）
-  const CC = Object.assign({}, C, { HOUSE: [C.HOUSE[0], Object.assign({}, C.HOUSE[1], { cost: [{ item: "wood", n: 3 }, { item: "money", n: 5 }] })] });
-  ok("材料不夠不能擴建", !T.expandHouse(st, day, CC).ok);
-  st.inv.wood = 3; st.money = 5;
-  const r = T.expandHouse(st, day, CC);
-  ok("補上 cost 後可以擴建、扣材料", r.ok && st.home.level === 2 && st.inv.wood === 0 && st.money === 0, r);
-  ok("最大了就不能再擴", !T.expandHouse(st, day, CC).ok);
-  st.home.level = 1;
+  ok("HOUSE 一級比一級大", C.HOUSE.length >= 2 && C.HOUSE.every((h, i) => i === 0 || (h.w * h.h > C.HOUSE[i - 1].w * C.HOUSE[i - 1].h)));
   st.decorOwned.bookshelf = 1; st.decorOwned.flowers = 1;
   ok("家具可以擺進屋", T.placeHome(st, "bookshelf", 0, 0, C).ok && st.decorOwned.bookshelf === 0 && st.home.items.length === 1);
   ok("戶外裝飾不能擺進屋", !T.placeHome(st, "flowers", 1, 0, C).ok);
@@ -962,7 +952,7 @@ console.log("\n── 跟村民一起做家具 ──");
   const cheat = JSON.parse(JSON.stringify(fresh())); cheat.decorOwned = { bookshelf: 3, trophy: 1 };
   cheat.home = { level: 9, items: [{ id: "h5", type: "bed", x: 0, y: 0 }] };
   const nc = T.normalize(cheat, "test", day, C);
-  eq("沒做過的家具會被拿掉、等級夾回範圍", [nc.decorOwned.bookshelf, nc.decorOwned.trophy, nc.home.items.length, nc.home.level], [0, 0, 0, C.HOUSE.length]);
+  eq("沒做過的家具會被拿掉、沒擴建過的等級改回 1", [nc.decorOwned.bookshelf, nc.decorOwned.trophy, nc.home.items.length, nc.home.level], [0, 0, 0, 1]);
   const lost = JSON.parse(JSON.stringify(st)); lost.home.items = []; lost.decorOwned = {};
   eq("做過的家具不見了會補回背包", T.normalize(lost, "test", day, C).decorOwned.bookshelf, 1);
   const evil = JSON.parse(JSON.stringify(st));
@@ -1196,6 +1186,48 @@ console.log("\n── 小鎮集會所：每個村民都參與 ──");
   ok("存檔重開：進度和參與名單不變", n2.town.hall === 4 && T.helpers(n2, "hall", C).every(h => h.done === 2));
   const old = JSON.parse(JSON.stringify(st)); delete old.town.hall; tasks.forEach(t => delete old.tasks[t.id]);
   ok("沒有集會所的舊存檔讀進來是 0 階、照樣開放", (o => o.town.hall === 0 && T.landmarkOpen(o, "hall", C))(T.normalize(old, "test", day, C)));
+}
+
+console.log("\n── 農莊小木屋擴建：全村來幫忙、屋子真的變大 ──");
+{
+  const day = "2027-01-02", L = C.LANDMARKS.cabin, tasks = L.stages.flatMap(sg => sg.tasks), folks = Object.keys(C.VILLAGERS);
+  const by = list => folks.map(v => list.filter(t => t.by === v).length);
+  ok("4 階、每階 5 個、都算主線", L.stages.length === 4 && T.coreStages(L) === 4 && L.stages.every(sg => sg.tasks.length === 5) && L.look.length === 5);
+  ok("十位村民每人剛好 2 個，每次擴建前各 1 個", by(tasks).every(n => n === 2) && by(L.stages.slice(0, 2).flatMap(sg => sg.tasks)).every(n => n === 1), by(tasks));
+  const grows = Object.values(C.LANDMARKS).flatMap(q => q.stages.map(sg => sg.house).filter(Boolean));
+  eq("HOUSE 第 2、3 級剛好各由一個階段打開", grows, C.HOUSE.slice(1).map((h, i) => i + 2));
+  const st = fresh(); folks.forEach(v => { if (C.VILLAGERS[v].arrive) st.residents[v] = day; });
+  ["plaza", "market", "harbor", "restaurant", "forge", "bridge"].forEach(k => st.town[k] = 3); st.town.hall = 3;
+  ok("集會所沒修完就還沒開、不能交任務", !T.landmarkOpen(st, "cabin", C) && !T.doTask(st, "cabin", "d1-start", day, C).ok);
+  st.town.hall = 4;
+  ok("集會所修完就開、變成下一個目標", T.landmarkOpen(st, "cabin", C) && T.nextGoal(st, C).key === "cabin");
+  const open = th => Object.keys((th && th.unlock) || {}).every(k => st.town[k] >= th.unlock[k]), floor1 = C.MINE_FLOORS[0].table;
+  const locked = tasks.filter(t => { const k = t.need.item, rc = C.RECIPES[k], d = C.DECOR[k];
+    return rc ? !open(rc) || !open(C.MACHINES[rc.machine]) : d ? !!d.reward || !open(d) || !(C.BUY[k] || d.make) : C.CROPS[k] ? !open(C.CROPS[k]) : !["ap", "money", "wood", "stone"].includes(k) && !floor1[k]; });
+  ok("任務要的東西不做番外也都拿得到", !locked.length, locked.map(t => t.id));
+  let apNeed = 0;
+  tasks.forEach(t => { const k = t.need.item, n = t.need.n;
+    if (k === "ap") apNeed += n; else if (k === "money") st.money += n; else if (C.DECOR[k]) st.decorOwned[k] = (st.decorOwned[k] || 0) + n; else st.inv[k] = (st.inv[k] || 0) + n; });
+  give(st, apNeed, day);
+  // 先在小木屋角落擺一件家具，擴建後要原封不動
+  st.crafts["mia-shelf"] = day; st.decorOwned.bookshelf = 1; T.placeHome(st, "bookshelf", 5, 3, C);
+  ok("擴建前：6×4 外面不能擺", !T.homeFree(st, 7, 4, C));
+  const bad = [], lv = [], rs = []; let r;
+  L.stages.forEach(sg => { sg.tasks.forEach(t => { r = T.doTask(st, "cabin", t.id, day, C); if (!r.ok) bad.push(t.id + " " + r.msg); }); lv.push(st.home.level); rs.push(r.house); });
+  ok("四階照順序交完、拿到最後一張合照", st.town.cabin === 4 && !bad.length && r.stagePhoto === "cabin-4", bad);
+  eq("屋子在第 2、4 階變大", lv, [1, 2, 2, 3]);
+  eq("回傳只在變大那兩階帶 house", rs, [null, 2, null, 3]);
+  ok("最後是 10×6、角落可以擺", T.houseLevel(st, C).w === 10 && T.homeFree(st, 9, 5, C) && !T.nextHouse(st, C) && T.houseAhead(st, "cabin", C) === null);
+  ok("原本的家具沒有動", st.home.items.length === 1 && st.home.items[0].x === 5 && st.home.items[0].y === 3);
+  ok("參與名單 10 位都是 2/2", T.helpers(st, "cabin", C).length === 10 && T.helpers(st, "cabin", C).every(h => h.done === 2));
+  st.home.items[0].x = 9; st.home.items[0].y = 5;
+  const n2 = T.normalize(JSON.parse(JSON.stringify(st)), "test", day, C);
+  ok("存檔重開：第 3 級、擺在新空間的家具還在", n2.town.cabin === 4 && n2.home.level === 3 && n2.home.items.length === 1 && n2.home.items[0].x === 9);
+  const old = JSON.parse(JSON.stringify(st)); delete old.town.cabin; tasks.forEach(t => delete old.tasks[t.id]);
+  const o = T.normalize(old, "test", day, C);
+  ok("沒有小木屋進度的存檔：等級回 1，擺不下的家具收回背包、不會不見", o.town.cabin === 0 && o.home.level === 1 && !o.home.items.length && o.decorOwned.bookshelf === 1);
+  const back = JSON.parse(JSON.stringify(st)); back.home.level = 1;
+  eq("存檔等級寫錯會照進度補回來", T.normalize(back, "test", day, C).home.level, 3);
 }
 
 console.log(`\n${fail === 0 ? "✅" : "❌"} pass ${pass} / fail ${fail}\n`);

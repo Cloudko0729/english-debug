@@ -324,7 +324,7 @@ console.log("\n── 屋內與一起做家具 ──");
   run("tab('farm')"); run("setView('home')");
   ok("切到屋內：農莊地圖藏起來、屋內出現", el("farmView").hidden && !el("homeView").hidden && el("homeView").innerHTML.includes('class="room"'));
   ok("屋內畫了 6×4 格", (el("homeView").innerHTML.match(/class="rc/g) || []).length === 24);
-  ok("擴建寫準備中", el("homeView").innerHTML.includes("準備中"));
+  ok("擴建寫什麼時候開放", el("homeView").innerHTML.includes("🔒 小鎮集會所全部修好後"));
   ok("家具收藏列出 20 件", el("homeView").innerHTML.includes("0/20"));
   G.st.hearts.Mia = 3; G.st.inv.wood = 5; run("testBoost(10)");
   run("render()");
@@ -470,6 +470,26 @@ setTimeout(() => {
   ok("幫 Mia 做完，名單變 1/10、Mia 1/2", el("p-town").innerHTML.includes("已經參與的村民 1/10") && (cards().match(/class="off"/g) || []).length === 9 && cards().includes("Mia<br> 1/2"));
   run("st.town.hall = 4; render()");
   ok("全部修好後名單還在、10/10", el("p-town").innerHTML.includes("已經參與的村民 10/10") && el("p-town").innerHTML.includes("小鎮集會所 ✅"));
+}
+  console.log("\n── 農莊小木屋擴建 ──");
+{
+  run("closeFolk(); st.town.hall = 3; tab('farm'); setView('home')");
+  ok("集會所沒修完：屋內寫什麼時候能擴建", el("homeView").innerHTML.includes("小鎮集會所全部修好後，村民們會一起來幫你擴建") && !el("homeView").innerHTML.includes("goLandmark"));
+  run("st.town.hall = 4; render()");
+  ok("開放後：屋內有按鈕帶去任務、寫第 2 階會變大", el("homeView").innerHTML.includes("goLandmark('cabin')") && el("homeView").innerHTML.includes("做完第 2 階就會變大"));
+  run("goLandmark('cabin')");
+  ok("小鎮分頁列出任務、村民名單、變大預告和故事", ["農莊小木屋", "已經參與的村民 0/10", "你的家就會變成 <b>兩個房間的家", "這次換我們來幫你"].every(s => el("p-town").innerHTML.includes(s)));
+  ok("擴建前農莊上是原本的小房子", !el("map").innerHTML.includes("bighouse"));
+  run("st.town.cabin = 1; C.LANDMARKS.cabin.stages[1].tasks.forEach(t => { const k = t.need.item, n = t.need.n; if (k === 'ap') testBoost(10); else if (C.DECOR[k]) st.decorOwned[k] = n; else st.inv[k] = n; }); C.LANDMARKS.cabin.stages[1].tasks.forEach(t => act(T.doTask(st, 'cabin', t.id, today(), C)))");
+  ok("第 2 階做完：慶祝畫面說家變大、有進屋按鈕", G.st.home.level === 2 && el("folkBox").innerHTML.includes("你的家變大了") && el("folkBox").innerHTML.includes("進屋看看") && el("folkBox").innerHTML.includes("cabin-2.png"));
+  run("closeFolk(); tab('farm'); setView('home')");
+  ok("屋內變成 8×5（40 格）", (el("homeView").innerHTML.match(/class="rc/g) || []).length === 40);
+  run("setView('farm')");
+  ok("農莊上的房子換成新圖、剛好一個", (el("map").innerHTML.match(/class="bighouse"/g) || []).length === 1 && el("map").innerHTML.includes("house-2.png") && !el("map").innerHTML.includes("cell house"));
+  run("st.town.cabin = 4; st.home.level = 3; setView('home')");
+  ok("兩層樓：60 格、有樓板、寫已經最大", (el("homeView").innerHTML.match(/class="rc/g) || []).length === 60 && (el("homeView").innerHTML.match(/ slab/g) || []).length === 10 && el("homeView").innerHTML.includes("已經是最大的家了"));
+  const hi = run("C.HOUSE").filter(h => h.img && !fs.existsSync(path.join(DIR, h.img)));
+  ok("房子的圖都在", !hi.length, hi);
 }
 
 console.log(`\n${fail === 0 ? "✅" : "❌"} pass ${pass} / fail ${fail}\n`);

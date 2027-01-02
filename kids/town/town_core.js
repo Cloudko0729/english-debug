@@ -519,18 +519,20 @@
     st.decorOwned[d.type] = (st.decorOwned[d.type] || 0) + 1;
     return done(st, "收回背包了");
   }
-  // 擴建：下一級要寫了 cost 才開放（現在還沒寫，畫面顯示「準備中」）。變大不會動到已經擺好的家具。
+  // 擴建：地標階段寫了 house: N，做完就升到第 N 級（農莊小木屋）。等級一律由修好的階段算出來，變大不會動到已經擺好的家具。
   function nextHouse(st, C) { return C.HOUSE[st.home.level] || null; }
-  function expandHouse(st, today, C) {
-    var nx = nextHouse(st, C);
-    if (!nx) return fail("已經是最大的家了");
-    if (!Array.isArray(nx.cost) || !nx.cost.length) return fail("擴建還在準備中，之後會開放");
-    var miss = nx.cost.filter(function (c) { return haveOf(st, c.item, C) < c.n; });
-    if (miss.length) return fail("還差 " + miss.map(function (c) { return (c.n - haveOf(st, c.item, C)) + " " + (C.NAME[c.item] || c.item); }).join("、"));
-    nx.cost.forEach(function (c) { take(st, c.item, c.n, C); });
-    st.home.level++;
-    note(st, today, "家擴建了：" + nx.zh, "");
-    return done(st, "🏠 家擴建好了：" + nx.zh + "（" + nx.w + "×" + nx.h + "）");
+  function builtHouse(st, C) {
+    var lv = 1;
+    Object.keys(C.LANDMARKS).forEach(function (k) {
+      C.LANDMARKS[k].stages.forEach(function (sg, i) { if (sg.house && (st.town[k] || 0) > i) lv = Math.max(lv, sg.house); });
+    });
+    return Math.min(lv, C.HOUSE.length);
+  }
+  // 某個地標接下來哪一階會讓家變大：{ stage: 第幾階, house: HOUSE 那一級 }，沒有就 null
+  function houseAhead(st, key, C) {
+    var sgs = C.LANDMARKS[key].stages;
+    for (var i = st.town[key] || 0; i < sgs.length; i++) if (sgs[i].house) return { stage: i + 1, house: C.HOUSE[sgs[i].house - 1] };
+    return null;
   }
 
   // ── 跟村民一起做家具 ────────────────────────────────────────────────────
@@ -698,6 +700,7 @@
         st.decorOwned[sg.reward] = (st.decorOwned[sg.reward] || 0) + 1;
         msg += "　🎁 得到限定裝飾「" + C.DECOR[sg.reward].zh + "」，在背包裡，可以擺在農莊";
       }
+      if (sg.house) { st.home.level = builtHouse(st, C); var hl = houseLevel(st, C); msg += "　🏠 家變大了：" + hl.zh + "（" + hl.w + "×" + hl.h + " 格）"; }
       if (maxFields(st) > capBefore) msg += "　🟫 可以多開一片田了（最多 " + maxFields(st) + " 片）";
     }
     var came = arrive(st, today, C);
@@ -705,7 +708,7 @@
     if (stageDone) Object.keys(C.LANDMARKS).forEach(function (k) { if (C.LANDMARKS[k].after === key && landmarkOpen(st, k, C)) opened.push(k); });
     st.rev++;
     return { ok: true, msg: msg, key: key, stageDone: stageDone, arrived: came, opened: opened, moreFields: maxFields(st) > capBefore,
-             stagePhoto: stageDone ? stageShotId(key, i) : null, reward: (stageDone && sg.reward) || null };
+             stagePhoto: stageDone ? stageShotId(key, i) : null, reward: (stageDone && sg.reward) || null, house: (stageDone && sg.house) || null };
   }
   // 階段紀念照：每個地標每修好一階一張，id＝地標-第幾階（plaza-1）
   function stageShotId(key, i) { return key + "-" + (i + 1); }
@@ -1122,9 +1125,9 @@
         st.decorOwned[sg.reward] = Math.max(0, want - Math.min(placed, want));
       });
     });
-    // 屋內：等級夾在 HOUSE 範圍內；家具只收 indoor、在屋子裡、不重疊的
+    // 屋內：等級看修好的階段（不信存檔寫的）；家具只收 indoor、在屋子裡、不重疊的
     var hm = obj(raw.home);
-    st.home.level = Math.max(1, Math.min(int(hm.level) || 1, C.HOUSE.length));
+    st.home.level = builtHouse(st, C);
     var HL = houseLevel(st, C), cellUsed = {};
     st.home.items = (Array.isArray(hm.items) ? hm.items : []).filter(function (d) {
       if (!d || !/^h\d+$/.test(d.id) || seen[d.id] || !C.DECOR[d.type] || !C.DECOR[d.type].indoor) return false;
@@ -1210,7 +1213,7 @@
     GROW_DAYS: GROW_DAYS, MAX_FIELDS: MAX_FIELDS, HEART_MAX: HEART_MAX, FIELD_BONUS_MAX: FIELD_BONUS_MAX, CARE_GROUP: CARE_GROUP, W: W, H: H, TOWN_START: TOWN_START,
     maxFields: maxFields, careCost: careCost, fillCost: fillCost,
     questOf: questOf, questState: questState, doQuest: doQuest,
-    houseLevel: houseLevel, nextHouse: nextHouse, expandHouse: expandHouse, homeAt: homeAt, homeFree: homeFree, placeHome: placeHome, moveHome: moveHome, storeHome: storeHome,
+    houseLevel: houseLevel, nextHouse: nextHouse, houseAhead: houseAhead, homeAt: homeAt, homeFree: homeFree, placeHome: placeHome, moveHome: moveHome, storeHome: storeHome,
     craftOf: craftOf, craftState: craftState, craftFill: craftFill, doCraft: doCraft, stageShotId: stageShotId, stageShots: stageShots, stageShot: stageShot,
     makeDecor: makeDecor, pickWeighted: pickWeighted, fishTable: fishTable, cast: cast, giveUp: giveUp, fish: fish, mineFloor: mineFloor, digFloor: digFloor, chooseFloor: chooseFloor, dig: dig, giftable: giftable, gift: gift,
     ymd: ymd, addDays: addDays, apWeek: apWeek, contentWeek: contentWeek, season: season,

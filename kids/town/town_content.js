@@ -354,11 +354,12 @@
   };
   // ── 我的家（屋內） ──
   // 從農莊左上角的房子進去。level 從 1 開始，w×h 是能擺家具的格子。
-  // 擴建先預留：下一級沒有 cost 就顯示「準備中」。之後要開放，只要在那一級補上 cost: [{ item, n }, ...]（跟任務一樣的東西）。
+  // 擴建走「農莊小木屋」地標（LANDMARKS.cabin）：階段寫 house: N，做完那一階就升到第 N 級。
+  // img＝農莊地圖上的房子（佔 2×2 格），沒寫就用 🏠。floor＝從第幾列開始是樓下（畫一條樓板分開二樓和一樓）。
   var HOUSE = [
     { zh: "小木屋",     w: 6,  h: 4 },
-    { zh: "加蓋一間房", w: 8,  h: 5 },
-    { zh: "兩層樓的家", w: 10, h: 6 },
+    { zh: "兩個房間的家", w: 8,  h: 5, img: "img/house/house-2.png" },
+    { zh: "兩層樓的家", w: 10, h: 6, img: "img/house/house-3.png", floor: 3 },
   ];
   // ── 跟村民一起做家具 ──
   // 每位村民 2 件（不重複），做好的家具擺在屋子裡。第 1 件好感 3 顆心開放，第 2 件要先做完第 1 件、好感 8 顆心。
@@ -915,6 +916,62 @@
         ] },
       ],
     },
+    // 農莊小木屋擴建：集會所修好才開，換全村來幫主角。everyone＝十位村民每人剛好 2 個任務（前兩階、後兩階各一個）。
+    // 階段的 house＝做完這一階，屋子升到 HOUSE 第幾級（home.level 由這裡決定，不另外扣材料）。
+    cabin: {
+      zh: "農莊小木屋", en: "my farmhouse", after: "hall", everyone: true,
+      look: ["🏠 只有一個房間的小木屋，東西快放不下了", "🪨 屋子旁邊鋪好了厚厚的石頭地基", "🏡 多了一間有大窗戶的新房間", "🪜 二樓蓋好了，有樓梯和溫暖的壁爐，只差最後的布置", "🏡 兩層樓的新家，門口開滿了花"],
+      stages: [
+        { title: "打好地基", photo: { caption: "Now it's our turn!", captionZh: "換我們來幫你了！" }, done: "厚厚的石頭地基鋪好了，房子可以開始變大了", story: "集會所修好以後，大家說：「你幫過鎮上每一個人，這次換我們來幫你！」", tasks: [
+          { id: "d1-start", by: "Leo", need: { item: "ap", n: 6 },
+            en: "You helped everyone in town. Now it's our turn to help you! Let's make your house bigger.", zh: "你幫過鎮上的每一個人，現在換我們幫你了！我們一起把你的房子變大吧。" },
+          { id: "d1-stones", by: "Jack", need: { item: "stone", n: 12 },
+            en: "My boat is strong. Your house should be strong, too! Please bring twelve stones for the base of your house.", zh: "我的船很堅固，你的房子也要很堅固！請帶十二顆石頭來打地基。" },
+          { id: "d1-nails", by: "Max", need: { item: "money", n: 8 },
+            en: "I jumped on your old floor, and it broke! I'm so sorry. Can you give me eight coins for nails? I'll fix it!", zh: "我在你的舊地板上跳了一下，結果它破了！真的很對不起。你可以給我八枚小鎮幣買釘子嗎？我會把它修好！" },
+          { id: "d1-breakfast", by: "Nora", need: { item: "rice", n: 5 },
+            en: "Everyone is coming to help at seven tomorrow. I'd like to make breakfast for them. Please bring five bags of rice.", zh: "明天七點大家都要來幫忙。我想做早餐給他們吃。請帶五包米來。" },
+          { id: "d1-soup", by: "Rosa", need: { item: "pumpkin_soup", n: 1 },
+            en: "Jack worked in the cold wind all morning. Hot soup will help him! Can you make one bowl of pumpkin soup?", zh: "Jack 整個早上都在冷風裡工作。喝點熱湯會讓他舒服一點！你可以煮一碗南瓜湯嗎？" },
+        ] },
+        { title: "加蓋一間房", house: 2, photo: { caption: "My new room", captionZh: "我的新房間" }, done: "新房間蓋好了，有大窗戶和新的門；十位村民都幫過忙了", tasks: [
+          { id: "d2-walls", by: "Ben", need: { item: "wood", n: 8 },
+            en: "Let's build the walls of your new room today! I can help after school. Please bring eight pieces of wood.", zh: "我們今天來蓋新房間的牆壁吧！我放學後可以幫忙。請帶八塊木材來。" },
+          { id: "d2-window", by: "Mia", need: { item: "quartz", n: 2 },
+            en: "A room with a big window is perfect for reading. We can make glass from quartz. Please bring two pieces of quartz.", zh: "有大窗戶的房間最適合看書了。我們可以用石英做玻璃。請帶兩塊石英來。" },
+          { id: "d2-door", by: "Sam", need: { item: "copper_bar", n: 2 },
+            en: "A new room needs a good door. I can make a shiny door handle for it. Please bring two copper bars.", zh: "新房間需要一扇好門。我可以幫它做一個亮晶晶的門把。請帶兩條銅條來。" },
+          { id: "d2-path", by: "Tom", need: { item: "stonepath", n: 2 },
+            en: "I walk to your door every day. My shoes get so dirty after it rains! Can you make two stone paths?", zh: "我每天都會走到你家門口。下過雨以後，我的鞋子都會變得好髒！你可以做兩條石板路嗎？" },
+          { id: "d2-paint", by: "Lily", need: { item: "ap", n: 6 },
+            en: "What's your favorite color? Let's paint your new room together!", zh: "你最喜歡什麼顏色？我們一起幫你的新房間刷油漆吧！" },
+        ] },
+        { title: "樓梯和二樓", photo: { caption: "I can see the whole town!", captionZh: "我看得到整個小鎮！" }, done: "樓梯和壁爐都做好了，站在二樓看得到整個小鎮", tasks: [
+          { id: "d3-stairs", by: "Leo", need: { item: "wood", n: 10 },
+            en: "Your house is going to have a second floor! First, we need stairs. Please bring ten pieces of wood.", zh: "你的房子要有二樓了！首先，我們需要樓梯。請帶十塊木材來。" },
+          { id: "d3-floor", by: "Max", need: { item: "iron_bar", n: 2 },
+            en: "This time, the floor has to be really strong. I want to jump on it again! Can you make two iron bars?", zh: "這一次，地板一定要非常堅固，因為我還想在上面跳！你可以做兩條鐵條嗎？" },
+          { id: "d3-fireplace", by: "Rosa", need: { item: "stone", n: 12 },
+            en: "Don't catch a cold at night! Your house needs a warm fireplace. Please bring twelve stones.", zh: "晚上不要著涼了！你的房子需要一個溫暖的壁爐。請帶十二顆石頭來。" },
+          { id: "d3-roof", by: "Ben", need: { item: "ap", n: 6 },
+            en: "Wow! I can see the whole town from up here! Come up and help me with the roof.", zh: "哇！從這上面看得到整個小鎮！快上來幫我一起蓋屋頂。" },
+          { id: "d3-cake", by: "Mia", need: { item: "carrot_cake", n: 1 },
+            en: "Everyone looks tired. Let's take a break! Can you make one carrot cake? I'll read a story to everyone.", zh: "大家看起來都累了，我們休息一下吧！你可以做一個紅蘿蔔蛋糕嗎？我來唸故事給大家聽。" },
+        ] },
+        { title: "新家派對", house: 3, photo: { caption: "Welcome to my new home!", captionZh: "歡迎來我的新家！" }, done: "兩層樓的新家完成了！十位村民都來參加你的新家派對", tasks: [
+          { id: "d4-letters", by: "Tom", need: { item: "ap", n: 6 },
+            en: "There's a party at your new house tonight! Let's take a letter to everyone in town.", zh: "今天晚上你的新家有派對！我們一起把信送給鎮上的每一個人吧。" },
+          { id: "d4-flowers", by: "Lily", need: { item: "flowers", n: 2 },
+            en: "Your house looks so beautiful now! Please bring two pots of flowers. Let's put one on each side of the front door.", zh: "你的房子現在看起來好漂亮！請帶兩盆花來，我們在大門兩邊各放一盆吧。" },
+          { id: "d4-map", by: "Sam", need: { item: "money", n: 10 },
+            en: "I have an old map for your new wall. It just needs a nice frame. Can you give me ten coins for one?", zh: "我有一張舊地圖，可以掛在你的新牆壁上，只差一個漂亮的框。你可以給我十枚小鎮幣買一個嗎？" },
+          { id: "d4-noodles", by: "Nora", need: { item: "tomato", n: 4 },
+            en: "I'm going to make tomato noodles for the party. Please bring four tomatoes.", zh: "我要做番茄麵給派對的客人吃。請帶四顆番茄來。" },
+          { id: "d4-soup", by: "Jack", need: { item: "potato_soup", n: 2 },
+            en: "Potato soup always makes me think of home. Can you make two bowls? One is for me, and one is for you!", zh: "馬鈴薯湯總是讓我想到家。你可以煮兩碗嗎？一碗給我，一碗給你！" },
+        ] },
+      ],
+    },
   };
 
   // 繁榮度：不存檔，每次從進度算出來（任務、修好的階段、好感、擺出來的裝飾）。
@@ -950,6 +1007,10 @@
       { at: 1680, zh: "大家都來幫忙的小鎮", emoji: "🤝" },
       { at: 1750, zh: "誰都有位子的小鎮",   emoji: "📚" },
       { at: 1820, zh: "像一個大家庭的小鎮", emoji: "🎊" },
+      { at: 1890, zh: "互相幫忙的小鎮",     emoji: "🪨" },
+      { at: 1960, zh: "歡迎你回家的小鎮",   emoji: "🏡" },
+      { at: 2030, zh: "看得到遠方的小鎮",   emoji: "🪜" },
+      { at: 2100, zh: "永遠的家",           emoji: "💛" },
     ],
   };
 

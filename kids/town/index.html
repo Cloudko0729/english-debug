@@ -54,6 +54,8 @@ h2{font-size:1.05rem;margin:4px 0 10px;font-weight:900}
 .cell.water{background:var(--water);cursor:default}
 .cell.path{background:var(--path)}
 .cell.house{background:#c9533b;cursor:pointer}
+.bighouse{min-width:0;min-height:0;overflow:hidden;background:var(--grass);display:flex;align-items:center;justify-content:center;font-size:clamp(24px,7vw,46px);cursor:pointer}
+.bighouse img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
 .cell.bin{background:#8a5a32}
 .cell.target{outline:2px dashed #fff;outline-offset:-3px}
 .cell:hover{filter:brightness(1.07)}
@@ -94,6 +96,8 @@ h2{font-size:1.05rem;margin:4px 0 10px;font-weight:900}
 .room .rc.target{outline:2px dashed #fff;outline-offset:-4px}
 .room .rc.sel{outline:3px solid #fff;outline-offset:-4px}
 .room .rc .di{width:88%;height:88%}
+.room .rc.slab{border-top:6px solid var(--wood-d)}
+.rewardbox .hs{width:56px;height:56px;image-rendering:pixelated}
 .dex div.rdy{border-color:var(--ap);box-shadow:0 0 0 2px #ffe08a;cursor:pointer}
 .dex .em .di{width:44px;height:44px}
 .quest .di{width:30px;height:30px}
@@ -456,6 +460,7 @@ function renderToday(d) {
 const ICON = { ap: "⚡", money: "🪙", wood: "🪵", stone: "🪨", fish: "🐟" };
 // 裝飾圖示：有圖的（限定裝飾）用圖，圖載不到就退回 emoji
 const decorIcon = k => { const dd = C.DECOR[k]; return dd.img ? `<img class="fi di" src="${dd.img}" alt="${dd.en}" onerror="this.outerHTML='${dd.emoji}'">` : dd.emoji; };
+const houseImg = L => L.img ? `<img class="hs" src="${L.img}" alt="${L.zh}" onerror="this.outerHTML='🏡'">` : "🏠";
 const thing = k => C.CROPS[k] || C.DECOR[k] || C.FISH[k] || C.MINERALS[k] || C.RECIPES[k] || C.MACHINES[k] || null;
 // 料理：料理圖示＋角落的小材料（好幾道湯長一樣，靠材料分）
 const dishIcon = k => { const r = C.RECIPES[k]; return `<span class="dish">${r.emoji}<i>${r.mini || ""}</i></span>`; };
@@ -621,9 +626,10 @@ function decorAt(x, y) { return st.farm.decor.find(q => q.x === x && q.y === y) 
 
 function renderMap(d) {
   let h = "";
+  const big = T.houseLevel(st, C).img;      // 擴建過的房子：一張圖蓋住 2×2 格
   for (let y = 0; y < T.H; y++) for (let x = 0; x < T.W; x++) {
     const t = T.terrainAt(x, y);
-    if (fieldAt(x, y) || decorAt(x, y)) continue;
+    if (fieldAt(x, y) || decorAt(x, y) || (big && t === "house")) continue;
     let cls = "cell" + ((x + y) % 2 ? " alt" : ""), em = "";
     if (t === "water") { cls = "cell water"; em = (x * 7 + y) % 9 === 0 ? "〰️" : ""; }
     else if (t === "house") { cls = "cell house"; em = (x === 0 && y === 0) ? "🏠" : ""; }
@@ -632,6 +638,7 @@ function renderMap(d) {
     if (moving && t === "free") cls += " target";
     h += `<div class="${cls}" style="grid-column:${x + 1};grid-row:${y + 1}" onclick="tapCell(${x},${y})"></div>`.replace("></div>", `>${em}</div>`);
   }
+  if (big) h += `<div class="bighouse" style="grid-column:1/span 2;grid-row:1/span 2" onclick="tapCell(0,0)" aria-label="我的家">${houseImg(T.houseLevel(st, C))}</div>`;
   st.farm.fields.forEach(f => {
     const g = T.growth(f, d), ripe = T.isRipe(f, d), wet = T.caredToday(f, d);
     const c = f.crop && C.CROPS[f.crop];
@@ -795,9 +802,10 @@ function renderHome() {
   h += `<div class="room" style="grid-template-columns:repeat(${L.w},minmax(0,1fr));grid-template-rows:repeat(${L.h},minmax(0,1fr));aspect-ratio:${L.w}/${L.h}" aria-label="屋內">`;
   for (let y = 0; y < L.h; y++) for (let x = 0; x < L.w; x++) {
     const it = st.home.items.find(q => q.x === x && q.y === y);
-    h += `<div class="rc${(x + y) % 2 ? " alt" : ""}${it && hsel === it.id ? " sel" : ""}${hmoving && !it ? " target" : ""}" onclick="tapRoom(${x},${y})">${it ? decorIcon(it.type) : ""}</div>`;
+    h += `<div class="rc${(x + y) % 2 ? " alt" : ""}${L.floor === y ? " slab" : ""}${it && hsel === it.id ? " sel" : ""}${hmoving && !it ? " target" : ""}" onclick="tapRoom(${x},${y})">${it ? decorIcon(it.type) : ""}</div>`;
   }
   h += `</div>`;
+  if (L.floor) h += `<p class="muted" style="text-align:center;margin:4px 0">上面 ${L.floor} 排是二樓，下面是一樓。</p>`;
   const it = hsel && st.home.items.find(q => q.id === hsel);
   if (it) {
     const dd = C.DECOR[it.type];
@@ -810,11 +818,12 @@ function renderHome() {
   if (bag.length) h += `<div class="lbl">🎒 還沒擺的家具（點一下，再點一格空地）</div><div class="actions">${bag.map(k =>
     `<button class="btn${hmoving && hmoving.type === k ? " go" : ""}" onclick="hmoving={type:'${k}'};hsel=null;render()">${decorIcon(k)} ${esc(C.DECOR[k].zh)}</button>`).join("")}</div>`;
   else if (!st.home.items.length) h += `<p class="muted">屋子還空空的。到「📨 村民」點村民的頭像，跟他們一起做家具吧！</p>`;
-  // 擴建：下一級寫了 cost 才能按，沒寫就是準備中
+  // 擴建：走「農莊小木屋」地標，十位村民一起做，做到那一階自動變大
+  const open = T.landmarkOpen(st, "cabin", C), ahead = T.houseAhead(st, "cabin", C), cab = C.LANDMARKS.cabin;
   h += `<div class="lbl">🔨 擴建</div>` + (!nx ? `<p class="muted">已經是最大的家了。</p>`
-    : nx.cost ? `<div class="later" style="color:inherit">下一級：<b>${esc(nx.zh)}</b>（${nx.w}×${nx.h} 格）　要：${nx.cost.map(needTxt).join("、")}
-        <div class="actions"><button class="btn go" ${nx.cost.every(c => T.haveOf(st, c.item, C) >= c.n) ? "" : "disabled"} onclick="act(T.expandHouse(st,today(),C))">🔨 擴建</button></div></div>`
-    : `<div class="later">下一級：<b>${esc(nx.zh)}</b>（${nx.w}×${nx.h} 格）　🚧 準備中，之後開放。擺不下的家具可以先收在背包裡。</div>`);
+    : open && ahead ? `<div class="later" style="color:inherit">下一級：<b>${esc(nx.zh)}</b>（${nx.w}×${nx.h} 格）。村民們來幫忙了！「${cab.zh}」做完第 ${ahead.stage} 階就會變大（現在第 ${(st.town.cabin || 0) + 1} 階）。
+        <div class="actions"><button class="btn go" onclick="goLandmark('cabin')">🔨 看擴建任務</button></div></div>`
+    : `<div class="later">下一級：<b>${esc(nx.zh)}</b>（${nx.w}×${nx.h} 格）　🔒 ${C.LANDMARKS[cab.after].zh}全部修好後，村民們會一起來幫你擴建。</div>`);
   const doneN = C.CRAFTS.filter(q => st.crafts[q.id]).length;
   h += `<div class="lbl">🛋️ 跟村民一起做的家具 ${doneN}/${C.CRAFTS.length}</div>
     <p class="muted">每位村民可以跟你一起做 2 件家具：好感 ${C.CRAFT_HEARTS[0]} 顆心開始做第 1 件，做完、好感 ${C.CRAFT_HEARTS[1]} 顆心再做第 2 件。點 ⭐ 的就能看要帶什麼。</p>
@@ -826,6 +835,12 @@ function renderHome() {
       return `<div class="no"><span class="em">❔</span>${here ? `${q.by} ❤️×${q.at}${q.after && !st.crafts[q.after] ? "<br>先做第 1 件" : ""}` : "還沒搬來的村民"}</div>`;
     }).join("")}</div>`;
   document.getElementById("homeView").innerHTML = h;
+}
+// 切到小鎮分頁，捲到那個地標
+function goLandmark(key) {
+  tab("town"); render();
+  const el = document.getElementById("lm-" + key);
+  if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 function tapRoom(x, y) {
   const it = st.home.items.find(q => q.x === x && q.y === y);
@@ -1160,6 +1175,9 @@ function celebrate(r) {
     <p>${esc(L.look[stage].split(" ").slice(1).join(" "))}</p><p class="muted">🏘️ 繁榮度現在是 ${T.prosperity(st, C)}</p>`;
   if (r.reward && C.DECOR[r.reward]) h += `<div class="rewardbox">${decorIcon(r.reward)}<div>🎁 拿到限定裝飾 <b>${C.DECOR[r.reward].en}</b>（${C.DECOR[r.reward].zh}）！在背包裡，到農莊點一塊空地就能擺。
     <button class="btn" onclick="play(wordAudio('${C.DECOR[r.reward].en}'))">🔊</button></div></div>`;
+  if (r.house) { const H = T.houseLevel(st, C);
+    h += `<div class="rewardbox">${houseImg(H)}<div>🏠 你的家變大了：<b>${esc(H.zh)}</b>（${H.w}×${H.h} 格）！可以擺更多家具，農莊上的房子也換新了。
+      <div class="actions"><button class="btn" onclick="closeFolk();tab('farm');setView('home')">🚪 進屋看看</button></div></div></div>`; }
   if (r.moreFields) h += `<p>🟫 農莊可以多開一片田了！現在最多 <b>${T.maxFields(st)}</b> 片。</p>`;
   (r.opened || []).forEach(k => h += `<h3>🆕 ${C.LANDMARKS[k].zh}開放了！</h3><p class="muted">到「小鎮」分頁看新的任務。</p>`);
   came.forEach(v => { const p = C.VILLAGERS[v];
@@ -1189,7 +1207,7 @@ function prosperHtml() {
     <div class="residents">${residents().map(n => `<span onclick="openFolk('${n}')">${pic(n)}</span>`).join("")}${soonHtml()}</div>
     <div class="muted" style="font-size:.78rem">繁榮度怎麼來：完成任務 +${P.task}、修好一階 +${P.stage}、村民每顆 ❤️ +${P.heart}、農莊擺裝飾每件 +${P.decor}（最多算 ${P.decorMax} 件）</div></div>`;
 }
-const LM_ICON = { plaza: "🏛️", market: "🧺", harbor: "⚓", restaurant: "🍳", forge: "⚒️", bridge: "🌉", hall: "🎊" };
+const LM_ICON = { plaza: "🏛️", market: "🧺", harbor: "⚓", restaurant: "🍳", forge: "⚒️", bridge: "🌉", hall: "🎊", cabin: "🏡" };
 // 全村一起做的地標（everyone）：列出每位村民，幫過忙的亮起來
 function helpersHtml(key) {
   const hs = T.helpers(st, key, C), joined = hs.filter(h => h.done).length;
@@ -1229,10 +1247,12 @@ function landmarkHtml(key) {
   if (!g) return `<h2>${icon} ${L.zh} ✅</h2>${head}`;
   // 番外階段：主線已經修好，標題照樣打勾；任務收在可以展開的區塊裡，主線都修完（輪到它當目標）才自動展開
   const goal = T.nextGoal(st, C), openX = g.extra && (g.left < 5 || (goal && goal.key === key));
-  let h = `<h2>${icon} ${L.zh}${g.extra ? " ✅" : ""}</h2>${head}
+  const ahead = T.houseAhead(st, key, C);
+  let h = `<h2 id="lm-${key}">${icon} ${L.zh}${g.extra ? " ✅" : ""}</h2>${head}
     ${g.extra ? `<details class="extra"${openX ? " open" : ""}><summary>✨ 番外「${esc(g.title)}」：任務完成 ${5 - g.left}/5　🎁 有限定裝飾</summary>` : `<h3>第 ${stage + 1} 階「${esc(g.title)}」：任務完成 ${5 - g.left}/5</h3>`}
     ${g.story ? `<p>📖 ${esc(g.story)}</p>` : ""}
     ${g.reward ? `<div class="rewardbox">${decorIcon(g.reward)}<div>🎁 做完會拿到限定裝飾 <b>${C.DECOR[g.reward].en}</b>（${C.DECOR[g.reward].zh}），商店買不到，可以擺在農莊。</div></div>` : ""}
+    ${ahead ? `<div class="rewardbox">${houseImg(ahead.house)}<div>🏠 做完第 ${ahead.stage} 階，你的家就會變成 <b>${esc(ahead.house.zh)}</b>（${ahead.house.w}×${ahead.house.h} 格）！</div></div>` : ""}
     <p class="muted">5 個任務都交完，${g.extra ? "番外就完成了" : "這一階就修好了"}：${esc(g.done)}。${g.inOrder ? "這次要照順序，一步一步來（First → Next → Then → Lastly）。" : "順序隨便你。"}</p>
     <div class="sum"><b>還需要：</b>${g.parts.map(x => `<span class="${x.have >= x.need ? "ok" : ""}">${itemIcon(x.k)} ${itemName(x.k)} ${Math.min(x.have, x.need)}/${x.need}</span>`).join("")}</div>
     <div class="tasks">${g.tasks.map(x => taskHtml(x, key)).join("")}</div>${g.extra ? "</details>" : ""}`;
